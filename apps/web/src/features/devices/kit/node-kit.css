@@ -1,0 +1,74 @@
+/* Partes vivas de la figura «Kit del nodo» (node-kit.svg, generada con el kit de /anatomy en
+   docs/marca/figuras/kit-nodo). Cada tarjeta pone su estado en variables CSS:
+   `--kit-led` (color del LED), `--kit-soil` (humedad de 0 a 1) y `--kit-irrigating` (0 o 1).
+   Los colores de la figura vienen de `figure-palette.css` (clase `anatomy-figure`). */
+
+.kit-led {
+  fill: var(--kit-led, var(--figure-led-off));
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.4;
+}
+
+/* Agua vista por los vidrios: hasta dónde llega la humedad del suelo. */
+.kit-moisture {
+  fill: var(--figure-water);
+  stroke: none;
+  opacity: 0.32;
+  transition: transform 1.2s var(--ease-out, ease-out);
+}
+
+/* Tierra mojada bajo el gotero mientras la válvula está abierta. */
+.kit-wet {
+  fill: var(--figure-water);
+  stroke: none;
+  opacity: calc(var(--kit-irrigating, 0) * 0.45);
+  transition: opacity 0.8s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-moisture,
+  .kit-wet {
+    transition: none;
+  }
+}
+
+/* El símbolo se define una vez y no ocupa lugar. */
+/* Lleva `iso-svg` para que los trazos del símbolo sigan sus reglas; no ocupa lugar. */
+svg.node-kit-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.node-kit {
+  border-radius: 14px;
+}
+
+.node-kit > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Ficha del nodo: las piezas se tocan; la elegida queda nítida y el resto se atenúa. */
+.node-kit--interactive [data-hotspot] {
+  cursor: pointer;
+}
+
+.node-kit--interactive .it {
+  transition: opacity var(--duration-fast, 0.15s) ease-out;
+}
+
+.node-kit--interactive[data-spot='node'] .it:not([data-hotspot='node']),
+.node-kit--interactive[data-spot='soil'] .it:not([data-hotspot='soil']),
+.node-kit--interactive[data-spot='air'] .it:not([data-hotspot='air']),
+.node-kit--interactive[data-spot='light'] .it:not([data-hotspot='light']),
+.node-kit--interactive[data-spot='valve'] .it:not([data-hotspot='valve']) {
+  opacity: 0.38;
+}
+
+/* En la pieza del suelo el agua de los vidrios es lo que se mira: no se atenúa. */
+.node-kit--interactive[data-spot='soil'] [data-part='moisture'] {
+  opacity: 0.55;
+}

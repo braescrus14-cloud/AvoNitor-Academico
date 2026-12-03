@@ -1,0 +1,139 @@
+{
+  "threshold": 0.21,
+  "test_sites": 12,
+  "by_days": {
+    "1": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.9017,
+        "f1": 0.4605,
+        "recall": 0.6907,
+        "false_irrigations_per_1000": 105.8,
+        "mean_probability": 0.12,
+        "positive_share": 0.081
+      },
+      "full_history": {
+        "roc_auc": 0.9401,
+        "f1": 0.5292,
+        "recall": 0.7938,
+        "false_irrigations_per_1000": 97.5,
+        "mean_probability": 0.126,
+        "positive_share": 0.081
+      }
+    },
+    "2": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.9059,
+        "f1": 0.5074,
+        "recall": 0.6509,
+        "false_irrigations_per_1000": 80.8,
+        "mean_probability": 0.111,
+        "positive_share": 0.088
+      },
+      "full_history": {
+        "roc_auc": 0.9447,
+        "f1": 0.5616,
+        "recall": 0.7736,
+        "false_irrigations_per_1000": 86.7,
+        "mean_probability": 0.123,
+        "positive_share": 0.088
+      }
+    },
+    "3": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.8948,
+        "f1": 0.4815,
+        "recall": 0.6373,
+        "false_irrigations_per_1000": 85.8,
+        "mean_probability": 0.105,
+        "positive_share": 0.085
+      },
+      "full_history": {
+        "roc_auc": 0.9371,
+        "f1": 0.5193,
+        "recall": 0.7255,
+        "false_irrigations_per_1000": 90.8,
+        "mean_probability": 0.124,
+        "positive_share": 0.085
+      }
+    },
+    "7": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.8702,
+        "f1": 0.4015,
+        "recall": 0.5306,
+        "false_irrigations_per_1000": 90.8,
+        "mean_probability": 0.096,
+        "positive_share": 0.082
+      },
+      "full_history": {
+        "roc_auc": 0.9235,
+        "f1": 0.5054,
+        "recall": 0.7143,
+        "false_irrigations_per_1000": 90.8,
+        "mean_probability": 0.116,
+        "positive_share": 0.082
+      }
+    },
+    "14": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.9054,
+        "f1": 0.4462,
+        "recall": 0.6304,
+        "false_irrigations_per_1000": 91.7,
+        "mean_probability": 0.104,
+        "positive_share": 0.077
+      },
+      "full_history": {
+        "roc_auc": 0.9453,
+        "f1": 0.5535,
+        "recall": 0.8152,
+        "false_irrigations_per_1000": 86.7,
+        "mean_probability": 0.123,
+        "positive_share": 0.077
+      }
+    },
+    "21": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.9104,
+        "f1": 0.4698,
+        "recall": 0.6796,
+        "false_irrigations_per_1000": 104.2,
+        "mean_probability": 0.126,
+        "positive_share": 0.086
+      },
+      "full_history": {
+        "roc_auc": 0.9253,
+        "f1": 0.4932,
+        "recall": 0.7087,
+        "false_irrigations_per_1000": 100.0,
+        "mean_probability": 0.13,
+        "positive_share": 0.086
+      }
+    },
+    "31": {
+      "decisions": 1200,
+      "cold_start": {
+        "roc_auc": 0.9025,
+        "f1": 0.4667,
+        "recall": 0.7143,
+        "false_irrigations_per_1000": 110.0,
+        "mean_probability": 0.132,
+        "positive_share": 0.082
+      },
+      "full_history": {
+        "roc_auc": 0.9025,
+        "f1": 0.4667,
+        "recall": 0.7143,
+        "false_irrigations_per_1000": 110.0,
+        "mean_probability": 0.132,
+        "positive_share": 0.082
+      }
+    }
+  }
+}

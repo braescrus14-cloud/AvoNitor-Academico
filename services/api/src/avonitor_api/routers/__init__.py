@@ -1,0 +1,40 @@
+"""Registro de routers. Un archivo por dominio; agrégalo a ROUTERS para activarlo."""
+
+from avonitor_api.routers import (
+    alerts,
+    auth,
+    datasets,
+    devices,
+    farm_features,
+    farms,
+    hand_waterings,
+    health,
+    irrigation,
+    node_connection,
+    reports,
+    telemetry,
+    users,
+    water,
+    weather,
+)
+
+ROUTERS = [
+    health.router,
+    auth.router,
+    farms.router,
+    farm_features.router,
+    devices.router,
+    devices.system_router,
+    node_connection.router,
+    telemetry.router,
+    users.router,
+    weather.router,
+    weather.system_router,
+    irrigation.router,
+    irrigation.analysis_router,
+    hand_waterings.router,
+    alerts.router,
+    reports.router,
+    datasets.router,
+    water.router,
+]

@@ -1,0 +1,403 @@
+/* Levantamiento de la finca: una columna en celular; en escritorio, el plano a la derecha. */
+.survey {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .survey {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'capture plan'
+      'list plan';
+    gap: calc(var(--space-unit) * 3);
+  }
+
+  .survey__capture {
+    grid-area: capture;
+  }
+
+  .survey__list {
+    grid-area: list;
+  }
+
+  /* El plano acompaña mientras se baja por la lista. */
+  .survey__plan {
+    grid-area: plan;
+    position: sticky;
+    top: calc(var(--space-unit) * 2);
+  }
+}
+
+/* Lo que se marca */
+.capture-card__hint {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+}
+
+.capture-card__fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  .capture-card__fields {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+.capture-card__progress {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.capture-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-unit);
+  margin-top: 12px;
+}
+
+/* GPS */
+.gps-panel {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+}
+
+.gps-panel p {
+  margin: 0;
+}
+
+.gps-panel__reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gps-panel__accuracy {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.manual-point {
+  margin-top: 12px;
+}
+
+.manual-point summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.manual-point__form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .manual-point__form {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+/* Plano */
+.survey-plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+}
+
+/* Con `onPick` el plano se toca para marcar: cursor de precisión en el computador. */
+.survey-plan--pickable {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.survey-plan__hint {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+}
+
+.survey-plan--empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 24px;
+  text-align: center;
+}
+
+.survey-plan__feature {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+circle.survey-plan__feature {
+  fill: var(--surface);
+}
+
+.survey-plan__feature--boundary {
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+}
+
+.survey-plan__feature--plot {
+  fill: var(--ok-bg);
+  stroke: var(--ok);
+}
+
+.survey-plan__feature--water_source,
+.survey-plan__feature--main_line,
+.survey-plan__feature--lateral_line,
+.survey-plan__feature--valve {
+  stroke: var(--var-humidity);
+}
+
+.survey-plan__feature--main_line {
+  stroke-width: 3.5;
+}
+
+.survey-plan__feature--tree_row,
+.survey-plan__feature--tree {
+  stroke: var(--var-soil);
+}
+
+.survey-plan__feature--node_site {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.survey-plan__feature.is-selected {
+  stroke: var(--primary);
+  stroke-width: 4;
+}
+
+.survey-plan__draft {
+  fill: none;
+  stroke: var(--warning);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+circle.survey-plan__draft,
+.survey-plan__vertex {
+  fill: var(--warning);
+  stroke: none;
+}
+
+.survey-plan__position circle {
+  fill: var(--info);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.survey-plan__position .is-halo {
+  fill: var(--info-bg);
+  stroke: var(--info);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.survey-plan__scale path,
+.survey-plan__north path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.survey-plan__north path {
+  fill: var(--text-muted);
+}
+
+.survey-plan__scale text,
+.survey-plan__north text {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Lista de lo levantado */
+.feature-list {
+  display: grid;
+  gap: var(--space-unit);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.feature-item.is-selected {
+  border-color: var(--primary);
+}
+
+.feature-item__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.feature-item__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+
+.feature-item__icon--plot {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.feature-item__icon--water_source,
+.feature-item__icon--main_line,
+.feature-item__icon--lateral_line,
+.feature-item__icon--valve {
+  background: var(--var-humidity-bg);
+  color: var(--var-humidity);
+}
+
+.feature-item__icon--tree_row,
+.feature-item__icon--tree {
+  background: var(--var-soil-bg);
+  color: var(--var-soil);
+}
+
+.feature-item__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.feature-item__measures {
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-item__warnings {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  color: var(--warning);
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.feature-item__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-unit);
+}
+
+/* Lo marcado sin red, arriba de la captura, con el botón para enviarlo ya. */
+.survey-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: calc(var(--space-unit) * 2);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+
+.survey-pending > span {
+  display: grid;
+  gap: 2px;
+  font-size: 0.875rem;
+}
+
+.gps-panel__warning {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+/* Corregir un elemento, dentro de su fila: campos arriba y un renglón por punto. */
+.feature-editor {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.feature-editor__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.feature-editor__points {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-editor__points li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.feature-editor__points .input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.feature-editor__index {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.feature-editor__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.feature-editor__actions {
+  justify-content: flex-end;
+}

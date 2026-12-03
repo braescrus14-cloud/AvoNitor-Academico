@@ -1,0 +1,633 @@
+/* Ficha del modelo */
+.model-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.model-metric {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgb(247 245 238 / 9%);
+}
+
+.model-metric__label {
+  color: var(--hero-muted);
+  font-size: 0.8125rem;
+}
+
+.model-metric strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.model-metric__bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgb(247 245 238 / 15%);
+}
+
+.model-metric__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-leaf-500);
+}
+
+/* Marca de la meta sobre la barra. */
+.model-metric__bar i {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 14px;
+  background: var(--color-white);
+}
+
+.model-metric .badge {
+  justify-self: start;
+}
+
+.model-card__features {
+  display: grid;
+  gap: 8px;
+}
+
+.model-card__features ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.model-card__features li {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(247 245 238 / 12%);
+  font-size: 0.8125rem;
+}
+
+/* Historial de análisis */
+.run-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+
+.run-inputs div {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--input-color);
+}
+
+.run-inputs dt {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+}
+
+.run-inputs dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/*
+ * Recorrido del análisis como ruta en un mapa: un camino que serpentea sobre un fondo de
+ * cuadrícula, con una parada por etapa. El tramo recorrido hasta la parada elegida va marcado.
+ */
+.analysis-route {
+  display: grid;
+  gap: 8px;
+}
+
+.analysis-route__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.analysis-route__map {
+  position: relative;
+  height: 210px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 1px 1px, var(--chart-grid) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    radial-gradient(ellipse 60% 80% at 20% 110%, var(--var-soil-bg), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 85% -10%, var(--var-humidity-bg), transparent 70%),
+    var(--surface-soft);
+  overflow: hidden;
+}
+
+.analysis-route__road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.analysis-route__road path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* El camino: una franja ancha clara con borde, como una carretera en un mapa. */
+.analysis-route__track {
+  stroke: var(--border-strong);
+  stroke-width: 14;
+  opacity: 0.55;
+}
+
+.analysis-route__done {
+  stroke: var(--primary);
+  stroke-width: 5;
+  transition: d 400ms var(--ease-out);
+}
+
+/* Datos que corren por la ruta cuando todas las etapas están al día. */
+.analysis-route__flow {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 2 14;
+  animation: route-flow 1.6s linear infinite;
+}
+
+.analysis-route.is-running .analysis-route__flow {
+  animation-duration: 0.5s;
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.analysis-route__stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-stop {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.route-stop__button {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 132px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.route-stop__pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-subtle);
+  box-shadow:
+    inset 0 0 0 2px var(--border-strong),
+    var(--shadow-md);
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+  animation: flow-pop 500ms var(--ease-out);
+}
+
+.route-stop.is-ok .route-stop__pin {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.route-stop.is-passed .route-stop__pin {
+  box-shadow:
+    inset 0 0 0 2px var(--primary),
+    var(--shadow-md);
+}
+
+.route-stop__number {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.route-stop.is-passed .route-stop__number {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.route-stop__text {
+  display: grid;
+  gap: 1px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  box-shadow: var(--shadow-md);
+}
+
+.route-stop__button:hover .route-stop__pin,
+.route-stop__button:focus-visible .route-stop__pin {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.route-stop__button:focus-visible {
+  outline: none;
+}
+
+.route-stop__button:focus-visible .route-stop__text {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* La parada elegida: más grande y con un anillo que late, como «usted está aquí». */
+.route-stop.is-selected .route-stop__pin {
+  transform: scale(1.14);
+}
+
+.route-stop.is-selected .route-stop__pin::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  animation: stop-ring 1.8s var(--ease-out) infinite;
+}
+
+.route-stop.is-selected .route-stop__text {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.route-stop.is-selected .route-stop__text .muted {
+  color: inherit;
+  opacity: 0.85;
+}
+
+@keyframes stop-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* Al cambiar la hora de una etapa, su parada rebota una vez. */
+@keyframes flow-pop {
+  40% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analysis-route__flow,
+  .route-stop.is-selected .route-stop__pin::after {
+    animation: none;
+  }
+}
+
+/*
+ * En celular la ruta baja en vertical: las paradas en fila, unidas por una línea a la
+ * izquierda, y el texto al lado de cada una.
+ */
+@media (max-width: 640px) {
+  .analysis-route__map {
+    height: auto;
+    padding: 14px 12px;
+  }
+
+  .analysis-route__road {
+    display: none;
+  }
+
+  .analysis-route__stops {
+    position: relative;
+    display: grid;
+    gap: 14px;
+  }
+
+  .analysis-route__stops::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 23px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--border-strong);
+  }
+
+  .route-stop {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .route-stop__button {
+    position: static;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    transform: none;
+  }
+}
+
+/* Las etapas una encima de otra: se ve la elegida y la caja mide lo de la más larga. */
+.stage-deck {
+  display: grid;
+}
+
+.stage-deck__card {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: 12px;
+  align-content: start;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0s 220ms;
+}
+
+.stage-deck__card.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.stage-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: calc(var(--space-unit) * 2);
+  padding-top: calc(var(--space-unit) * 2);
+  border-top: 1px solid var(--border);
+}
+
+.stage-panel__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.stage-panel__nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: calc(var(--space-unit) * 2);
+}
+
+.stage-node {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.stage-node header {
+  justify-content: space-between;
+}
+
+.stage-node p,
+.stage-note {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.prediction-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.prediction-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  table-layout: fixed;
+}
+
+/* Anchos fijos: el contenido de una página o un detalle abierto ya no corre las columnas. */
+.prediction-table__col--when {
+  width: 24%;
+}
+
+.prediction-table__col--node {
+  width: 18%;
+}
+
+.prediction-table__col--result {
+  width: 22%;
+}
+
+.prediction-table__col--prob {
+  width: 10%;
+}
+
+.prediction-table__col--origin {
+  width: 14%;
+}
+
+.prediction-table__col--action {
+  width: 12%;
+}
+
+.prediction-table td {
+  overflow-wrap: anywhere;
+}
+
+/* Filas vacías al final de la última página: la tabla mide lo mismo en todas. */
+.prediction-table__filler td {
+  height: 49px;
+  border-bottom-color: transparent;
+}
+
+.prediction-table th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prediction-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.prediction-table tr.is-open td {
+  border-bottom: 0;
+  background: var(--surface-soft);
+}
+
+.prediction-table__detail td {
+  background: var(--surface-soft);
+}
+
+.prediction-table__why {
+  display: grid;
+  gap: 10px;
+  animation: why-open 220ms var(--ease-out);
+}
+
+@keyframes why-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.prediction-table__detail p {
+  margin: 0;
+}
+
+.prediction-table__num {
+  text-align: right;
+}
+
+.pager {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.analysis-strip {
+  display: grid;
+  gap: 10px;
+}
+
+.analysis-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.analysis-strip__count {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .prediction-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .prediction-table,
+  .prediction-table tbody,
+  .prediction-table td {
+    display: block;
+  }
+
+  .prediction-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prediction-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .prediction-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .prediction-table__num {
+    text-align: left;
+  }
+
+  .prediction-table tr.is-open {
+    background: var(--surface-soft);
+  }
+
+  .prediction-table tr.is-open td {
+    background: transparent;
+  }
+
+  .prediction-table__detail td {
+    grid-column: 1 / -1;
+    padding: 10px;
+  }
+
+  /* En celular cada fila es una ficha de alto variable: no se rellena. */
+  .prediction-table tr.prediction-table__filler {
+    display: none;
+  }
+
+  /*
+   * En celular las etapas son largas y muy distintas entre sí (una ficha por nodo): igualar
+   * el alto dejaba media pantalla vacía. Aquí solo se pinta la elegida.
+   */
+  .stage-deck__card:not(.is-active) {
+    display: none;
+  }
+}

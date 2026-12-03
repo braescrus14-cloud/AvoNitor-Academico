@@ -1,0 +1,81 @@
+{
+  "features": [
+    "soil_moisture_pct",
+    "air_temperature_c",
+    "air_humidity_pct",
+    "light_detected",
+    "precipitation_mm",
+    "precipitation_probability_pct"
+  ],
+  "temporal_features": [
+    "soil_moisture_change_6h_pct",
+    "soil_moisture_change_24h_pct",
+    "soil_moisture_min_24h_pct",
+    "soil_moisture_max_24h_pct",
+    "soil_moisture_std_6h_pct",
+    "soil_moisture_p95_30d_pct",
+    "soil_moisture_p05_30d_pct",
+    "soil_moisture_relative_30d",
+    "soil_moisture_drop_from_max_7d_pct",
+    "soil_saturation_hours",
+    "missing_readings_24h",
+    "air_temperature_max_24h_c",
+    "air_temperature_min_24h_c",
+    "vapor_pressure_deficit_24h_kpa",
+    "light_hours_24h",
+    "precipitation_72h_mm",
+    "hours_since_rain",
+    "et0_24h_mm",
+    "climatic_balance_72h_mm",
+    "et0_since_wetting_mm",
+    "hours_since_wetting",
+    "forecast_precipitation_24h_mm",
+    "irrigation_hours_24h",
+    "hours_since_irrigation",
+    "hour_sin",
+    "hour_cos",
+    "season_sin",
+    "season_cos",
+    "race_antillana_share",
+    "race_guatemalteca_share",
+    "race_mexicana_share",
+    "variety_cold_block_c"
+  ],
+  "varieties": {
+    "hass": {
+      "guatemalteca": 0.85,
+      "mexicana": 0.15
+    },
+    "lorena": {
+      "antillana": 1.0
+    },
+    "criollo": {
+      "antillana": 1.0
+    },
+    "choquette": {
+      "antillana": 0.5,
+      "guatemalteca": 0.5
+    },
+    "booth_8": {
+      "antillana": 0.5,
+      "guatemalteca": 0.5
+    }
+  },
+  "unknown_variety": {
+    "antillana": 1.0
+  },
+  "race_cold_block_temp_c": {
+    "antillana": 4.0,
+    "guatemalteca": 2.0,
+    "mexicana": 2.2
+  },
+  "labeling": {
+    "cold_block_temp_c": {
+      "hass": 2.0,
+      "lorena": 4.0,
+      "criollo": 4.0,
+      "choquette": 4.0,
+      "booth_8": 4.0
+    }
+  }
+}

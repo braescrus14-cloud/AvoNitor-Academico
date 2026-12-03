@@ -1,0 +1,261 @@
+/* Sección «Riego seguro»: las salvaguardas como opciones y el banco de prueba que las
+   demuestra (safety/station.css). El aro de `ValveTimer` lo reemplaza mientras carga. */
+
+.landing-safety {
+  display: grid;
+  gap: calc(var(--space-unit) * 4);
+  align-items: center;
+  padding: calc(var(--space-unit) * 3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-leaf);
+  background: var(--surface-soft);
+}
+
+.landing-safety__copy {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.safety-options {
+  display: grid;
+  gap: 10px;
+  margin-top: calc(var(--space-unit) * 1.5);
+}
+
+.safety-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: calc(var(--space-unit) * 1.75);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.safety-option:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.safety-option.is-active {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    var(--shadow-md);
+  transform: translateX(6px);
+}
+
+.safety-option__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  transition:
+    background var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.safety-option.is-active .safety-option__icon {
+  background: var(--brand-gradient);
+  color: var(--color-white);
+}
+
+.safety-option__body {
+  display: grid;
+  gap: 2px;
+}
+
+.safety-option__body strong {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+}
+
+.safety-option__body span {
+  color: var(--text-subtle);
+  font-size: 0.9375rem;
+}
+
+.safety-option__timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--brand-gradient);
+  transform-origin: left;
+  animation: showcase-timer var(--loop) linear forwards;
+}
+
+/* Banco de prueba */
+.safety-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  aspect-ratio: 4 / 3;
+}
+
+.safety-stage > .safety-station {
+  width: 100%;
+  height: 100%;
+}
+
+/* El HUD va abajo a la izquierda y la nota arriba a la derecha: son las esquinas que el
+   banco deja libres, y así no tapan la caja del nodo. */
+.safety-stage__hud {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.safety-stage__message {
+  font-weight: 700;
+}
+
+.safety-stage__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--info);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.safety-stage__note {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Aro de respaldo */
+.valve-timer {
+  position: relative;
+  justify-self: center;
+  width: min(240px, 60%);
+  aspect-ratio: 1;
+}
+
+.valve-timer svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.valve-timer__track,
+.valve-timer__ring {
+  fill: none;
+  stroke-width: 10;
+}
+
+.valve-timer__track {
+  stroke: var(--border);
+}
+
+.valve-timer__ring {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: var(--timer-length);
+  animation: valve-drain 8s linear infinite;
+}
+
+.valve-timer__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+
+.valve-timer__center small {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* En el celular la figura es pequeña: el HUD y la nota van debajo y no encima. */
+@media (max-width: 639px) {
+  .safety-stage {
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .safety-stage > .safety-station {
+    height: auto;
+  }
+
+  .safety-stage__hud {
+    position: static;
+    justify-self: stretch;
+    max-width: none;
+    margin: 0 12px 8px;
+  }
+
+  .safety-stage__note {
+    position: static;
+    justify-self: end;
+    margin: 0 12px 10px;
+  }
+}
+
+@media (min-width: 960px) {
+  .landing-safety {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    padding: calc(var(--space-unit) * 5);
+  }
+
+  .safety-stage {
+    min-height: 480px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valve-timer__ring,
+  .safety-option__timer {
+    animation: none;
+  }
+}
+
+@keyframes valve-drain {
+  to {
+    stroke-dashoffset: var(--timer-length);
+  }
+}

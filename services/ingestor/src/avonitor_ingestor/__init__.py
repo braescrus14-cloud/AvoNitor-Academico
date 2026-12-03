@@ -1,0 +1,1 @@
+"""Ingestor MQTT de AvoNitor."""

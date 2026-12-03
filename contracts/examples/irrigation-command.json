@@ -1,0 +1,8 @@
+{
+  "schema": "irrigation-command.v1",
+  "command_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "action": "start",
+  "duration_s": 300,
+  "origin": "automatic",
+  "issued_at": "2026-10-01T14:31:00Z"
+}

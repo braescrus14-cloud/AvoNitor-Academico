@@ -1,0 +1,1272 @@
+{
+  "model_version": "irrigation-0.2.0",
+  "chosen": "gradient_boosting/temporal",
+  "dataset": {
+    "rows": 120000,
+    "sites": 60,
+    "positive_share": 0.1066
+  },
+  "test_sites": [
+    "finca-000",
+    "finca-005",
+    "finca-012",
+    "finca-013",
+    "finca-033",
+    "finca-036",
+    "finca-045",
+    "finca-046",
+    "finca-048",
+    "finca-050",
+    "finca-054",
+    "finca-057"
+  ],
+  "baselines": {
+    "rule_v1": {
+      "accuracy": 0.6032,
+      "precision": 0.163,
+      "recall": 0.7398,
+      "f1": 0.2671,
+      "confusion_matrix": {
+        "true_negative": 12844,
+        "false_positive": 8984,
+        "false_negative": 615,
+        "true_positive": 1749
+      }
+    },
+    "firmware_v15": {
+      "accuracy": 0.2084,
+      "precision": 0.0815,
+      "recall": 0.6916,
+      "f1": 0.1459,
+      "confusion_matrix": {
+        "true_negative": 3407,
+        "false_positive": 18421,
+        "false_negative": 729,
+        "true_positive": 1635
+      }
+    }
+  },
+  "candidates": {
+    "logistic_regression/base": {
+      "params": {
+        "model__C": 0.1
+      },
+      "cv_score": 0.8288,
+      "threshold": 0.25,
+      "cv_metrics": {
+        "accuracy": 0.8561,
+        "precision": 0.3913,
+        "recall": 0.4891,
+        "f1": 0.4348,
+        "roc_auc": 0.7875,
+        "average_precision": 0.3829,
+        "brier": 0.0846,
+        "confusion_matrix": {
+          "true_negative": 71781,
+          "false_positive": 7717,
+          "false_negative": 5183,
+          "true_positive": 4961
+        }
+      },
+      "feature_set": "base",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8599,
+        "precision": 0.3577,
+        "recall": 0.5448,
+        "f1": 0.4319,
+        "roc_auc": 0.8007,
+        "average_precision": 0.4768,
+        "brier": 0.0713,
+        "confusion_matrix": {
+          "true_negative": 19515,
+          "false_positive": 2313,
+          "false_negative": 1076,
+          "true_positive": 1288
+        }
+      }
+    },
+    "decision_tree/base": {
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 100
+      },
+      "cv_score": 0.7807,
+      "threshold": 0.28,
+      "cv_metrics": {
+        "accuracy": 0.8632,
+        "precision": 0.402,
+        "recall": 0.4283,
+        "f1": 0.4147,
+        "roc_auc": 0.7501,
+        "average_precision": 0.3146,
+        "brier": 0.094,
+        "confusion_matrix": {
+          "true_negative": 73034,
+          "false_positive": 6464,
+          "false_negative": 5799,
+          "true_positive": 4345
+        }
+      },
+      "feature_set": "base",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8456,
+        "precision": 0.3121,
+        "recall": 0.4818,
+        "f1": 0.3788,
+        "roc_auc": 0.7843,
+        "average_precision": 0.3524,
+        "brier": 0.0825,
+        "confusion_matrix": {
+          "true_negative": 19318,
+          "false_positive": 2510,
+          "false_negative": 1225,
+          "true_positive": 1139
+        }
+      }
+    },
+    "random_forest/base": {
+      "params": {
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "min_samples_leaf": 200,
+        "n_estimators": 300
+      },
+      "cv_score": 0.8169,
+      "threshold": 0.21,
+      "cv_metrics": {
+        "accuracy": 0.8434,
+        "precision": 0.3618,
+        "recall": 0.5019,
+        "f1": 0.4204,
+        "roc_auc": 0.7778,
+        "average_precision": 0.3727,
+        "brier": 0.0855,
+        "confusion_matrix": {
+          "true_negative": 70516,
+          "false_positive": 8982,
+          "false_negative": 5053,
+          "true_positive": 5091
+        }
+      },
+      "feature_set": "base",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8365,
+        "precision": 0.3164,
+        "recall": 0.5799,
+        "f1": 0.4094,
+        "roc_auc": 0.7959,
+        "average_precision": 0.4373,
+        "brier": 0.0721,
+        "confusion_matrix": {
+          "true_negative": 18866,
+          "false_positive": 2962,
+          "false_negative": 993,
+          "true_positive": 1371
+        }
+      }
+    },
+    "gradient_boosting/base": {
+      "params": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 200
+      },
+      "cv_score": 0.8106,
+      "threshold": 0.26,
+      "cv_metrics": {
+        "accuracy": 0.8389,
+        "precision": 0.3467,
+        "recall": 0.4791,
+        "f1": 0.4023,
+        "roc_auc": 0.7752,
+        "average_precision": 0.3268,
+        "brier": 0.098,
+        "confusion_matrix": {
+          "true_negative": 70340,
+          "false_positive": 9158,
+          "false_negative": 5284,
+          "true_positive": 4860
+        }
+      },
+      "feature_set": "base",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8156,
+        "precision": 0.2832,
+        "recall": 0.5795,
+        "f1": 0.3804,
+        "roc_auc": 0.7857,
+        "average_precision": 0.3705,
+        "brier": 0.0865,
+        "confusion_matrix": {
+          "true_negative": 18360,
+          "false_positive": 3468,
+          "false_negative": 994,
+          "true_positive": 1370
+        }
+      }
+    },
+    "logistic_regression/temporal": {
+      "params": {
+        "model__C": 1.0
+      },
+      "cv_score": 0.9074,
+      "threshold": 0.34,
+      "cv_metrics": {
+        "accuracy": 0.8937,
+        "precision": 0.5263,
+        "recall": 0.6095,
+        "f1": 0.5648,
+        "roc_auc": 0.8959,
+        "average_precision": 0.5854,
+        "brier": 0.0704,
+        "confusion_matrix": {
+          "true_negative": 73932,
+          "false_positive": 5566,
+          "false_negative": 3961,
+          "true_positive": 6183
+        }
+      },
+      "feature_set": "temporal",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8762,
+        "precision": 0.4135,
+        "recall": 0.6379,
+        "f1": 0.5017,
+        "roc_auc": 0.9047,
+        "average_precision": 0.5711,
+        "brier": 0.0677,
+        "confusion_matrix": {
+          "true_negative": 19689,
+          "false_positive": 2139,
+          "false_negative": 856,
+          "true_positive": 1508
+        }
+      }
+    },
+    "decision_tree/temporal": {
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 100
+      },
+      "cv_score": 0.863,
+      "threshold": 0.51,
+      "cv_metrics": {
+        "accuracy": 0.8937,
+        "precision": 0.534,
+        "recall": 0.4761,
+        "f1": 0.5034,
+        "roc_auc": 0.8473,
+        "average_precision": 0.4812,
+        "brier": 0.0894,
+        "confusion_matrix": {
+          "true_negative": 75283,
+          "false_positive": 4215,
+          "false_negative": 5314,
+          "true_positive": 4830
+        }
+      },
+      "feature_set": "temporal",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8819,
+        "precision": 0.4319,
+        "recall": 0.6629,
+        "f1": 0.523,
+        "roc_auc": 0.8423,
+        "average_precision": 0.4196,
+        "brier": 0.0943,
+        "confusion_matrix": {
+          "true_negative": 19767,
+          "false_positive": 2061,
+          "false_negative": 797,
+          "true_positive": 1567
+        }
+      }
+    },
+    "random_forest/temporal": {
+      "params": {
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "min_samples_leaf": 50,
+        "n_estimators": 300
+      },
+      "cv_score": 0.9016,
+      "threshold": 0.32,
+      "cv_metrics": {
+        "accuracy": 0.8834,
+        "precision": 0.4879,
+        "recall": 0.6032,
+        "f1": 0.5395,
+        "roc_auc": 0.8736,
+        "average_precision": 0.5336,
+        "brier": 0.072,
+        "confusion_matrix": {
+          "true_negative": 73075,
+          "false_positive": 6423,
+          "false_negative": 4025,
+          "true_positive": 6119
+        }
+      },
+      "feature_set": "temporal",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8804,
+        "precision": 0.4297,
+        "recall": 0.6857,
+        "f1": 0.5284,
+        "roc_auc": 0.913,
+        "average_precision": 0.5853,
+        "brier": 0.0625,
+        "confusion_matrix": {
+          "true_negative": 19677,
+          "false_positive": 2151,
+          "false_negative": 743,
+          "true_positive": 1621
+        }
+      }
+    },
+    "gradient_boosting/temporal": {
+      "params": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 200
+      },
+      "cv_score": 0.9176,
+      "threshold": 0.21,
+      "cv_metrics": {
+        "accuracy": 0.903,
+        "precision": 0.5648,
+        "recall": 0.6207,
+        "f1": 0.5914,
+        "roc_auc": 0.9005,
+        "average_precision": 0.6009,
+        "brier": 0.0724,
+        "confusion_matrix": {
+          "true_negative": 74647,
+          "false_positive": 4851,
+          "false_negative": 3848,
+          "true_positive": 6296
+        }
+      },
+      "feature_set": "temporal",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8771,
+        "precision": 0.4262,
+        "recall": 0.7453,
+        "f1": 0.5423,
+        "roc_auc": 0.9263,
+        "average_precision": 0.6579,
+        "brier": 0.0713,
+        "confusion_matrix": {
+          "true_negative": 19456,
+          "false_positive": 2372,
+          "false_negative": 602,
+          "true_positive": 1762
+        }
+      }
+    },
+    "logistic_regression/context": {
+      "params": {
+        "model__C": 0.1
+      },
+      "cv_score": 0.9036,
+      "threshold": 0.34,
+      "cv_metrics": {
+        "accuracy": 0.8904,
+        "precision": 0.5129,
+        "recall": 0.6156,
+        "f1": 0.5596,
+        "roc_auc": 0.9004,
+        "average_precision": 0.5736,
+        "brier": 0.0721,
+        "confusion_matrix": {
+          "true_negative": 73568,
+          "false_positive": 5930,
+          "false_negative": 3899,
+          "true_positive": 6245
+        }
+      },
+      "feature_set": "context",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c",
+        "soil_andisol",
+        "soil_arcilloso",
+        "soil_arenoso",
+        "soil_franco",
+        "soil_franco_arenoso"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8389,
+        "precision": 0.3502,
+        "recall": 0.7585,
+        "f1": 0.4792,
+        "roc_auc": 0.9042,
+        "average_precision": 0.5769,
+        "brier": 0.0952,
+        "confusion_matrix": {
+          "true_negative": 18501,
+          "false_positive": 3327,
+          "false_negative": 571,
+          "true_positive": 1793
+        }
+      }
+    },
+    "decision_tree/context": {
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 100
+      },
+      "cv_score": 0.8691,
+      "threshold": 0.15,
+      "cv_metrics": {
+        "accuracy": 0.8651,
+        "precision": 0.4372,
+        "recall": 0.6673,
+        "f1": 0.5283,
+        "roc_auc": 0.861,
+        "average_precision": 0.5227,
+        "brier": 0.0831,
+        "confusion_matrix": {
+          "true_negative": 70783,
+          "false_positive": 8715,
+          "false_negative": 3375,
+          "true_positive": 6769
+        }
+      },
+      "feature_set": "context",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c",
+        "soil_andisol",
+        "soil_arcilloso",
+        "soil_arenoso",
+        "soil_franco",
+        "soil_franco_arenoso"
+      ],
+      "test_metrics": {
+        "accuracy": 0.7994,
+        "precision": 0.3034,
+        "recall": 0.8126,
+        "f1": 0.4419,
+        "roc_auc": 0.8471,
+        "average_precision": 0.3945,
+        "brier": 0.1029,
+        "confusion_matrix": {
+          "true_negative": 17418,
+          "false_positive": 4410,
+          "false_negative": 443,
+          "true_positive": 1921
+        }
+      }
+    },
+    "random_forest/context": {
+      "params": {
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "min_samples_leaf": 50,
+        "n_estimators": 300
+      },
+      "cv_score": 0.9053,
+      "threshold": 0.32,
+      "cv_metrics": {
+        "accuracy": 0.8902,
+        "precision": 0.5122,
+        "recall": 0.6165,
+        "f1": 0.5596,
+        "roc_auc": 0.8837,
+        "average_precision": 0.5655,
+        "brier": 0.0696,
+        "confusion_matrix": {
+          "true_negative": 73543,
+          "false_positive": 5955,
+          "false_negative": 3890,
+          "true_positive": 6254
+        }
+      },
+      "feature_set": "context",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c",
+        "soil_andisol",
+        "soil_arcilloso",
+        "soil_arenoso",
+        "soil_franco",
+        "soil_franco_arenoso"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8653,
+        "precision": 0.4003,
+        "recall": 0.7602,
+        "f1": 0.5244,
+        "roc_auc": 0.9118,
+        "average_precision": 0.5821,
+        "brier": 0.0694,
+        "confusion_matrix": {
+          "true_negative": 19136,
+          "false_positive": 2692,
+          "false_negative": 567,
+          "true_positive": 1797
+        }
+      }
+    },
+    "gradient_boosting/context": {
+      "params": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 800
+      },
+      "cv_score": 0.9236,
+      "threshold": 0.24,
+      "cv_metrics": {
+        "accuracy": 0.9095,
+        "precision": 0.5934,
+        "recall": 0.6364,
+        "f1": 0.6142,
+        "roc_auc": 0.9115,
+        "average_precision": 0.6294,
+        "brier": 0.0675,
+        "confusion_matrix": {
+          "true_negative": 75074,
+          "false_positive": 4424,
+          "false_negative": 3688,
+          "true_positive": 6456
+        }
+      },
+      "feature_set": "context",
+      "features": [
+        "soil_moisture_pct",
+        "air_temperature_c",
+        "air_humidity_pct",
+        "light_detected",
+        "precipitation_mm",
+        "precipitation_probability_pct",
+        "soil_moisture_change_6h_pct",
+        "soil_moisture_change_24h_pct",
+        "soil_moisture_min_24h_pct",
+        "soil_moisture_max_24h_pct",
+        "soil_moisture_std_6h_pct",
+        "soil_moisture_p95_30d_pct",
+        "soil_moisture_p05_30d_pct",
+        "soil_moisture_relative_30d",
+        "soil_moisture_drop_from_max_7d_pct",
+        "soil_saturation_hours",
+        "missing_readings_24h",
+        "air_temperature_max_24h_c",
+        "air_temperature_min_24h_c",
+        "vapor_pressure_deficit_24h_kpa",
+        "light_hours_24h",
+        "precipitation_72h_mm",
+        "hours_since_rain",
+        "et0_24h_mm",
+        "climatic_balance_72h_mm",
+        "et0_since_wetting_mm",
+        "hours_since_wetting",
+        "forecast_precipitation_24h_mm",
+        "irrigation_hours_24h",
+        "hours_since_irrigation",
+        "hour_sin",
+        "hour_cos",
+        "season_sin",
+        "season_cos",
+        "race_antillana_share",
+        "race_guatemalteca_share",
+        "race_mexicana_share",
+        "variety_cold_block_c",
+        "soil_andisol",
+        "soil_arcilloso",
+        "soil_arenoso",
+        "soil_franco",
+        "soil_franco_arenoso"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8617,
+        "precision": 0.3944,
+        "recall": 0.7745,
+        "f1": 0.5226,
+        "roc_auc": 0.9189,
+        "average_precision": 0.6375,
+        "brier": 0.092,
+        "confusion_matrix": {
+          "true_negative": 19016,
+          "false_positive": 2812,
+          "false_negative": 533,
+          "true_positive": 1831
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "variety=booth_8": {
+      "rows": 2009,
+      "positive_share": 0.1329,
+      "rule_v1_accuracy": 0.8935,
+      "rule_v1_f1": 0.6677,
+      "firmware_v15_accuracy": 0.5973,
+      "firmware_v15_f1": 0.203,
+      "gradient_boosting/temporal_accuracy": 0.9114,
+      "gradient_boosting/temporal_f1": 0.5659
+    },
+    "variety=choquette": {
+      "rows": 6022,
+      "positive_share": 0.0771,
+      "rule_v1_accuracy": 0.4968,
+      "rule_v1_f1": 0.2076,
+      "firmware_v15_accuracy": 0.1033,
+      "firmware_v15_f1": 0.1466,
+      "gradient_boosting/temporal_accuracy": 0.8713,
+      "gradient_boosting/temporal_f1": 0.5147
+    },
+    "variety=criollo": {
+      "rows": 8046,
+      "positive_share": 0.1457,
+      "rule_v1_accuracy": 0.6268,
+      "rule_v1_f1": 0.3579,
+      "firmware_v15_accuracy": 0.2463,
+      "firmware_v15_f1": 0.1882,
+      "gradient_boosting/temporal_accuracy": 0.8325,
+      "gradient_boosting/temporal_f1": 0.5536
+    },
+    "variety=hass": {
+      "rows": 4129,
+      "positive_share": 0.0233,
+      "rule_v1_accuracy": 0.8033,
+      "rule_v1_f1": 0.0,
+      "firmware_v15_accuracy": 0.1715,
+      "firmware_v15_f1": 0.0,
+      "gradient_boosting/temporal_accuracy": 0.986,
+      "gradient_boosting/temporal_f1": 0.5672
+    },
+    "variety=lorena": {
+      "rows": 3986,
+      "positive_share": 0.0916,
+      "rule_v1_accuracy": 0.3628,
+      "rule_v1_f1": 0.1911,
+      "firmware_v15_accuracy": 0.133,
+      "firmware_v15_f1": 0.1744,
+      "gradient_boosting/temporal_accuracy": 0.8457,
+      "gradient_boosting/temporal_f1": 0.54
+    },
+    "soil_texture=andisol": {
+      "rows": 2032,
+      "positive_share": 0.0472,
+      "rule_v1_accuracy": 0.9528,
+      "rule_v1_f1": 0.0,
+      "firmware_v15_accuracy": 0.3179,
+      "firmware_v15_f1": 0.0,
+      "gradient_boosting/temporal_accuracy": 0.9715,
+      "gradient_boosting/temporal_f1": 0.5672
+    },
+    "soil_texture=arcilloso": {
+      "rows": 6045,
+      "positive_share": 0.0976,
+      "rule_v1_accuracy": 0.8653,
+      "rule_v1_f1": 0.4485,
+      "firmware_v15_accuracy": 0.3409,
+      "firmware_v15_f1": 0.0532,
+      "gradient_boosting/temporal_accuracy": 0.9385,
+      "gradient_boosting/temporal_f1": 0.669
+    },
+    "soil_texture=franco": {
+      "rows": 12065,
+      "positive_share": 0.1391,
+      "rule_v1_accuracy": 0.4433,
+      "rule_v1_f1": 0.2969,
+      "firmware_v15_accuracy": 0.1747,
+      "firmware_v15_f1": 0.2343,
+      "gradient_boosting/temporal_accuracy": 0.7891,
+      "gradient_boosting/temporal_f1": 0.5145
+    },
+    "soil_texture=franco_arenoso": {
+      "rows": 4050,
+      "positive_share": 0.0,
+      "rule_v1_accuracy": 0.5128,
+      "rule_v1_f1": 0.0,
+      "firmware_v15_accuracy": 0.056,
+      "firmware_v15_f1": 0.0,
+      "gradient_boosting/temporal_accuracy": 1.0,
+      "gradient_boosting/temporal_f1": 0.0
+    },
+    "management=calendar": {
+      "rows": 6016,
+      "positive_share": 0.1742,
+      "rule_v1_accuracy": 0.5746,
+      "rule_v1_f1": 0.4059,
+      "firmware_v15_accuracy": 0.3293,
+      "firmware_v15_f1": 0.3047,
+      "gradient_boosting/temporal_accuracy": 0.7849,
+      "gradient_boosting/temporal_f1": 0.5622
+    },
+    "management=firmware": {
+      "rows": 14130,
+      "positive_share": 0.0509,
+      "rule_v1_accuracy": 0.6931,
+      "rule_v1_f1": 0.1478,
+      "firmware_v15_accuracy": 0.165,
+      "firmware_v15_f1": 0.0254,
+      "gradient_boosting/temporal_accuracy": 0.9598,
+      "gradient_boosting/temporal_f1": 0.5449
+    },
+    "management=manual": {
+      "rows": 2013,
+      "positive_share": 0.1153,
+      "rule_v1_accuracy": 0.2941,
+      "rule_v1_f1": 0.2188,
+      "firmware_v15_accuracy": 0.1808,
+      "firmware_v15_f1": 0.2196,
+      "gradient_boosting/temporal_accuracy": 0.7531,
+      "gradient_boosting/temporal_f1": 0.4807
+    },
+    "management=rainfed": {
+      "rows": 2033,
+      "positive_share": 0.1795,
+      "rule_v1_accuracy": 0.3689,
+      "rule_v1_f1": 0.3186,
+      "firmware_v15_accuracy": 0.1795,
+      "firmware_v15_f1": 0.3044,
+      "gradient_boosting/temporal_accuracy": 0.6975,
+      "gradient_boosting/temporal_f1": 0.54
+    },
+    "dht_type=dht11": {
+      "rows": 9994,
+      "positive_share": 0.0532,
+      "rule_v1_accuracy": 0.5268,
+      "rule_v1_f1": 0.1626,
+      "firmware_v15_accuracy": 0.1154,
+      "firmware_v15_f1": 0.0786,
+      "gradient_boosting/temporal_accuracy": 0.9187,
+      "gradient_boosting/temporal_f1": 0.4009
+    },
+    "dht_type=dht22": {
+      "rows": 14198,
+      "positive_share": 0.129,
+      "rule_v1_accuracy": 0.657,
+      "rule_v1_f1": 0.3463,
+      "firmware_v15_accuracy": 0.2739,
+      "firmware_v15_f1": 0.1962,
+      "gradient_boosting/temporal_accuracy": 0.8478,
+      "gradient_boosting/temporal_f1": 0.5797
+    },
+    "enso_phase=neutral": {
+      "rows": 9538,
+      "positive_share": 0.114,
+      "rule_v1_accuracy": 0.6307,
+      "rule_v1_f1": 0.3206,
+      "firmware_v15_accuracy": 0.2342,
+      "firmware_v15_f1": 0.1834,
+      "gradient_boosting/temporal_accuracy": 0.8937,
+      "gradient_boosting/temporal_f1": 0.6261
+    },
+    "enso_phase=nina": {
+      "rows": 9427,
+      "positive_share": 0.0706,
+      "rule_v1_accuracy": 0.5868,
+      "rule_v1_f1": 0.1672,
+      "firmware_v15_accuracy": 0.2263,
+      "firmware_v15_f1": 0.053,
+      "gradient_boosting/temporal_accuracy": 0.864,
+      "gradient_boosting/temporal_f1": 0.4135
+    },
+    "enso_phase=nino": {
+      "rows": 5227,
+      "positive_share": 0.1169,
+      "rule_v1_accuracy": 0.5826,
+      "rule_v1_f1": 0.3257,
+      "firmware_v15_accuracy": 0.1291,
+      "firmware_v15_f1": 0.2116,
+      "gradient_boosting/temporal_accuracy": 0.8703,
+      "gradient_boosting/temporal_f1": 0.5763
+    },
+    "near_water=False": {
+      "rows": 18100,
+      "positive_share": 0.1128,
+      "rule_v1_accuracy": 0.605,
+      "rule_v1_f1": 0.3136,
+      "firmware_v15_accuracy": 0.2249,
+      "firmware_v15_f1": 0.1882,
+      "gradient_boosting/temporal_accuracy": 0.8494,
+      "gradient_boosting/temporal_f1": 0.5243
+    },
+    "near_water=True": {
+      "rows": 6092,
+      "positive_share": 0.053,
+      "rule_v1_accuracy": 0.5978,
+      "rule_v1_f1": 0.0865,
+      "firmware_v15_accuracy": 0.1596,
+      "firmware_v15_f1": 0.0035,
+      "gradient_boosting/temporal_accuracy": 0.9591,
+      "gradient_boosting/temporal_f1": 0.6762
+    },
+    "drought=False": {
+      "rows": 17375,
+      "positive_share": 0.0276,
+      "rule_v1_accuracy": 0.6119,
+      "rule_v1_f1": 0.0787,
+      "firmware_v15_accuracy": 0.1776,
+      "firmware_v15_f1": 0.0305,
+      "gradient_boosting/temporal_accuracy": 0.9039,
+      "gradient_boosting/temporal_f1": 0.2954
+    },
+    "drought=True": {
+      "rows": 6817,
+      "positive_share": 0.2764,
+      "rule_v1_accuracy": 0.5812,
+      "rule_v1_f1": 0.5058,
+      "firmware_v15_accuracy": 0.2871,
+      "firmware_v15_f1": 0.3672,
+      "gradient_boosting/temporal_accuracy": 0.8087,
+      "gradient_boosting/temporal_f1": 0.6841
+    },
+    "heatwave=False": {
+      "rows": 23758,
+      "positive_share": 0.0959,
+      "rule_v1_accuracy": 0.5993,
+      "rule_v1_f1": 0.2603,
+      "firmware_v15_accuracy": 0.207,
+      "firmware_v15_f1": 0.1412,
+      "gradient_boosting/temporal_accuracy": 0.8769,
+      "gradient_boosting/temporal_f1": 0.5361
+    },
+    "heatwave=True": {
+      "rows": 434,
+      "positive_share": 0.1982,
+      "rule_v1_accuracy": 0.8157,
+      "rule_v1_f1": 0.6491,
+      "firmware_v15_accuracy": 0.288,
+      "firmware_v15_f1": 0.3576,
+      "gradient_boosting/temporal_accuracy": 0.8871,
+      "gradient_boosting/temporal_f1": 0.7461
+    },
+    "frost=False": {
+      "rows": 24182,
+      "positive_share": 0.0978,
+      "rule_v1_accuracy": 0.6033,
+      "rule_v1_f1": 0.2672,
+      "firmware_v15_accuracy": 0.2083,
+      "firmware_v15_f1": 0.1459,
+      "gradient_boosting/temporal_accuracy": 0.877,
+      "gradient_boosting/temporal_f1": 0.5423
+    },
+    "soil_stuck=False": {
+      "rows": 24058,
+      "positive_share": 0.0976,
+      "rule_v1_accuracy": 0.6036,
+      "rule_v1_f1": 0.267,
+      "firmware_v15_accuracy": 0.208,
+      "firmware_v15_f1": 0.1455,
+      "gradient_boosting/temporal_accuracy": 0.8768,
+      "gradient_boosting/temporal_f1": 0.5414
+    },
+    "soil_stuck=True": {
+      "rows": 134,
+      "positive_share": 0.1119,
+      "rule_v1_accuracy": 0.5299,
+      "rule_v1_f1": 0.2759,
+      "firmware_v15_accuracy": 0.2836,
+      "firmware_v15_f1": 0.2131,
+      "gradient_boosting/temporal_accuracy": 0.9179,
+      "gradient_boosting/temporal_f1": 0.7027
+    },
+    "soil_disconnected=False": {
+      "rows": 24138,
+      "positive_share": 0.0974,
+      "rule_v1_accuracy": 0.6035,
+      "rule_v1_f1": 0.2663,
+      "firmware_v15_accuracy": 0.2083,
+      "firmware_v15_f1": 0.145,
+      "gradient_boosting/temporal_accuracy": 0.877,
+      "gradient_boosting/temporal_f1": 0.5416
+    },
+    "soil_disconnected=True": {
+      "rows": 54,
+      "positive_share": 0.2593,
+      "rule_v1_accuracy": 0.463,
+      "rule_v1_f1": 0.4528,
+      "firmware_v15_accuracy": 0.2593,
+      "firmware_v15_f1": 0.4118,
+      "gradient_boosting/temporal_accuracy": 0.8889,
+      "gradient_boosting/temporal_f1": 0.75
+    },
+    "node_offline=False": {
+      "rows": 23902,
+      "positive_share": 0.0975,
+      "rule_v1_accuracy": 0.5998,
+      "rule_v1_f1": 0.2678,
+      "firmware_v15_accuracy": 0.2082,
+      "firmware_v15_f1": 0.1455,
+      "gradient_boosting/temporal_accuracy": 0.8772,
+      "gradient_boosting/temporal_f1": 0.5431
+    },
+    "node_offline=True": {
+      "rows": 290,
+      "positive_share": 0.1172,
+      "rule_v1_accuracy": 0.8828,
+      "rule_v1_f1": 0.0,
+      "firmware_v15_accuracy": 0.2241,
+      "firmware_v15_f1": 0.1758,
+      "gradient_boosting/temporal_accuracy": 0.8621,
+      "gradient_boosting/temporal_f1": 0.4737
+    },
+    "pump_failure=False": {
+      "rows": 23684,
+      "positive_share": 0.0992,
+      "rule_v1_accuracy": 0.6038,
+      "rule_v1_f1": 0.2714,
+      "firmware_v15_accuracy": 0.2098,
+      "firmware_v15_f1": 0.1485,
+      "gradient_boosting/temporal_accuracy": 0.8779,
+      "gradient_boosting/temporal_f1": 0.5486
+    },
+    "pump_failure=True": {
+      "rows": 508,
+      "positive_share": 0.0276,
+      "rule_v1_accuracy": 0.5768,
+      "rule_v1_f1": 0.0092,
+      "firmware_v15_accuracy": 0.1417,
+      "firmware_v15_f1": 0.0136,
+      "gradient_boosting/temporal_accuracy": 0.8406,
+      "gradient_boosting/temporal_f1": 0.0899
+    }
+  },
+  "importance": {
+    "soil_moisture_p95_30d_pct": 0.0434,
+    "irrigation_hours_24h": 0.0372,
+    "season_sin": 0.0225,
+    "hours_since_irrigation": 0.022,
+    "season_cos": 0.0186,
+    "soil_moisture_p05_30d_pct": 0.0184,
+    "soil_moisture_max_24h_pct": 0.0175,
+    "climatic_balance_72h_mm": 0.0132,
+    "soil_moisture_relative_30d": 0.01,
+    "soil_moisture_pct": 0.0066,
+    "race_antillana_share": 0.0061,
+    "air_temperature_max_24h_c": 0.0057,
+    "soil_moisture_drop_from_max_7d_pct": 0.0051,
+    "hours_since_rain": 0.0042,
+    "air_temperature_min_24h_c": 0.0025,
+    "precipitation_72h_mm": 0.0019,
+    "forecast_precipitation_24h_mm": 0.001,
+    "precipitation_mm": 0.0008,
+    "et0_since_wetting_mm": 0.0006,
+    "race_guatemalteca_share": 0.0006,
+    "soil_moisture_min_24h_pct": 0.0002,
+    "hour_sin": 0.0002,
+    "soil_moisture_change_24h_pct": 0.0002,
+    "hour_cos": 0.0001,
+    "et0_24h_mm": 0.0001,
+    "precipitation_probability_pct": 0.0,
+    "race_mexicana_share": 0.0,
+    "air_temperature_c": 0.0,
+    "variety_cold_block_c": 0.0,
+    "soil_saturation_hours": 0.0,
+    "missing_readings_24h": -0.0,
+    "light_detected": -0.0,
+    "soil_moisture_change_6h_pct": -0.0,
+    "hours_since_wetting": -0.0001,
+    "vapor_pressure_deficit_24h_kpa": -0.0001,
+    "soil_moisture_std_6h_pct": -0.0002,
+    "air_humidity_pct": -0.0011,
+    "light_hours_24h": -0.0046
+  }
+}

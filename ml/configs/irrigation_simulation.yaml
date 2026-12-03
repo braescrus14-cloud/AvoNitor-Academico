@@ -1,0 +1,208 @@
+# Simulador agrohidrológico del riego: dataset v2 (docs/ml/simulacion.md).
+# Etiqueta física: ¿la finca entra en estrés hídrico en las próximas horas si no se riega?
+# Etiquetas de los valores:
+#   [FAO-56]       Allen et al. (1998), FAO Riego y Drenaje 56.
+#   [UMBRALES x.y] docs/agronomia/umbrales.md, sección x.y.
+#   [PROVISIONAL]  supuesto razonable sin fuente local; se calibra con datos reales.
+
+dataset_version: v2
+seed: 42
+sites: 60                  # fincas simuladas, cada una con su suelo, agua, manejo y nodo
+days: 730                  # dos años: cubre dos temporadas secas y lluviosas y fases de ENSO
+start_date: "2025-01-01"
+warmup_days: 7             # historia mínima antes de la primera decisión (ventanas de 72 h)
+decision_rows: 120000      # instantes muestreados para el dataset
+latitude_deg: 7.1          # Bucaramanga; las fincas de Santander están entre 6 y 8 °N
+
+# Origen del clima: `open_meteo` usa el clima real descargado con
+# `python -m avonitor_ml.tasks.irrigation.climate_sources`; `synthetic` usa el generador de la
+# sección `climate` (pruebas, o cuando no hay red).
+climate_source: open_meteo
+
+real_climate:
+  start_date: "2015-01-01"   # incluye El Niño 2015-16 y 2023-24 y La Niña 2020-23
+  end_date: "2025-12-31"
+  # Lluvia mensual de referencia (NASA POWER) para corregir el sesgo de ERA5 en la montaña.
+  power_years: [2015, 2024]
+  # Cabeceras municipales aproximadas; altitud del modelo de terreno de 90 m de Open-Meteo.
+  # Zonas por variedad: umbrales.md 1.1 (Hass) y 1.2 (Lorena y Criollo) [POR CONFIRMAR en campo].
+  locations:
+    - { name: california, latitude: 7.348, longitude: -72.946, altitude_m: 2021, varieties: [hass] }
+    - { name: surata, latitude: 7.367, longitude: -72.985, altitude_m: 1774, varieties: [hass] }
+    - { name: charta, latitude: 7.281, longitude: -72.968, altitude_m: 1984, varieties: [hass] }
+    - { name: matanza, latitude: 7.323, longitude: -73.016, altitude_m: 1578, varieties: [hass, lorena] }
+    - { name: mogotes, latitude: 6.476, longitude: -72.970, altitude_m: 1689, varieties: [hass, lorena] }
+    - { name: velez, latitude: 6.013, longitude: -73.673, altitude_m: 2161, varieties: [hass] }
+    - { name: charala, latitude: 6.287, longitude: -73.147, altitude_m: 1289, varieties: [lorena, choquette, booth_8] }
+    - { name: socorro, latitude: 6.467, longitude: -73.260, altitude_m: 1244, varieties: [lorena, choquette, booth_8] }
+    - { name: lebrija, latitude: 7.113, longitude: -73.218, altitude_m: 1014, varieties: [lorena, criollo, choquette, booth_8] }
+    - { name: landazuri, latitude: 6.218, longitude: -73.811, altitude_m: 957, varieties: [lorena, criollo, choquette, booth_8] }
+    - { name: el_carmen_de_chucuri, latitude: 6.699, longitude: -73.511, altitude_m: 770, varieties: [criollo, lorena, choquette, booth_8] }
+    - { name: san_vicente_de_chucuri, latitude: 6.881, longitude: -73.410, altitude_m: 640, varieties: [criollo, lorena, choquette, booth_8] }
+    - { name: rionegro, latitude: 7.264, longitude: -73.150, altitude_m: 664, varieties: [criollo, choquette, booth_8] }
+    - { name: giron, latitude: 7.025, longitude: -73.148, altitude_m: 774, varieties: [criollo, choquette, booth_8] }
+  site_altitude_sd_m: 150    # la finca no está en la cabecera: se mueve alrededor de ella
+  # ONI de NOAA: El Niño con anomalía >= +0,5 °C y La Niña con <= -0,5 °C.
+  enso_threshold_c: 0.5
+  # Lluvia de la finca = lluvia de ERA5 × factor mensual (NASA POWER / ERA5, escalamiento lineal
+  # de Teutschbein y Seibert, 2012) × factor fijo de la finca × ruido diario (tormentas locales).
+  # El sistema ve la lluvia cruda de Open-Meteo, con su sesgo, como en producción.
+  local_rain: { site_factor_sd_log: 0.25, daily_sd_log: 0.45 }
+  max_bias_factor: 1.5       # la corrección puede bajar mucho la lluvia, pero no inflarla más de esto
+  # El reanálisis suaviza los extremos: se suman heladas de radiación (sección climate.frost) y
+  # veranillos más largos que los registrados (climate.drought) para que el modelo los vea.
+  augment_frost: true
+  # Con clima real se mira la nubosidad de madrugada (00-06 h), cuando ocurre la helada de
+  # radiación; en ERA5 son ~10 noches despejadas al año sobre 1.800 m. De esas, la fracción con
+  # helada sube con la altura: unas pocas noches al año a 2.200-2.400 m [UMBRALES 2.2] [PROVISIONAL].
+  frost: { night_hours: [0, 6], night_max_cloud_cover_pct: 30, share_per_500m: 0.5 }
+  augment_drought: true
+  # Etiquetas de escenario para revisar el dataset (no son features).
+  drought_window_days: 30
+  drought_percentile: 20     # 30 días con menos lluvia que el percentil 20 del municipio
+  heatwave_percentile: 95    # media diaria sobre el percentil 95 del municipio
+
+label:
+  horizon_h: 24           # ventana del pronóstico de Open-Meteo que ve el modelo
+  # Fracción de agotamiento p: se riega antes de agotar el agua fácilmente aprovechable.
+  # Más baja que la general de frutales por la sensibilidad del aguacate [UMBRALES 2.1] [PROVISIONAL].
+  depletion_fraction: 0.5
+  # El frío bloquea el riego con el umbral de la variedad (sección labeling de irrigation.yaml).
+
+sites_profile:
+  variety_weights: { hass: 0.35, lorena: 0.2, criollo: 0.2, choquette: 0.15, booth_8: 0.1 }
+  altitude_m:                                  # [UMBRALES 1.1 y 1.2]; híbridos en tierra media [PROVISIONAL]
+    hass: [1800, 2400]
+    lorena: [500, 1500]
+    criollo: [200, 1000]
+    choquette: [400, 1500]
+    booth_8: [400, 1500]
+  # Textura por variedad: Hass en Andisoles e Inceptisoles de ladera [UMBRALES 1.1];
+  # Lorena y Criollo en suelos de textura gruesa a arcillosa [UMBRALES 1.2] [PROVISIONAL].
+  soil_weights:
+    hass: { andisol: 0.5, franco_arenoso: 0.3, franco: 0.2 }
+    lorena: { franco: 0.35, franco_arenoso: 0.25, arcilloso: 0.25, arenoso: 0.15 }
+    criollo: { franco: 0.35, franco_arenoso: 0.25, arcilloso: 0.25, arenoso: 0.15 }
+    choquette: { franco: 0.35, franco_arenoso: 0.25, arcilloso: 0.25, arenoso: 0.15 }
+    booth_8: { franco: 0.35, franco_arenoso: 0.25, arcilloso: 0.25, arenoso: 0.15 }
+  # Contenido de agua (m³/m³) a capacidad de campo, punto de marchitez y saturación:
+  # centros de los rangos del cuadro 19 [FAO-56]; Andisol por su porosidad de 58-74 % [UMBRALES 1.1].
+  # drainage_per_h: fracción del exceso sobre capacidad de campo que drena en una hora;
+  # infiltration_mm_h: lluvia máxima que entra al suelo en una hora [PROVISIONAL].
+  soils:
+    arenoso: { theta_fc: 0.12, theta_wp: 0.05, theta_sat: 0.40, drainage_per_h: 0.45, infiltration_mm_h: 30.0 }
+    franco_arenoso: { theta_fc: 0.23, theta_wp: 0.11, theta_sat: 0.43, drainage_per_h: 0.30, infiltration_mm_h: 20.0 }
+    franco: { theta_fc: 0.25, theta_wp: 0.12, theta_sat: 0.46, drainage_per_h: 0.20, infiltration_mm_h: 12.0 }
+    arcilloso: { theta_fc: 0.36, theta_wp: 0.22, theta_sat: 0.50, drainage_per_h: 0.06, infiltration_mm_h: 4.0 }
+    andisol: { theta_fc: 0.50, theta_wp: 0.28, theta_sat: 0.66, drainage_per_h: 0.25, infiltration_mm_h: 25.0 }
+  root_depth_m: [0.4, 0.6]                     # 80-90 % de raicillas en 60 cm [UMBRALES 1.3]
+  # Distancia a un río, quebrada o embalse: un cuarto de las fincas es ribereña.
+  water_distance_m:
+    riverside: { share: 0.25, range: [20, 200] }
+    middle: { share: 0.50, range: [200, 1000] }
+    far: { share: 0.25, range: [1000, 4000] }
+  water_table:                                 # nivel freático [PROVISIONAL]
+    base_m: 1.0              # a la orilla del agua
+    m_per_100m: 0.4          # cuánto baja por cada 100 m de distancia
+    sd_m: 0.4
+    floor_m: 0.2
+    max_m: 15.0
+    rise_max_m: 1.5          # cuánto sube con lluvias fuertes en las fincas ribereñas
+    rise_ref_mm: 150.0       # lluvia de 7 días que lo sube por completo
+    rise_scale_m: 400.0      # el efecto se desvanece con la distancia al agua
+    raised_bed_extra_m: 0.4  # los camellones alejan las raíces del agua [UMBRALES 1.3]
+  capillary_rise:                              # aporte desde el nivel freático [PROVISIONAL]
+    max_mm_h: 0.15           # ~3,6 mm/día con el agua al pie de las raíces
+    decay_m: 0.6
+  groundwater_flood_per_h: 0.2                 # qué tan rápido se encharca si el freático sube a las raíces
+  slope_pct: [0, 60]                           # ladera andina
+  slope_runoff_full_pct: 200.0                 # escorrentía extra = pendiente / este valor [PROVISIONAL]
+  raised_beds_share: 0.5
+  raised_bed_drainage_factor: 1.5
+  tree_age_years: [1, 15]
+  kc: { young: 0.60, mature: 0.85, years_to_mature: 5 }   # Kc ini y mid del aguacate [FAO-56 cuadro 12]
+  irrigation_rate_mm_h: [0.4, 1.5]             # goteo: 4 a 8 goteros de 4 L/h en 20-40 m² por árbol
+  management_weights: { firmware: 0.5, calendar: 0.2, manual: 0.2, rainfed: 0.1 }
+
+climate:
+  temp_sea_level_c: 28.0     # gradiente térmico andino ~0,58 °C por 100 m [PROVISIONAL]
+  lapse_c_per_m: 0.0058
+  seasonal_temp_amp_c: 0.7   # algo más fresco en los picos de lluvia
+  temp_anomaly: { sd_c: 1.0, persistence: 0.7 }
+  rain_day_cooling_c: 1.5
+  dtr_c: { clear: 11.0, cloudy: 5.0 }          # amplitud diaria de temperatura
+  near_water: { scale_m: 300.0, dtr_factor: 0.85, dewpoint_depression_factor: 0.6 }
+  rain:
+    # Régimen bimodal andino: lluvias de marzo a mayo y de septiembre a noviembre [UMBRALES 1.1].
+    peak_doy: 105            # pico de abril; el segundo cae seis meses después
+    season_amplitude: 0.45
+    wet_after_dry: 0.30      # cadena de Markov de días con lluvia: rachas secas y lluviosas
+    wet_after_wet: 0.62
+    max_wet_probability: 0.95
+    mean_mm: 9.0             # ~1.200-2.000 mm/año según la finca y la fase de ENSO
+    gamma_shape: 0.75        # muchos días de poca lluvia y pocos aguaceros
+    storm_share: 0.02        # aguaceros extremos
+    storm_factor: 3.0
+    convective_peak_hour: 15 # tormentas de tarde
+    convective_sd_h: 3.0
+    max_storm_hours: 5
+  # ENSO: El Niño seca y calienta; La Niña moja (IDEAM) [PROVISIONAL en magnitud].
+  enso:
+    nino: { share: 0.25, rain_factor: 0.7, temp_c: 0.8, drought_factor: 1.8, frost_factor: 2.0 }
+    nina: { share: 0.25, rain_factor: 1.3, temp_c: -0.4, drought_factor: 0.5, frost_factor: 0.5 }
+    neutral: { share: 0.50, rain_factor: 1.0, temp_c: 0.0, drought_factor: 1.0, frost_factor: 1.0 }
+  drought: { rate_per_year: 0.6, length_days: [15, 45], wet_factor: 0.15 }   # veranillos largos
+  heatwave: { rate_per_year: 1.0, length_days: [3, 10], extra_c: [2.0, 4.5] }
+  # Heladas por radiación en noches despejadas sobre ~1.900 m, más frecuentes con El Niño.
+  frost: { min_altitude_m: 1900, share_per_500m: 0.03, max_cloudiness: 0.3, drop_c: [3.0, 6.0] }
+  cloudiness_beta: { wet: [5.0, 2.0], dry: [2.0, 4.0] }
+  dewpoint_depression_c: { wet: [0.3, 1.5], dry: [2.0, 5.0] }
+  wind_ms: { median: 1.5, sd_log: 0.4 }
+
+forecast:                    # Open-Meteo: modelo por celda de ~9-11 km, no la lluvia de la finca
+  grid_bias_sd_log: 0.35     # (clima sintético) sesgo fijo de la celda frente a la finca
+  daily_error_sd_log: 0.5    # (clima sintético) error día a día de la lluvia modelada
+  # Error del pronóstico a un día, medido con la API de corridas anteriores de Open-Meteo
+  # (2024-2025, San Vicente de Chucurí y California): error logarítmico de 1,04-1,17, sesgo
+  # de -0,19 a -0,98, correlación diaria 0,36-0,45 y 15-21 % de días con lluvia sin pronosticar.
+  amount_error_sd_log: 1.1
+  amount_bias_log: -0.4
+  missed_rain_share: 0.18    # días en que el pronóstico no ve la lluvia
+  missed_rain_factor: 0.05
+  et0_error_sd_log: 0.15     # ET0 de la celda frente a la de la finca [PROVISIONAL]
+  prob_intercept: -1.6       # probabilidad = logística(a + b·ln(1 + lluvia de la celda en 24 h) + ruido)
+  prob_slope: 1.1
+  prob_noise_sd: 0.8
+  noise_persistence: 0.95    # el pronóstico cambia poco de una hora a la siguiente
+  outage: { rate_per_year: 6, hours: [1, 12] }
+
+sensors:
+  dht_weights: { dht22: 0.5, dht11: 0.5 }      # el DHT11 es el del inventario (FDC)
+  dht:
+    dht22: { temp_sd_c: 0.3, temp_bias_c: 0.5, rh_sd_pct: 2.0, rh_bias_pct: 3.0, resolution: 0.1, rh_range: [0.0, 100.0], temp_range: [-40.0, 80.0] }
+    dht11: { temp_sd_c: 1.0, temp_bias_c: 2.0, rh_sd_pct: 3.0, rh_bias_pct: 5.0, resolution: 1.0, rh_range: [20.0, 90.0], temp_range: [0.0, 50.0] }
+  # YL-100 resistivo con calibración de dos puntos (seco y en agua) [UMBRALES 2.1.1]: no dice
+  # dónde está la capacidad de campo de cada suelo, así que el mismo % significa cosas distintas.
+  soil:
+    gain: [0.85, 1.15]
+    offset_sd_pct: 5.0
+    curve_exponent: [0.7, 1.3]                 # respuesta no lineal de la conductividad
+    noise_sd_pct: 1.0      # media horaria de 60 lecturas (READ_INTERVAL_MS = 60 s); cada lectura ~2 puntos
+    drift_pct_per_year: [0.0, 15.0]            # corrosión de los electrodos: lee cada vez más seco
+    residual_fraction_of_wp: 0.5
+  salinity: { rate_per_year: 3, jump_pct: [3.0, 10.0], decay_days: 10 }    # abonadas: la sal sube la lectura
+  ldr_threshold_w_m2: [5.0, 80.0]              # el potenciómetro del módulo LDR fija el umbral
+  faults:
+    soil_stuck: { rate_per_year: 1.0, hours: [6, 72] }          # lectura congelada
+    soil_disconnected: { rate_per_year: 0.5, hours: [2, 48] }   # sonda suelta: ADC 4095 = 0 %
+    dht_dropout: { rate_per_year: 2.0, hours: [1, 24] }
+    node_offline: { rate_per_year: 4.0, hours: [1, 48] }        # sin Wi-Fi o sin energía
+
+management:
+  # Firmware v1.5 [UMBRALES 2.1.1]: riega con 30 % o menos. Cada sesión dura como mucho
+  # duration_s (≤ 1 h, salvaguarda) y se vuelve a evaluar; el productor limita las horas de bomba
+  # al día [PROVISIONAL]. El 85 % de parada solo corta antes una sesión ya empezada.
+  firmware: { trigger_pct: 30.0, stop_pct: 85.0, max_hours_per_day: 4 }
+  calendar: { every_days: [2, 4], hours: [2, 4], start_hour: 6 }
+  manual: { sessions_per_week: [1, 4], hours: [1, 3] }
+  pump_failure: { rate_per_year: 2.0, hours: [24, 168] }

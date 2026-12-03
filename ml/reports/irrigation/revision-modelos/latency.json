@@ -1,0 +1,29 @@
+{
+  "description": "Latencia de services/inference con irrigation-0.2.0 (model.joblib de producción, scikit-learn 1.9.1) y una serie de 721 h. HTTP: python -m avonitor_ml.tasks.irrigation.review_latency --repeats 200, contra uvicorn de un worker (como el Dockerfile) en 127.0.0.1. En proceso: funciones de avonitor_inference medidas por separado (mediana de 200).",
+  "measured_at": "2026-11-26",
+  "payload_bytes": { "predict_721h": 244387, "quality_72h": 24405 },
+  "machines": {
+    "neo (Intel Core i9-14900, 32 hilos)": {
+      "http_serial_default_threads": {
+        "predict": { "p50_ms": 12.4, "p95_ms": 16.5 },
+        "quality": { "p50_ms": 1.8, "p95_ms": 2.0 },
+        "predict_requests_per_s_by_clients": { "1": 70.1, "2": 22.1, "4": 22.1, "8": 19.3 }
+      },
+      "http_serial_OMP_NUM_THREADS_1": {
+        "predict": { "p50_ms": 9.4, "p95_ms": 9.9 },
+        "quality": { "p50_ms": 1.7, "p95_ms": 1.8 },
+        "predict_requests_per_s_by_clients": { "1": 102.3, "2": 92.8, "4": 47.2, "8": 23.9 }
+      },
+      "in_process_default_threads_ms": { "validate": 1.1, "series": 1.83, "features": 3.05, "predict_proba_1_row": 3.4, "predict_proba_200_rows": 3.64, "full_predict": 9.21 },
+      "in_process_OMP_NUM_THREADS_1_ms": { "validate": 1.14, "series": 1.9, "features": 3.12, "predict_proba_1_row": 1.99, "predict_proba_200_rows": 3.44, "full_predict": 7.23 }
+    },
+    "equipo local de desarrollo (Intel Core i7-7700, 8 hilos)": {
+      "http_serial_default_threads": {
+        "predict": { "p50_ms": 30.5, "p95_ms": 34.7 },
+        "quality": { "p50_ms": 5.0, "p95_ms": 6.4 },
+        "predict_requests_per_s_by_clients": { "1": 31.8, "2": 25.7, "4": 22.4, "8": 21.2 }
+      },
+      "in_process_default_threads_ms": { "validate": 3.56, "series": 5.07, "features": 8.15, "predict_proba_1_row": 7.56, "predict_proba_200_rows": 7.75, "full_predict": 22.74 }
+    }
+  }
+}

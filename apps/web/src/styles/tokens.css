@@ -1,0 +1,254 @@
+/*
+ * Tokens de diseño de AvoNitor. La paleta (docs/marca/guia-visual.md, sección 4) equilibra el
+ * verde de la marca con neutros y colores de apoyo: verde aguacate para la identidad y lo que
+ * está bien, crema y grises para fondos y texto, azul riego para el agua, amarillo cultivo
+ * para lo que hay que mirar y rojo solo para lo crítico. Las pruebas del 23/11 pidieron menos
+ * verde: antes fondos, texto, navegación y botones eran todos verdes y nada se distinguía.
+ * Los de datos (--var-*) distinguen las variables de los sensores y los de estado cumplen
+ * contraste AA. Los componentes solo usan los tokens semánticos (--surface, --text…), así el
+ * modo oscuro cambia únicamente aquí.
+ */
+:root {
+  /* Verde aguacate: identidad, botón principal y estado correcto. El 600 es el de la marca;
+     el 700, el que aguanta texto pequeño sobre blanco o crema (5.2:1 y 4.8:1). */
+  --color-avocado-800: #2f6a22;
+  --color-avocado-700: #3d7a2c;
+  --color-avocado-600: #4e8f3a;
+  /* Verde hoja: acentos y series; no sirve para texto pequeño sobre claro (2.7:1). */
+  --color-leaf-500: #6baf45;
+  --color-leaf-300: #a6d07f;
+  --color-leaf-100: #e4f1d8;
+  /* Crema y grafito: fondos, tarjetas, bordes y texto. */
+  --color-cream-50: #f7f5ee;
+  --color-cream-100: #f1efe7;
+  --color-cream-200: #eae7dd;
+  --color-line-200: #e3dfd3;
+  --color-line-300: #c9c4b5;
+  --color-graphite-500: #66655e;
+  --color-graphite-700: #4a4a45;
+  --color-graphite-900: #2e2e2e;
+  --color-graphite-950: #1a1f18;
+  --color-ink-950: #10120f;
+  --color-white: #ffffff;
+  /* Azul riego: agua, información y humedad. El 600 es para gráficos y el 700, para texto. */
+  --color-water-700: #276c86;
+  --color-water-600: #2d7d9a;
+  --color-water-300: #6db6d2;
+  --color-water-100: #dcedf3;
+  /* Amarillo cultivo: lo que llama a la acción en la presentación y las advertencias. */
+  --color-corn-500: #d9b44a;
+  --color-corn-100: #fbf3da;
+
+  /*
+   * Nombres heredados de la paleta anterior (LogoV1). Hay estilos que aún los usan
+   * directamente; apuntan a la paleta nueva para que todo cambie desde aquí.
+   */
+  --color-forest-950: var(--color-graphite-950);
+  --color-forest-900: var(--color-graphite-900);
+  --color-forest-800: var(--color-graphite-700);
+  --color-forest-700: var(--color-avocado-800);
+  --color-brand-700: var(--color-avocado-700);
+  --color-brand-600: var(--color-avocado-600);
+  --color-mint-50: var(--color-cream-50);
+  --color-teal-700: var(--color-water-700);
+  --color-teal-300: var(--color-water-300);
+  --color-teal-100: var(--color-water-100);
+
+  /* Acentos de datos: tierra para temperatura y sol para luz (solo íconos y barras). */
+  --color-clay-600: #b5652b;
+  --color-clay-100: #f8e4d3;
+  --color-sun-500: #d99a18;
+  --color-sun-100: #fbefcf;
+
+  --color-amber-800: #7a4d00;
+  --color-amber-100: #fbf1d3;
+  --color-red-700: #b42318;
+  --color-red-100: #fdeceb;
+
+  --font-sans: 'Inter Variable', 'Inter', Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', Arial, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  /* Esquina de hoja: tres esquinas redondeadas y una casi recta, firma visual de la marca. */
+  --radius-leaf: 28px 28px 28px 8px;
+  --radius-pill: 999px;
+  --space-unit: 8px;
+  --touch-target: 48px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+
+  --bg: var(--color-cream-50);
+  --bg-pattern: rgb(46 46 46 / 4%);
+  --surface: var(--color-white);
+  --surface-raised: var(--color-white);
+  --surface-soft: var(--color-cream-100);
+  --surface-sunken: var(--color-cream-200);
+  --text: var(--color-graphite-900);
+  --text-muted: var(--color-graphite-700);
+  --text-subtle: var(--color-graphite-500);
+  --border: var(--color-line-200);
+  --border-strong: var(--color-line-300);
+  --primary: var(--color-avocado-700);
+  --primary-hover: var(--color-avocado-800);
+  --on-primary: var(--color-white);
+  --accent: var(--color-avocado-700);
+  --accent-soft: var(--color-leaf-100);
+  /* Degradado de la marca, para acentos grandes (no para texto pequeño). */
+  --brand-gradient: linear-gradient(135deg, var(--color-leaf-500), var(--color-avocado-600));
+  /* Presentación: fondo grafito con la foto del cultivo; no cambia con el modo. */
+  --hero-bg: var(--color-graphite-950);
+  --hero-text: var(--color-cream-50);
+  --hero-muted: #dcd9cf;
+  --hero-line: rgb(247 245 238 / 14%);
+  /* Botón principal de la presentación: amarillo cultivo con texto grafito (6.8:1). */
+  --hero-accent: var(--color-corn-500);
+  --hero-accent-hover: #e6c66a;
+  --hero-on-accent: var(--color-graphite-900);
+  --hero-surface: rgb(247 245 238 / 10%);
+  --hero-surface-strong: rgb(26 31 24 / 72%);
+  --nav-bg: var(--color-graphite-900);
+  --nav-text: #d8d6ce;
+  --nav-active-bg: var(--color-leaf-100);
+  --nav-active-text: #24331d;
+  /* La navegación es grafito en los dos modos: sus estados usan tonos claros. */
+  --nav-live: var(--color-leaf-500);
+  --nav-warning: var(--color-corn-500);
+  --ok: var(--color-avocado-800);
+  --ok-bg: var(--color-leaf-100);
+  --info: var(--color-water-700);
+  --info-bg: var(--color-water-100);
+  --warning: var(--color-amber-800);
+  --warning-bg: var(--color-amber-100);
+  --danger: var(--color-red-700);
+  --danger-bg: var(--color-red-100);
+
+  --var-soil: var(--color-avocado-700);
+  --var-soil-bg: var(--color-leaf-100);
+  --var-temp: var(--color-clay-600);
+  --var-temp-bg: var(--color-clay-100);
+  --var-humidity: var(--color-teal-700);
+  --var-humidity-bg: var(--color-teal-100);
+  --var-light: var(--color-sun-500);
+  --var-light-bg: var(--color-sun-100);
+  --var-ph: #6b5bb5;
+  --var-ph-bg: #e9e5f7;
+
+  --chart-main: var(--color-avocado-700);
+  --chart-band: var(--color-leaf-100);
+  --chart-grid: var(--color-line-200);
+
+  /* Series de las gráficas de la consola: una por variable, por nodo y para el agua. */
+  --series-soil: var(--var-soil);
+  --series-temp: var(--var-temp);
+  --series-humidity: var(--var-humidity);
+  --series-light: var(--var-light);
+  --series-ph: var(--var-ph);
+  --series-water: var(--color-water-600);
+  --series-node-1: var(--color-avocado-700);
+  --series-node-2: var(--color-clay-600);
+  --series-node-3: var(--color-teal-700);
+  --series-node-4: var(--var-ph);
+  --series-node-5: var(--color-sun-500);
+  --series-recommendation: var(--color-water-600);
+
+  /*
+   * Croquis 3D de la consola. Son colores naturales (terreno, cielo, agua) que no están en
+   * la guía; el mapa los lee de aquí para que el modo oscuro los cambie en un solo lugar.
+   */
+  --scene-grass: #93a35f;
+  --scene-earth: #c2a676;
+  --scene-rock: #a99f8a;
+  --scene-soil-dry: #d0a865;
+  --scene-soil-wet: #2f5b3f;
+  --scene-canopy: #2c5a2e;
+  --scene-canopy-light: #4e7f37;
+  --scene-forest: #2b4729;
+  --scene-trunk: #5b4330;
+  --scene-water: var(--color-teal-300);
+  --scene-pipe: #7c8c8f;
+  --scene-road: #cfc6b5;
+  --scene-structure: #e9e4d8;
+  --scene-sky-day: #cfdfe2;
+  --scene-sky-dusk: #ecc9a2;
+  --scene-sky-night: #1b2833;
+  /* Luz de luna: pálida y fría, para que de noche el terreno se lea sin parecer de día. */
+  --scene-moonlight: #a9bcd8;
+  --scene-node: var(--color-mint-50);
+  --scene-node-online: var(--color-leaf-500);
+  --scene-node-offline: #8a948c;
+  --scene-alert: var(--color-red-700);
+  --scene-select: var(--color-teal-300);
+  /* Clima del croquis: gotas, cielo de aguacero y suelo reseco (grietas, polvo, copas pálidas) */
+  --scene-rain: #c4d6dc;
+  --scene-sky-storm: #7f8b90;
+  --scene-soil-cracked: #7a5a38;
+  --scene-canopy-dry: #8f9348;
+  --scene-dust: #dcc79e;
+
+  --shadow-sm: 0 1px 2px rgb(46 46 46 / 6%);
+  --shadow-md: 0 6px 20px -8px rgb(46 46 46 / 16%);
+  --shadow-lg: 0 18px 40px -16px rgb(46 46 46 / 26%);
+
+  color-scheme: light;
+}
+
+/*
+ * Modo oscuro según la guía (sección 7): fondos grafito casi negros y el verde solo como
+ * acento. Lo activa `<html data-theme="dark">` (lib/theme.js): el del sistema o el que eligió
+ * la persona.
+ */
+:root[data-theme='dark'] {
+  --bg: #151714;
+  --bg-pattern: rgb(247 245 238 / 3%);
+  --surface: #1d201c;
+  --surface-raised: #242823;
+  --surface-soft: #282c27;
+  --surface-sunken: #10120f;
+  --text: #f3f2ec;
+  --text-muted: #d6d4cb;
+  --text-subtle: #a9a79d;
+  --border: #33372f;
+  --border-strong: #4a4f45;
+  --primary: var(--color-leaf-500);
+  --primary-hover: var(--color-leaf-300);
+  --on-primary: #142010;
+  --accent: #8dc46a;
+  --accent-soft: #24331d;
+  --hero-bg: #10130f;
+  --nav-bg: var(--color-ink-950);
+  --ok: #8dc46a;
+  --ok-bg: #24331d;
+  --info: var(--color-water-300);
+  --info-bg: #173039;
+  --warning: #e9c766;
+  --warning-bg: #3a3016;
+  --danger: #ff8a80;
+  --danger-bg: #43201d;
+  --var-soil: #8dc46a;
+  --var-soil-bg: #24331d;
+  --var-temp: #f0a067;
+  --var-temp-bg: #3f2a1b;
+  --var-humidity: var(--color-teal-300);
+  /* En oscuro, el verde y el barro de los nodos 1 y 2 casi no se veían sobre el fondo. */
+  --series-node-1: var(--color-leaf-300);
+  --series-node-2: #f0a067;
+  --series-node-3: var(--color-teal-300);
+  --var-humidity-bg: #173039;
+  --var-light: #f2c14e;
+  --var-light-bg: #3d3313;
+  --var-ph: #b4a8f0;
+  --var-ph-bg: #2c2848;
+  --chart-main: #8dc46a;
+  --chart-band: #2c3a25;
+  --chart-grid: #30352d;
+  --series-water: var(--color-water-300);
+  --series-recommendation: var(--color-water-300);
+  --shadow-md: 0 6px 20px -8px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 18px 40px -16px rgb(0 0 0 / 60%);
+
+  color-scheme: dark;
+}

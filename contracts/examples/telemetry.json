@@ -1,0 +1,15 @@
+{
+  "schema": "telemetry.v2",
+  "node_id": "nodo-01",
+  "ts": "2026-10-01T14:30:00Z",
+  "seq": 1284,
+  "readings": {
+    "soil_moisture_pct": 38.5,
+    "soil_adc_raw": 3149,
+    "air_temperature_c": 24.1,
+    "air_humidity_pct": 71.0,
+    "light_detected": true
+  },
+  "sensors": { "soil_moisture_1_pct": 37.9, "soil_moisture_2_pct": 39.1 },
+  "rssi_dbm": -67
+}

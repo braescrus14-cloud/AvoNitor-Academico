@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avonitor/contracts/node-status.v1.json",
+  "title": "Estado de un nodo",
+  "type": "object",
+  "required": ["schema", "online"],
+  "properties": {
+    "schema": { "const": "node-status.v1" },
+    "online": { "type": "boolean" },
+    "firmware_version": { "type": "string" },
+    "uptime_s": { "type": "integer", "minimum": 0 },
+    "valve_open": { "type": "boolean" },
+    "ts": { "type": "string", "format": "date-time" }
+  }
+}

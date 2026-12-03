@@ -1,0 +1,89 @@
+# Sirve la web compilada y reenvía /api a la API. ${API_UPSTREAM} y ${PORT} los sustituye la
+# imagen de nginx al arrancar (por defecto api:8000, el servicio de infra/compose.yaml, y 8080).
+
+# Detrás de Cloudflare Tunnel (servidores del CIAI) la conexión llega en HTTP y Cloudflare
+# pone el HTTPS: se reenvía a la API el esquema y la IP que informa Cloudflare. Sin ellos
+# (Compose en un equipo) se usan los de la conexión. La web nunca redirige a HTTPS.
+map $http_x_forwarded_proto $forwarded_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+map $http_cf_connecting_ip $client_ip {
+    default $http_cf_connecting_ip;
+    ""      $remote_addr;
+}
+
+# Límite de intentos de inicio de sesión: cada uno cuesta ~0,18 s de CPU y 16 MiB (scrypt),
+# así que sin límite permite adivinar contraseñas y tumbar la API. Este archivo va dentro del
+# contexto http (conf.d), donde se declaran las zonas. Son dos, y se aplican las dos:
+# - Por IP del cliente ($client_ip): 5 por minuto. Detrás de Cloudflare Tunnel la conexión
+#   siempre viene de cloudflared, y Cloudflare reemplaza CF-Connecting-IP con la IP real, así
+#   que es la única forma de separar a los clientes. Sin Cloudflare (puerto abierto en la red)
+#   esa cabecera la puede inventar el cliente y saltarse este límite: por eso existe el otro.
+# - Por conexión ($binary_remote_addr): 60 por minuto. Sin Cloudflare es la IP real y no se
+#   falsea; detrás del túnel es un tope común a todos que acota la CPU que gasta la API.
+# Con dos copias de la web cada una lleva su cuenta: el límite efectivo es el doble.
+limit_req_zone $client_ip zone=login_per_client:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=login_per_peer:1m rate=60r/m;
+
+server {
+    # 0.0.0.0: el servidor alcanza el contenedor por su red, no por localhost.
+    listen 0.0.0.0:${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    # No anunciar la versión de nginx en errores ni cabeceras.
+    server_tokens off;
+
+    # El DNS de la red de contenedores, leído de /etc/resolv.conf al arrancar
+    # (NGINX_ENTRYPOINT_LOCAL_RESOLVERS en el Dockerfile): 127.0.0.11 en Docker, el de la red
+    # en Podman. Resolver en cada petición (y no al arrancar) evita que nginx se caiga si la
+    # API todavía no existe o cambia de IP al reiniciarse.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+    set $api_upstream http://${API_UPSTREAM};
+
+    location /api/ {
+        proxy_pass $api_upstream;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $client_ip;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+
+        # Hereda las cabeceras de arriba; proxy_pass no se hereda y se repite.
+        location ~ ^/api/v1/auth/(login|password)$ {
+            limit_req zone=login_per_client burst=5 nodelay;
+            limit_req zone=login_per_peer burst=20 nodelay;
+            limit_req_status 429;
+            error_page 429 = @login_rate_limited;
+            proxy_pass $api_upstream;
+        }
+    }
+
+    # Misma forma que los errores de la API ({"detail": "..."}) para que la web lo muestre.
+    location @login_rate_limited {
+        default_type "application/json; charset=utf-8";
+        add_header Retry-After 60 always;
+        return 429 '{"detail":"Demasiados intentos de inicio de sesión. Espere un minuto y vuelva a intentarlo."}';
+    }
+
+    # Ruta de salud que consultan el servidor (con wget) y Compose. /healthz queda por compatibilidad.
+    location ~ ^/health(z)?$ {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # Los archivos de /assets llevan hash en el nombre: se pueden guardar en caché sin límite.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        include /etc/nginx/security-headers.conf;
+        try_files $uri =404;
+    }
+
+    # Rutas de React Router (/riego, /alertas…): todas cargan index.html.
+    location / {
+        add_header Cache-Control "no-cache";
+        include /etc/nginx/security-headers.conf;
+        try_files $uri $uri/ /index.html;
+    }
+}

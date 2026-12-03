@@ -1,0 +1,30 @@
+name: CI Firmware
+
+on:
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/ci-firmware.yml"]
+  push:
+    branches: [main, staging]
+    paths: ["firmware/**"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware/sensor-node
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # Plataforma, compilador y bibliotecas (~400 MB): se reusan mientras
+      # platformio.ini no cambie.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            firmware/sensor-node/.pio/libdeps
+          key: pio-${{ runner.os }}-${{ hashFiles('firmware/sensor-node/platformio.ini') }}
+      - run: pip install platformio==6.2.0
+      - run: pio run -e esp32dev
+      - run: pio test -e native

@@ -1,0 +1,152 @@
+/*
+ * Piezas compartidas del marco: botones de ícono con contador y la navegación flotante del
+ * celular (< 768 px). La grilla de la consola está en console.css.
+ */
+.icon-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.icon-button:hover {
+  background: var(--surface-soft);
+}
+
+.icon-button__badge,
+.nav__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--bg);
+  border-radius: var(--radius-pill);
+  background: var(--danger);
+  color: var(--color-white);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* Navegación compartida */
+.nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--nav-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav__link.active {
+  color: var(--nav-active-text);
+  font-weight: 750;
+}
+
+.nav__active {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: var(--nav-active-bg);
+}
+
+.nav__icon,
+.nav__label {
+  position: relative;
+}
+
+/* Etiqueta larga solo en la barra lateral de escritorio; en el resto, la corta. */
+.nav__label--long {
+  display: none;
+}
+
+.nav__section-title {
+  display: none;
+  margin: 0;
+  padding: 0 14px 4px;
+  color: rgb(216 214 206 / 60%);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Barra flotante inferior (celular) */
+.nav--bottom {
+  position: fixed;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 12px;
+  z-index: 20;
+  padding: 6px;
+  border-radius: 24px;
+  background: var(--nav-bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.nav--bottom ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.nav--bottom .nav__link {
+  min-height: 60px;
+  padding: 8px 2px 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .nav--bottom {
+    display: none;
+  }
+}
+
+/* Subpestañas de una sección (Sistema): se desplazan de lado si no caben. */
+.section-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: calc(var(--space-unit) * 2);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-tabs__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.section-tabs__link:hover {
+  color: var(--text);
+}
+
+.section-tabs__link.active {
+  border-bottom-color: var(--primary);
+  color: var(--text);
+}

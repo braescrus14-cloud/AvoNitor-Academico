@@ -1,0 +1,548 @@
+/* Portada de la presentación: la foto de aguacates en la rama, oscurecida a la izquierda
+   para que el texto se lea, el nombre, las entradas y las lecturas de la finca de
+   demostración en tarjetas de vidrio. Debajo, las tarjetas de lo que hace y el video. La
+   foto se ve igual en modo claro y oscuro: el texto de la portada siempre va sobre oscuro. */
+
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  margin: 0 var(--space-unit);
+  padding: calc(var(--space-unit) * 5) calc(var(--space-unit) * 2.5);
+  overflow: hidden;
+  border-radius: var(--radius-leaf);
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.landing-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Los aguacates están a la derecha de la foto: en el celular no se recortan. */
+  object-position: 78% center;
+}
+
+/* Grafito sobre la foto: más denso donde va el texto, abierto donde están los aguacates. */
+.landing-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(26 31 24 / 82%) 0%,
+    rgb(26 31 24 / 70%) 55%,
+    rgb(26 31 24 / 88%) 100%
+  );
+  content: '';
+}
+
+.landing-hero__layout {
+  display: grid;
+  gap: calc(var(--space-unit) * 4);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.landing-hero__copy {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  justify-items: start;
+  max-width: 640px;
+}
+
+.landing-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--hero-line);
+  border-radius: var(--radius-pill);
+  background: var(--hero-surface);
+  color: var(--hero-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.landing-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 1.8rem + 6vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.landing-hero__tagline {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.landing-hero__lead {
+  max-width: 56ch;
+  color: var(--hero-muted);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.landing-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.landing-cta {
+  background: var(--hero-accent);
+  color: var(--hero-on-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.landing-cta:hover {
+  background: var(--hero-accent-hover);
+}
+
+.landing-hero__secondary {
+  border-color: var(--hero-line);
+  background: var(--hero-surface);
+  color: var(--hero-text);
+}
+
+.landing-hero__secondary:hover {
+  background: var(--hero-surface-strong);
+}
+
+.landing-hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--hero-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.landing-hero__highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-hero__highlights svg {
+  color: var(--hero-accent);
+}
+
+/* Lecturas de la finca de demostración, en vidrio sobre la foto */
+.hero-readings {
+  display: grid;
+  gap: 10px;
+}
+
+.hero-reading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hero-line);
+  border-radius: var(--radius-card);
+  background: var(--hero-surface-strong);
+  backdrop-filter: blur(12px);
+}
+
+.hero-reading__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hero-surface);
+  color: var(--hero-accent);
+}
+
+.hero-reading--soil .hero-reading__icon {
+  color: var(--color-leaf-300);
+}
+
+.hero-reading--humidity .hero-reading__icon {
+  color: var(--color-water-300);
+}
+
+.hero-reading__text {
+  display: grid;
+  gap: 2px;
+}
+
+.hero-reading__label {
+  color: var(--hero-muted);
+  font-size: 0.875rem;
+}
+
+.hero-reading strong {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1.1;
+}
+
+.hero-readings__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hero-muted);
+  font-size: 0.8125rem;
+}
+
+.hero-readings__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-leaf-500);
+  box-shadow: 0 0 0 4px rgb(107 175 69 / 25%);
+}
+
+/* Las cuatro tarjetas bajo la portada */
+.hero-features {
+  display: grid;
+  gap: calc(var(--space-unit) * 1.5);
+  max-width: 1200px;
+  margin: calc(var(--space-unit) * 3) auto 0;
+  padding: 0 calc(var(--space-unit) * 1.5);
+}
+
+.hero-feature {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: calc(var(--space-unit) * 2.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-feature h3 {
+  font-size: 1.125rem;
+}
+
+.hero-feature p {
+  color: var(--text-muted);
+}
+
+.hero-feature__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+}
+
+.hero-feature__icon--soil {
+  background: var(--var-soil-bg);
+  color: var(--var-soil);
+}
+
+.hero-feature__icon--ph {
+  background: var(--var-ph-bg);
+  color: var(--var-ph);
+}
+
+.hero-feature__icon--humidity {
+  background: var(--var-humidity-bg);
+  color: var(--var-humidity);
+}
+
+.hero-feature__icon--light {
+  background: var(--var-light-bg);
+  color: var(--var-light);
+}
+
+/* Video del producto */
+.landing-hero__video {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: calc(var(--space-unit) * 4) auto 0;
+  padding: 0 calc(var(--space-unit) * 1.5);
+}
+
+.hero-video {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow:
+    var(--shadow-lg),
+    0 40px 80px -40px rgb(26 31 24 / 35%);
+}
+
+.hero-video__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px calc(var(--space-unit) * 2);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 0.8125rem;
+}
+
+.hero-video__dots {
+  display: none;
+  gap: 6px;
+}
+
+.hero-video__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.hero-video__url {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hero-video__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hero-video__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-forest-950);
+}
+
+.hero-video__screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-video__big-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-target);
+  padding: 12px 22px 12px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--hero-accent);
+  color: var(--hero-on-accent);
+  box-shadow: var(--shadow-lg);
+  font: inherit;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.hero-video__big-play:hover {
+  background: var(--hero-accent-hover);
+}
+
+.hero-video__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px calc(var(--space-unit) * 1.5);
+  border-top: 1px solid var(--border);
+}
+
+.hero-video__button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.hero-video__button:hover {
+  background: var(--surface-soft);
+}
+
+.hero-video__progress {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  cursor: pointer;
+}
+
+.hero-video__progress::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0;
+}
+
+.hero-video__progress > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--brand-gradient);
+}
+
+.hero-video__progress > i {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  transform: translate(-50%, -50%);
+}
+
+.hero-video__time {
+  flex: none;
+  color: var(--text-subtle);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.hero-video__chapters {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0 calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 1.5);
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.hero-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.hero-chapter:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.hero-chapter.is-active {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.hero-chapter__time {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.hero-chapter.is-active .hero-chapter__time {
+  background: rgb(255 255 255 / 16%);
+  color: inherit;
+}
+
+@media (max-width: 559px) {
+  .hero-video__url {
+    display: none;
+  }
+}
+
+@media (min-width: 560px) {
+  .landing-hero {
+    margin: 0 calc(var(--space-unit) * 2);
+    padding: calc(var(--space-unit) * 7) calc(var(--space-unit) * 5);
+  }
+
+  .hero-readings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-readings__note {
+    grid-column: 1 / -1;
+  }
+
+  .hero-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 calc(var(--space-unit) * 3);
+  }
+
+  .landing-hero__video {
+    padding: 0 calc(var(--space-unit) * 3);
+  }
+
+  .hero-video__dots {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1000px) {
+  .landing-hero {
+    padding: calc(var(--space-unit) * 10) calc(var(--space-unit) * 7);
+  }
+
+  /* En escritorio el grafito queda a la izquierda y los aguacates se ven a la derecha. */
+  .landing-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgb(26 31 24 / 90%) 0%,
+      rgb(26 31 24 / 72%) 45%,
+      rgb(26 31 24 / 20%) 100%
+    );
+  }
+
+  .landing-hero__photo {
+    object-position: center;
+  }
+
+  .landing-hero__layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  }
+
+  .hero-readings {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

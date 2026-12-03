@@ -1,0 +1,696 @@
+/*
+ * Riego en filas parejas: a la izquierda la válvula y el agua de hoy, a la derecha la bomba,
+ * las dos columnas con la misma altura (la última tarjeta de la izquierda crece hasta el pie de
+ * la bomba), y debajo, a lo ancho, los litros por día.
+ */
+.irrigation-layout {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  align-items: stretch;
+}
+
+.irrigation-layout__valve {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: calc(var(--space-unit) * 2);
+}
+
+@media (min-width: 1024px) {
+  .irrigation-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(var(--space-unit) * 3);
+  }
+
+  .irrigation-layout__valve {
+    gap: calc(var(--space-unit) * 3);
+  }
+}
+
+/* Al estirarse a la altura de la vecina, el contenido queda arriba y no se reparten huecos. */
+.irrigation-layout .card {
+  align-content: start;
+}
+
+/* Dentro de su propia tarjeta, el histórico no necesita la raya que lo separaba de la bomba. */
+.water-history-card .water-history {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Dial de la válvula */
+.valve-card {
+  justify-items: center;
+}
+
+.valve-card .card__header {
+  width: 100%;
+}
+
+.valve-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(220px, 70vw);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface-soft);
+}
+
+.valve-dial > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.valve-dial__track {
+  fill: none;
+  stroke: var(--surface-sunken);
+  stroke-width: 10;
+}
+
+.valve-dial--open {
+  background: rgb(109 182 210 / 12%);
+}
+
+.valve-dial--open .valve-dial__track {
+  stroke: rgb(247 245 238 / 15%);
+}
+
+.valve-dial__ring {
+  fill: none;
+  stroke: var(--color-teal-300);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.valve-dial__center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+}
+
+.valve-dial--open .valve-dial__center {
+  color: var(--color-mint-50);
+}
+
+.valve-dial__time {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.valve-dial__caption {
+  color: var(--hero-muted);
+  font-size: 0.8125rem;
+}
+
+/* Agua: dos ondas que suben y bajan dentro del dial mientras la válvula está abierta. */
+.valve-dial__water {
+  position: absolute;
+  inset: 0;
+}
+
+.valve-dial__water span {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  top: 58%;
+  border-radius: 42%;
+  background: rgb(109 182 210 / 22%);
+  animation: wave 7s linear infinite;
+}
+
+.valve-dial__water span:last-child {
+  top: 62%;
+  border-radius: 40%;
+  background: rgb(109 182 210 / 16%);
+  animation-duration: 11s;
+}
+
+@keyframes wave {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.valve-card__detail {
+  color: var(--hero-muted);
+  text-align: center;
+}
+
+.valve-card__detail strong {
+  color: var(--color-white);
+}
+
+/* Duración */
+.stepper {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-unit);
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--surface-soft);
+}
+
+.stepper__button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.stepper__button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.stepper__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.stepper__value {
+  display: grid;
+  justify-items: center;
+}
+
+.stepper__value strong {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.stepper__value span {
+  color: var(--text-subtle);
+  font-size: 0.8125rem;
+}
+
+.confirm-box {
+  display: grid;
+  gap: 12px;
+  padding: calc(var(--space-unit) * 2);
+  border: 1.5px solid var(--info);
+  border-radius: 16px;
+  background: var(--info-bg);
+}
+
+/* Aviso de lluvia (DEC-004) dentro de la confirmación: informa, no bloquea. */
+.confirm-box__warning {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 0.9375rem;
+}
+
+.confirm-box__actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-unit);
+}
+
+/* Encendido manual dentro de la tarjeta de la válvula cerrada */
+.manual-start {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.manual-start__label {
+  font-weight: 600;
+}
+
+/* Última recomendación dentro de la decisión del modelo */
+.model-decision {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Historial como línea de tiempo */
+.timeline {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding-bottom: calc(var(--space-unit) * 2.5);
+}
+
+.timeline__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  bottom: 0;
+  left: 14px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+
+.timeline__item--ok .timeline__dot {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.timeline__item--info .timeline__dot {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.timeline__item--danger .timeline__dot {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.timeline__body {
+  display: grid;
+  gap: 4px;
+}
+
+.timeline__title {
+  font-weight: 650;
+}
+
+/* Consumo de agua */
+.water-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--var-humidity);
+}
+
+.water-total .tabular {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.water-total > span:last-child {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.water-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--var-humidity-bg);
+  color: var(--var-humidity);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+/* Litros del riego en curso */
+.valve-card__water {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  color: var(--hero-muted);
+}
+
+.valve-card__water .icon {
+  align-self: center;
+  color: var(--color-teal-300);
+}
+
+.valve-card__water .tabular {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Bomba: contador de litros, tanque con el agua de la fuente e histórico por día. */
+.pump-panel__nodes {
+  margin: 0;
+}
+
+.pump-panel__counters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pump-panel__counters p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--var-humidity-bg);
+}
+
+.pump-panel__counters strong {
+  font-size: 1.375rem;
+}
+
+.pump-panel__source {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.pump-panel__source > .level-form {
+  grid-column: 1 / -1;
+}
+
+.pump-panel__source dd {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .pump-panel__source {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.pump-panel__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.source-tank {
+  width: 100%;
+  height: auto;
+}
+
+.source-tank__body {
+  fill: var(--surface-soft);
+  stroke: var(--border-strong, var(--border));
+  stroke-width: 2;
+}
+
+.source-tank__water {
+  fill: var(--info);
+  opacity: 0.55;
+  transition:
+    y 0.6s ease-out,
+    height 0.6s ease-out;
+}
+
+.source-tank__mark {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.source-tank__lid {
+  fill: var(--border-strong, var(--border));
+}
+
+.level-form {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.level-form__row {
+  display: flex;
+  gap: 8px;
+}
+
+.level-form__row .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.water-history {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.water-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.water-history__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.water-history__total {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.water-history__total strong {
+  color: var(--text);
+  font-size: 1.125rem;
+}
+
+.water-bars {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 6px;
+  align-items: end;
+  height: 140px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.water-bars--dense {
+  gap: 2px;
+}
+
+.water-bars__day {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px;
+  height: 100%;
+}
+
+.water-bars__bar {
+  align-self: end;
+  height: max(3px, calc(var(--bar, 0) * 100%));
+  border-radius: 6px 6px 2px 2px;
+  background: var(--info);
+  opacity: 0.8;
+  transition: height 0.4s ease-out;
+}
+
+.water-bars__label {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .source-tank__water,
+  .water-bars__bar {
+    transition: none;
+  }
+}
+
+/* Registro de órdenes: tabla en escritorio, un bloque por orden en celular. */
+.command-log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.command-log th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.command-log td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.command-log tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.command-log__num {
+  text-align: right;
+}
+
+.command-log__date {
+  display: block;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .command-log thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .command-log,
+  .command-log tbody,
+  .command-log tr,
+  .command-log td {
+    display: block;
+  }
+
+  .command-log tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .command-log td {
+    padding: 0;
+    border: 0;
+  }
+
+  .command-log td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .command-log__num {
+    text-align: left;
+  }
+}
+
+.pump-form {
+  display: grid;
+  gap: calc(var(--space-unit) * 1.5);
+}
+
+.pump-form__pair {
+  display: grid;
+  gap: calc(var(--space-unit) * 1.5);
+}
+
+@media (min-width: 480px) {
+  .pump-form__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pump-form__nodes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pump-form__nodes label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.pump-form__nodes label:has(input:checked) {
+  border-color: var(--primary);
+}
+
+.pump-form__nodes .field__hint {
+  margin: 0;
+}
+
+.pump-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.pump-admin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-self: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Riego a mano: el formulario va sobre la tabla del registro. */
+.hand-watering-form {
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hand-watering-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.hand-watering-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

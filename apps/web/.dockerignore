@@ -1,0 +1,10 @@
+# Contexto de build de apps/web/Dockerfile: solo el código fuente de la web.
+node_modules
+dist
+.vite
+coverage
+*.log
+.env
+.env.*
+Dockerfile
+.dockerignore

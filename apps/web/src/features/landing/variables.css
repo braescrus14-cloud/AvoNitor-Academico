@@ -1,0 +1,282 @@
+/* «Qué mide» (VariablesSection): la miniatura de cada variable en la baraja y la carta
+   grande, con el día hora por hora (VariableChart) y el rango del sensor. Las columnas y
+   las cifras usan el color de la variable (--var-*); los textos, los de texto. */
+
+/* «Qué mide»: carta en miniatura */
+.variable-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 10px;
+}
+
+.variable-card__icon,
+.variable-stage__icon {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--var-bg);
+  color: var(--var-fg);
+}
+
+.variable-card__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.variable-card__text {
+  display: grid;
+  min-width: 0;
+}
+
+.variable-card__text strong {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variable-card__text small {
+  color: var(--text-subtle);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.variable-card__tag {
+  justify-self: end;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--var-bg);
+  color: var(--var-fg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.variable-card--soil,
+.variable-stage--soil {
+  --var-fg: var(--var-soil);
+  --var-bg: var(--var-soil-bg);
+}
+
+.variable-card--temp,
+.variable-stage--temp {
+  --var-fg: var(--var-temp);
+  --var-bg: var(--var-temp-bg);
+}
+
+.variable-card--humidity,
+.variable-stage--humidity {
+  --var-fg: var(--var-humidity);
+  --var-bg: var(--var-humidity-bg);
+}
+
+.variable-card--light,
+.variable-stage--light {
+  --var-fg: var(--var-light);
+  --var-bg: var(--var-light-bg);
+}
+
+.variable-card--ph,
+.variable-stage--ph {
+  --var-fg: var(--var-ph);
+  --var-bg: var(--var-ph-bg);
+}
+
+/* «Qué mide»: carta grande */
+.variable-stage {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space-unit) * 2.5);
+  height: 100%;
+  padding: calc(var(--space-unit) * 3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-leaf);
+  background: radial-gradient(circle at 100% 0%, var(--var-bg), transparent 45%), var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.variable-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+.variable-stage__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.variable-stage__source {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.variable-stage h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.variable-stage__nodes {
+  flex-basis: 100%;
+}
+
+.variable-stage__summary {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.variable-stage__now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.variable-stage__value {
+  color: var(--var-fg);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 4vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.variable-stage__unit {
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.variable-stage__now small {
+  flex-basis: 100%;
+  color: var(--text-subtle);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.variable-stage__note {
+  flex-basis: 100%;
+  max-width: 52ch;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Mínimo, promedio y máximo del periodo. */
+.variable-stats {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+}
+
+.variable-stats__window {
+  color: var(--text-subtle);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.variable-stats dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.variable-stats__item {
+  display: grid;
+  gap: 2px;
+}
+
+.variable-stats__item + .variable-stats__item {
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.variable-stats dt {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.variable-stats dd {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.variable-stats dd small {
+  color: var(--text-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+/* Dónde cayó el periodo dentro del rango del sensor. */
+.variable-range {
+  display: grid;
+  gap: 8px;
+}
+
+.variable-range__track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+}
+
+.variable-range__track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--var-fg) 55%, transparent);
+}
+
+.variable-range__track b {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--var-fg);
+  box-shadow: var(--shadow-sm);
+  transform: translate(-50%, -50%);
+}
+
+.variable-range__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .variable-stage__nodes {
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .variable-stage__summary {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    align-items: end;
+  }
+}

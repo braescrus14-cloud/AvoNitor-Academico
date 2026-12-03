@@ -1,0 +1,407 @@
+/* Barajas de «Qué mide» y «Páginas de trabajo» (ShowcaseDeck): la carta elegida en grande a
+   la izquierda y las miniaturas apiladas a la derecha. Aquí van la baraja y las cartas de
+   «Páginas de trabajo»; las de «Qué mide» están en variables.css. */
+
+.showcase {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.showcase__stage {
+  min-width: 0;
+  perspective: 1400px;
+}
+
+.showcase__stage-card {
+  height: 100%;
+  transform-origin: right center;
+}
+
+.showcase__deck {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* En celular las miniaturas pasan en una fila que se desliza. */
+.showcase__cards {
+  display: flex;
+  gap: 10px;
+  margin: 0 calc(var(--space-unit) * -2);
+  padding: 6px calc(var(--space-unit) * 2) 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.showcase-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(240px, 70vw);
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition:
+    transform 350ms var(--ease-out),
+    box-shadow 350ms var(--ease-out),
+    border-color 350ms var(--ease-out),
+    opacity 350ms var(--ease-out);
+}
+
+.showcase-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.showcase-card.is-active {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    var(--shadow-md);
+}
+
+/* Barra que mide cuánto falta para pasar a la siguiente carta. */
+.showcase-card__timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--brand-gradient);
+  transform-origin: left;
+  animation: showcase-timer var(--autoplay) linear forwards;
+}
+
+.showcase__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.showcase__toggle:hover {
+  background: var(--surface-soft);
+}
+
+/* Escritorio: baraja a la derecha. Las cartas se encabalgan y se abren en abanico. */
+@media (min-width: 960px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: stretch;
+    gap: calc(var(--space-unit) * 4);
+  }
+
+  /* La baraja acompaña la lectura de la carta grande. */
+  .showcase__deck {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    padding-top: calc(var(--space-unit) * 3);
+    perspective: 900px;
+  }
+
+  .showcase__cards {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .showcase-card {
+    width: 100%;
+    margin-top: -8px;
+    transform: rotateY(-16deg) translateX(calc(var(--offset) * 2px))
+      rotate(calc(var(--offset) * 0.6deg));
+    transform-origin: left center;
+  }
+
+  .showcase-card:first-child {
+    margin-top: 0;
+  }
+
+  .showcase-card:not(.is-active) {
+    opacity: 0.88;
+  }
+
+  .showcase-card:hover,
+  .showcase-card:focus-visible {
+    z-index: 2;
+    opacity: 1;
+    transform: rotateY(-6deg) translateX(-12px);
+  }
+
+  /* La carta activa sale de la baraja hacia el escenario. */
+  .showcase-card.is-active {
+    z-index: 3;
+    opacity: 1;
+    transform: rotateY(0deg) translateX(-28px) scale(1.04);
+  }
+}
+
+/* «Páginas de trabajo»: carta en miniatura */
+.page-card {
+  display: grid;
+  gap: 8px;
+}
+
+.page-card__thumb {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  aspect-ratio: 16 / 7;
+}
+
+.page-card__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.page-card__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+}
+
+.page-card__text > .icon {
+  color: var(--accent);
+}
+
+@media (min-width: 960px) {
+  .showcase--pages .page-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .showcase--pages .page-card__thumb {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* «Páginas de trabajo»: carta grande */
+.page-stage {
+  display: grid;
+  gap: calc(var(--space-unit) * 3);
+  height: 100%;
+  padding: calc(var(--space-unit) * 2);
+  border-radius: var(--radius-leaf);
+  background:
+    radial-gradient(circle at 0% 100%, rgb(217 180 74 / 18%), transparent 50%), var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.page-stage__window {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.page-stage__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.page-stage__dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.page-stage__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.page-stage__shot {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+/* La captura (16:10) baja despacio dentro del marco (16:9), como si alguien la recorriera. */
+.page-stage__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: page-pan 14s ease-in-out infinite alternate;
+}
+
+.page-stage__live {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 6px;
+  max-width: min(320px, 80%);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(6px);
+}
+
+.page-stage__live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page-stage__live-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-leaf-500);
+  animation: pulse-dot 1.6s var(--ease-out) infinite;
+}
+
+.page-stage__copy {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.page-stage__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--brand-gradient);
+  color: var(--color-white);
+}
+
+.page-stage__copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.page-stage__copy p {
+  color: var(--hero-muted);
+}
+
+.page-stage__list {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-stage__list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.page-stage__list li > .icon {
+  margin-top: 3px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--hero-surface);
+  color: var(--hero-accent);
+}
+
+/* En celular la muestra en vivo va bajo la captura, para no taparla. */
+@media (max-width: 559px) {
+  .page-stage__live {
+    position: static;
+    max-width: none;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Escritorio: la captura ocupa todo el ancho y el texto va debajo, en dos columnas. */
+@media (min-width: 1100px) {
+  .page-stage {
+    padding: calc(var(--space-unit) * 3);
+  }
+
+  .page-stage__copy {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 6px 18px;
+  }
+
+  .page-stage__copy h3,
+  .page-stage__copy p {
+    grid-column: 2;
+  }
+
+  .page-stage__icon {
+    grid-row: 1 / span 2;
+  }
+
+  .page-stage__list {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card__timer,
+  .page-stage__shot img {
+    animation: none;
+  }
+}
+
+@keyframes showcase-timer {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes page-pan {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-10%);
+  }
+}

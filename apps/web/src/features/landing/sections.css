@@ -1,0 +1,239 @@
+/* «Cómo funciona»: una sección normal (no se queda fija al bajar); el pulso recorre el
+   diagrama solo o hasta el paso que se toque. Las barajas de «Qué mide» y «Páginas de trabajo» están en showcase.css y
+   «Riego seguro» en safety.css. */
+
+.landing-flow {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 8) calc(var(--space-unit) * 2);
+}
+
+.landing-flow__layout {
+  display: grid;
+  gap: calc(var(--space-unit) * 3);
+}
+
+.landing-flow__copy,
+.landing-flow__head {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.landing-flow h2 {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.flow-steps {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin: calc(var(--space-unit) * 1.5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Riel que une los pasos y se llena hasta el paso activo. */
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 35px;
+  width: 2px;
+  background: var(--border);
+}
+
+.flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--text-subtle);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.flow-step:hover {
+  background: var(--surface-soft);
+}
+
+.flow-step__number {
+  padding-top: 14px;
+  color: var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.flow-step__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--text-subtle);
+  transition:
+    background var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.flow-step__body {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.flow-step__body strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+/* El texto del paso se despliega solo en el activo. */
+.flow-step__text {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.flow-step.is-active {
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text-muted);
+}
+
+.flow-step.is-active .flow-step__number {
+  color: var(--accent);
+}
+
+.flow-step.is-active .flow-step__icon {
+  background: var(--brand-gradient);
+  color: var(--color-white);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+.flow-step.is-active .flow-step__text {
+  max-height: 8em;
+  opacity: 1;
+}
+
+/* Diagrama: la maqueta y su ruta están en `flow/bench.css`. */
+.flow-diagram {
+  position: relative;
+  align-self: center;
+  overflow: hidden;
+  border-radius: var(--radius-leaf);
+}
+
+/* Mientras llega la maqueta, un hueco del mismo tamaño para que la página no salte. */
+.flow-diagram--loading {
+  aspect-ratio: 640 / 420;
+  background: var(--surface-sunken);
+}
+
+/* Aviso de la app junto a cada estación: solo el del paso activo. */
+.flow-signal {
+  --shift-x: -50%;
+  --shift-y: calc(-100% - 18px);
+
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(var(--shift-x), var(--shift-y)) scale(0.85);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+  pointer-events: none;
+}
+
+.flow-signal--below {
+  --shift-y: 34px;
+}
+
+.flow-signal > .icon {
+  color: var(--accent);
+}
+
+.flow-signal.is-active {
+  opacity: 1;
+  transform: translate(var(--shift-x), var(--shift-y)) scale(1);
+}
+
+/* Muestras en vivo de las páginas de trabajo (PlatformPreview) */
+.platform-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.platform-preview--history {
+  display: block;
+  min-width: 180px;
+}
+
+.platform-preview__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Escritorio: los pasos a la izquierda y el diagrama a la derecha. */
+@media (min-width: 960px) {
+  .landing-flow__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: calc(var(--space-unit) * 6);
+  }
+}
+
+@media (max-width: 959px) {
+  /* En celular: el título, el diagrama y debajo los cuatro pasos, todos a la vista. Sin la
+     caja del texto, el título y los pasos se ordenan por separado alrededor del diagrama. */
+  .landing-flow__copy {
+    display: contents;
+  }
+
+  .flow-steps {
+    order: 2;
+  }
+}

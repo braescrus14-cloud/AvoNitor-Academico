@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2E2E2E" />
+    <meta
+      name="description"
+      content="Monitoreo inteligente de cultivos: sensores, riego y alertas."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>AvoNitor</title>
+    <!--
+      Modo claro u oscuro antes de pintar, para que no parpadee: el elegido o el del sistema.
+      Es la regla de resolveTheme (src/lib/theme.js), que lo sigue manejando después.
+    -->
+    <script>
+      (function () {
+        var stored;
+        try {
+          stored = localStorage.getItem('avonitor-theme');
+        } catch (error) {
+          // Almacenamiento bloqueado (ventana privada): se sigue el modo del sistema.
+          stored = null;
+        }
+        var systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark' ? stored : systemDark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

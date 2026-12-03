@@ -1,0 +1,477 @@
+/* Superficies y datos de components/ui. Usan solo tokens de styles/tokens.css. */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+
+.icon {
+  flex: none;
+}
+
+/* Encabezado de página */
+.page-header {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.page-header__text {
+  display: grid;
+  gap: 6px;
+}
+
+.page-header__description {
+  max-width: 60ch;
+  color: var(--text-subtle);
+}
+
+/* En el celular la descripción es contexto, no la acción: más pequeña para que lo que se
+   hace en la pantalla quede a la vista sin desplazarse. */
+@media (max-width: 479px) {
+  .page-header__description {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .page-header__actions {
+    min-width: 320px;
+  }
+}
+
+/* Tarjetas */
+.card {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  min-width: 0;
+  padding: calc(var(--space-unit) * 2.5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.card--soft {
+  background: var(--surface-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.card--hero {
+  overflow: hidden;
+  color: var(--hero-text);
+  background: var(--hero-bg);
+  border: 0;
+  border-radius: var(--radius-leaf);
+  box-shadow: var(--shadow-lg);
+}
+
+.card--hero .muted,
+.card--hero .eyebrow {
+  color: var(--hero-muted);
+}
+
+.card--ok,
+.card--info,
+.card--warning,
+.card--danger {
+  border-left-width: 6px;
+}
+
+.card--ok {
+  border-left-color: var(--ok);
+}
+
+.card--info {
+  border-left-color: var(--info);
+}
+
+.card--warning {
+  border-left-color: var(--warning);
+}
+
+.card--danger {
+  border-left-color: var(--danger);
+}
+
+.card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-unit);
+}
+
+.card__heading {
+  display: grid;
+  gap: 2px;
+}
+
+.card__title {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: calc(var(--space-unit) * 3);
+  }
+}
+
+/* Etiquetas de estado */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.badge--ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge--off {
+  background: transparent;
+  color: var(--text-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.badge--info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.badge--warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge__pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge__pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.8s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* Datos de sensores */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-unit);
+}
+
+.metric {
+  display: grid;
+  grid-template-areas:
+    'icon label'
+    'value value'
+    'bar bar';
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--surface-soft);
+  border-radius: var(--radius-control);
+}
+
+.metric__label {
+  grid-area: label;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metric__icon {
+  grid-area: icon;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: var(--metric-color);
+  background: var(--surface);
+}
+
+.metric .scale-bar {
+  grid-area: bar;
+}
+
+.metric__value,
+.metric__empty {
+  grid-area: value;
+}
+
+.metric__value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.metric__unit {
+  margin-left: 4px;
+  color: var(--text-subtle);
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.metric__empty {
+  color: var(--text-subtle);
+  font-weight: 550;
+}
+
+.metric--muted .metric__value {
+  color: var(--text-subtle);
+  font-weight: 550;
+}
+
+.metric--compact {
+  grid-template-areas:
+    'icon label'
+    'icon value';
+  row-gap: 0;
+  padding: 8px 10px;
+}
+
+.metric--compact .metric__icon {
+  width: 34px;
+  height: 34px;
+}
+
+.metric--compact .metric__label {
+  font-size: 0.75rem;
+}
+
+.metric--compact .metric__value {
+  font-size: 1.125rem;
+}
+
+.scale-bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+}
+
+.scale-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar-color);
+}
+
+/* Medidor de arco */
+.gauge {
+  position: relative;
+  flex: none;
+}
+
+.gauge__track {
+  fill: none;
+  stroke: var(--surface-sunken);
+}
+
+.gauge__value {
+  fill: none;
+  stroke: var(--gauge-color);
+}
+
+.gauge--muted .gauge__value {
+  stroke: var(--text-subtle);
+  opacity: 0.5;
+}
+
+.gauge__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+/* Recomendación de riego */
+.recommendation {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.recommendation--lg {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.recommendation__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.recommendation--lg .recommendation__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.recommendation--yes {
+  color: var(--info);
+}
+
+.recommendation--yes .recommendation__icon {
+  color: var(--color-white);
+  background: var(--color-teal-700);
+}
+
+.recommendation--no {
+  color: var(--text-muted);
+}
+
+.recommendation--no .recommendation__icon {
+  background: var(--surface-sunken);
+}
+
+/* Carga, vacío y error */
+.skeleton-group {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.skeleton {
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    100deg,
+    var(--surface-soft) 30%,
+    var(--surface-sunken) 50%,
+    var(--surface-soft) 70%
+  );
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: calc(var(--space-unit) * 4) calc(var(--space-unit) * 2);
+  color: var(--text-muted);
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-card);
+}
+
+.empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-leaf);
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.state-error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: calc(var(--space-unit) * 2.5);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: var(--radius-card);
+}
+
+/* Aviso de error que ocupa toda la página (ScreenErrorBoundary en la raíz). */
+.screen-error-page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 16px;
+  background: var(--bg);
+}
+
+/* Listas con separadores */
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.list > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.list > li:last-child {
+  padding-bottom: 0;
+}

@@ -1,0 +1,28 @@
+[project]
+name = "avonitor-core"
+version = "0.1.0"
+description = "Lógica de negocio de AvoNitor: dominios, reglas y persistencia. Sin HTTP ni MQTT."
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.14",
+  "httpx>=0.28",
+]
+
+[project.scripts]
+avonitor-alert-rules = "avonitor_core.domains.alerts.cli:run"
+avonitor-create-admin = "avonitor_core.domains.auth.cli:run"
+avonitor-farm = "avonitor_core.farm_setup:run"
+avonitor-refresh-weather = "avonitor_core.domains.weather.cli:run"
+avonitor-register-model = "avonitor_core.domains.irrigation.cli:run"
+avonitor-recommend = "avonitor_core.domains.irrigation.recommend_cli:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/avonitor_core"]

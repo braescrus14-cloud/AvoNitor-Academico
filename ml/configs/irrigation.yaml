@@ -1,0 +1,146 @@
+# Configuración de la tarea de riego.
+features:
+  - soil_moisture_pct
+  - air_temperature_c
+  - air_humidity_pct
+  - light_detected                 # telemetry.v2: 0/1, hay luz o no (sin lux)
+  - precipitation_mm
+  - precipitation_probability_pct
+# Variables de ventana del dataset v2 (docs/ml/simulacion.md, sección 5). Se calculan con lo que
+# el sistema ya guarda (lecturas, clima y órdenes de riego), sin cambiar contracts/
+# (umbrales.md, «Variables derivadas propuestas»). [PROPUESTO]: ADR 0010.
+temporal_features:
+  - soil_moisture_change_6h_pct
+  - soil_moisture_change_24h_pct
+  - soil_moisture_min_24h_pct
+  - soil_moisture_max_24h_pct
+  - soil_moisture_std_6h_pct          # ~0 con la sonda congelada
+  - soil_moisture_p95_30d_pct         # autocalibración: ~capacidad de campo de esa sonda
+  - soil_moisture_p05_30d_pct
+  - soil_moisture_relative_30d        # dónde está la lectura dentro de su rango de 30 días
+  - soil_moisture_drop_from_max_7d_pct
+  - soil_saturation_hours
+  - missing_readings_24h
+  - air_temperature_max_24h_c
+  - air_temperature_min_24h_c
+  - vapor_pressure_deficit_24h_kpa    # demanda de agua del aire
+  - light_hours_24h
+  - precipitation_72h_mm
+  - hours_since_rain
+  - et0_24h_mm                        # et0_fao_evapotranspiration de Open-Meteo
+  - climatic_balance_72h_mm           # lluvia - ET0 de 72 h
+  - et0_since_wetting_mm              # lo que el suelo perdió desde el último mojado (FAO-56)
+  - hours_since_wetting
+  - forecast_precipitation_24h_mm
+  - irrigation_hours_24h
+  - hours_since_irrigation
+  - hour_sin
+  - hour_cos
+  - season_sin
+  - season_cos
+  # Rasgos de la variedad (crops.variety → catálogo `varieties`), no su nombre: sirven para
+  # una variedad que el modelo no vio.
+  - race_antillana_share
+  - race_guatemalteca_share
+  - race_mexicana_share
+  - variety_cold_block_c
+target: irrigation_recommended   # 1 = riego recomendado, 0 = no recomendado
+test_size: 0.2
+random_state: 42
+# Catálogo de variedades: composición por raza (umbrales.md 1.1 y 1.2). El modelo usa estos
+# rasgos y no el nombre; una variedad nueva se agrega aquí. Choquette y Booth 8 son híbridos
+# antillana × guatemalteca [POR CONFIRMAR proporción]; el FDC cita Choquette en Lebrija.
+varieties:
+  hass: { guatemalteca: 0.85, mexicana: 0.15 }
+  lorena: { antillana: 1.0 }
+  criollo: { antillana: 1.0 }       # aguacate común: puede ser cruce entre razas
+  choquette: { antillana: 0.5, guatemalteca: 0.5 }
+  booth_8: { antillana: 0.5, guatemalteca: 0.5 }
+unknown_variety: { antillana: 1.0 }   # la más sensible al frío: el bloqueo actúa antes
+# Umbral de frío por raza, para variedades sin valor propio (umbrales.md 2.2): la antillana
+# muere entre 2,2 y 4 °C (se toma 4); la mexicana soporta hasta 2,2 °C. La guatemalteca no tiene
+# cifra propia: se usa la de Hass [POR CONFIRMAR].
+race_cold_block_temp_c: { antillana: 4.0, guatemalteca: 2.0, mexicana: 2.2 }
+
+# Entrenamiento y comparación (train.py, docs/ml/modelos.md). Se compara lo que pide el FDC
+# (Árbol de Decisión frente a Random Forest) con una regresión logística y con Gradient Boosting,
+# contra dos líneas base: la regla R1-R6 y el firmware v1.5.
+training:
+  dataset: simulated-v2              # ml/data/processed/irrigation/<dataset>.csv.gz
+  model_version: irrigation-0.2.0
+  test_sites_share: 0.2              # fincas que el modelo nunca ve al entrenar
+  cv_folds: 5                        # validación cruzada agrupada por finca
+  selection_metric: roc_auc          # elige hiperparámetros sin depender del umbral
+  threshold_grid: [0.05, 0.95, 0.01] # umbral que maximiza F1 en las predicciones fuera de pliegue
+  importance_rows: 10000
+  # Variedad que se saca del entrenamiento para medir si el modelo sirve con una variedad que
+  # nunca vio (sus fincas de prueba sí se evalúan).
+  holdout_variety: booth_8
+  importance_repeats: 5
+  # Núcleos del entrenamiento (procesos de joblib en la búsqueda, la validación cruzada y la
+  # importancia; avonitor_ml.common.parallel acota además los hilos de OpenMP y BLAS). Con -1
+  # usaba todos los núcleos de un servidor compartido de 32 y lo dejó sin responder. No cambia
+  # ningún resultado: cada modelo lleva su random_state.
+  n_jobs: 8
+  # Conjuntos de features: las seis del FDC; + las de ventana; + la textura del suelo, que hoy
+  # no se guarda (tendría que declararse al registrar la finca).
+  feature_sets:
+    base: [features]
+    temporal: [features, temporal_features]
+    context: [features, temporal_features, soil_texture]
+  deployable_feature_sets: [base, temporal]   # context es un experimento hasta guardar el suelo
+  soil_textures: [andisol, arcilloso, arenoso, franco, franco_arenoso]
+  candidates:
+    logistic_regression: { C: [0.1, 1.0] }
+    # Hojas grandes y profundidad acotada: el modelo debe servir en fincas que no vio.
+    decision_tree: { max_depth: [5, 8, 12], min_samples_leaf: [100, 400] }
+    random_forest: { n_estimators: [300], max_depth: [12, 20], min_samples_leaf: [50, 200], max_features: [sqrt] }
+    gradient_boosting: { learning_rate: [0.05], max_leaf_nodes: [15, 31], min_samples_leaf: [200, 800], l2_regularization: [1.0] }
+
+# Regla de etiquetado R1-R6 (docs/ml/etiquetado.md). Todos los valores salen de
+# docs/agronomia/umbrales.md, sección 4; son provisionales hasta calibrarlos en campo.
+labeling:
+  # Mismos valores para las tres variedades: no hay fuente que distinga a Lorena o al
+  # Criollo de Hass (umbrales.md 2.1 y 2.6).
+  shared:
+    soil_moisture_saturation_pct: 90.0   # R1, umbrales.md 2.1 [PROVISIONAL]
+    rain_block_mm: 15.0                  # R2, lluvia de las últimas 24 h, 2.6 [PROVISIONAL]
+    forecast_prob_block_pct: 70.0        # R3, DEC-004 de docs/requisitos.md
+    soil_moisture_trigger_pct: 45.0      # R5, umbrales.md 2.1 [PROVISIONAL]
+  # R4: solo el frío cambia entre variedades (umbrales.md 2.2). Para entrenar un solo modelo
+  # se usa el más alto de los tres (LabelingThresholds.most_conservative).
+  cold_block_temp_c:
+    hass: 2.0
+    lorena: 4.0     # raza antillana [POR RAZA]
+    criollo: 4.0    # raza antillana [POR RAZA]
+    choquette: 4.0  # híbrido antillana × guatemalteca: el de la raza más sensible [POR RAZA]
+    booth_8: 4.0    # híbrido guatemalteca × antillana [POR RAZA]
+  # Error del sensor de temperatura: la guarda de helada es el umbral más este margen.
+  temperature_sensor_error_c:
+    dht22: 0.5
+    dht11: 2.0
+  default_temperature_sensor: dht22
+
+# Generador de datos sintéticos (docs/ml/etiquetado.md, sección 4). Son supuestos para
+# cubrir las seis reglas, no climatología medida; los datos reales los reemplazan.
+synthetic:
+  rows: 100000                       # ficha de recolección: 90.000-100.000 registros
+  balance_range: [0.35, 0.65]        # fracción aceptable de la clase 1 [PROPUESTO]
+  # Un solo dataset con las tres variedades, en partes iguales (decisión del 2026-11-18).
+  variety_weights: { hass: 1, lorena: 1, criollo: 1 }
+  rainy_season_share: 0.5            # régimen bimodal: mitad de los días en temporada de lluvia
+  rain_day_share: { dry: 0.2, rainy: 0.65 }
+  rain_mean_mm: { dry: 4.0, rainy: 10.0 }
+  forecast_prob_beta: { dry: [1.5, 5.0], rainy: [3.0, 2.5] }
+  soil_moisture_beta: [1.2, 2.0]     # humedad base entre 10 y 100 %
+  soil_wetting_pct_per_mm: 1.5       # cuánto sube la humedad por mm de lluvia caída
+  # Ruido de medición. DHT22: ±0,5 °C y ±2-5 % (umbrales.md 3). YL-100: sin dato
+  # publicado, 2 puntos [PROVISIONAL].
+  noise_sd: { soil_moisture_pct: 2.0, air_temperature_c: 0.5, air_humidity_pct: 3.0 }
+  light_hours: [6, 18]               # la LDR marca luz entre estas horas
+  # Temperatura por zona: media, amplitud diaria y desviación. cold_snap_share deja
+  # algunas filas cerca del bloqueo por frío para que el modelo vea la regla R4.
+  climate:
+    hass: { mean_c: 17.0, amplitude_c: 6.0, sd_c: 2.0, cold_snap_share: 0.04, cold_snap_c: [-1.0, 5.0] }
+    lorena: { mean_c: 26.0, amplitude_c: 5.0, sd_c: 1.5, cold_snap_share: 0.04, cold_snap_c: [2.0, 7.0] }
+    criollo: { mean_c: 26.0, amplitude_c: 5.0, sd_c: 1.5, cold_snap_share: 0.04, cold_snap_c: [2.0, 7.0] }

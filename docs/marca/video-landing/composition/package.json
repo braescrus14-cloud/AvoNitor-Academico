@@ -1,0 +1,9 @@
+{
+  "name": "avonitor-video-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.8.179 check",
+    "render": "npx --yes hyperframes@0.8.179 render -o render/avonitor-demo-master.mp4 --video-frame-format png -q high -f 30"
+  }
+}

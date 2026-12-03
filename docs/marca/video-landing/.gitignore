@@ -1,0 +1,7 @@
+# Grabación, clips y renders: se regeneran con los pasos del README y pesan cientos de MB.
+recording/
+composition/clips/
+composition/assets/
+composition/render/
+composition/.hyperframes/
+composition/node_modules/

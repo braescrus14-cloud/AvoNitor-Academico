@@ -1,0 +1,148 @@
+/* Menú completo del celular (lo abre el avatar) y chip de rol de la barra superior. */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(16 18 15 / 45%);
+  backdrop-filter: blur(2px);
+}
+
+.sheet {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 41;
+  display: grid;
+  gap: calc(var(--space-unit) * 2.5);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 12px calc(var(--space-unit) * 2.5) calc(24px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.sheet__handle {
+  justify-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+}
+
+.sheet__user {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.sheet__user > span:nth-child(2) {
+  display: grid;
+}
+
+.sheet__user .muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sheet__section {
+  display: grid;
+  gap: var(--space-unit);
+}
+
+/* layout.css oculta los títulos de sección fuera de la hoja; aquí agrupan los destinos. */
+.sheet__section .nav__section-title {
+  display: block;
+  padding: 0;
+  color: var(--text-subtle);
+}
+
+.sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-unit);
+}
+
+.sheet__item {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 6px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sheet__item.active {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.sheet__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--ok);
+}
+
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.role-chip--farmer {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.role-chip--admin {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Avatar: también lo usa la hoja en celular, no solo la barra lateral. */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-leaf-500);
+  color: var(--color-forest-950);
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  .sheet,
+  .sheet-backdrop {
+    display: none;
+  }
+}
+
+/* Cambiar de finca y modo claro u oscuro, entre el usuario y los destinos. */
+.sheet__settings {
+  display: grid;
+  gap: 4px;
+  padding-bottom: calc(var(--space-unit) * 1.5);
+  border-bottom: 1px solid var(--border);
+}

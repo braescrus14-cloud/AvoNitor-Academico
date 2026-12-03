@@ -1,0 +1,110 @@
+/* Guía de primer uso: una tarjeta centrada sobre la app, con letra grande y botones de 56 px.
+   En el celular ocupa casi todo el ancho y queda abajo, al alcance del pulgar. */
+
+.guide {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  align-items: end;
+  padding: calc(var(--space-unit) * 2);
+  overflow-y: auto;
+  background: rgb(16 18 15 / 55%);
+}
+
+.guide__card {
+  display: grid;
+  gap: calc(var(--space-unit) * 1.5);
+  justify-items: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 3) calc(var(--space-unit) * 2.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-leaf);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.guide__count {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.guide__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+.guide__card h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.guide__text {
+  max-width: 38ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.guide__dots {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide__dots li {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.guide__dots li.is-active {
+  width: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+
+.guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+}
+
+.guide__actions .button {
+  flex: 1 1 160px;
+}
+
+.guide__skip {
+  min-height: var(--touch-target);
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .guide {
+    align-items: center;
+  }
+}

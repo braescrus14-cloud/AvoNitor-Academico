@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avonitor/contracts/irrigation-command.v1.json",
+  "title": "Orden de riego y su confirmación",
+  "type": "object",
+  "required": ["schema", "command_id", "action"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "irrigation-command.v1" },
+    "command_id": { "type": "string", "format": "uuid" },
+    "action": { "enum": ["start", "stop"] },
+    "duration_s": { "type": "integer", "minimum": 1, "maximum": 3600, "description": "Obligatorio con start: tiempo máximo de riego" },
+    "origin": { "enum": ["manual", "automatic", "schedule"] },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["accepted", "rejected", "completed"], "description": "Solo en el ack del nodo" },
+    "detail": { "type": "string", "maxLength": 200 }
+  },
+  "if": { "properties": { "action": { "const": "start" } } },
+  "then": { "required": ["duration_s"] }
+}

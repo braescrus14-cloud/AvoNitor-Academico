@@ -1,0 +1,203 @@
+/* Consola de demostración «Pruébela usted»: reparte el escenario, el panel lateral y la
+   línea de tiempo como la consola real (app/console.css). La franja de cifras va bajo el
+   video de la portada. */
+
+.landing-demo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(var(--space-unit) * 4);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 10) calc(var(--space-unit) * 1.5) 0;
+  scroll-margin-top: 0;
+}
+
+.demo-console {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.demo-console__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px calc(var(--space-unit) * 2);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 0.875rem;
+}
+
+.demo-console__dots {
+  display: none;
+  gap: 6px;
+}
+
+.demo-console__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.demo-console__live {
+  margin-left: auto;
+}
+
+.demo-console__body {
+  display: grid;
+  grid-template-areas:
+    'stage'
+    'dock'
+    'inspector';
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.demo-console__stage {
+  position: relative;
+  grid-area: stage;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+
+.demo-console__stage .farm-sketch {
+  width: 100%;
+  height: auto;
+}
+
+.demo-console__replay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+}
+
+.demo-console .console__dock {
+  grid-area: dock;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+
+.demo-console .console__inspector {
+  grid-area: inspector;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+}
+
+.demo-recommendations {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-recommendations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Texto sobre la ventana y franja de cifras */
+.landing-demo__caption {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  padding: 0 calc(var(--space-unit) * 1);
+}
+
+.landing-demo__caption h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.landing-demo__caption p {
+  max-width: 64ch;
+  color: var(--text-subtle);
+  font-size: 1.0625rem;
+}
+
+.landing-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--space-unit) * 3) calc(var(--space-unit) * 2);
+  max-width: 1280px;
+  margin: calc(var(--space-unit) * 6) auto 0;
+  padding: 0 calc(var(--space-unit) * 2.5);
+}
+
+.landing-fact {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: calc(var(--space-unit) * 2);
+  border-top: 2px solid var(--border);
+}
+
+.landing-fact dt {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.landing-fact dd {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 560px) {
+  .landing-demo {
+    padding-inline: calc(var(--space-unit) * 3);
+  }
+
+  .demo-console__dots {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 900px) {
+  .landing-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Escritorio: escenario y línea de tiempo a la izquierda, panel lateral a la derecha. */
+@media (min-width: 1024px) {
+  .demo-console__body {
+    grid-template-areas:
+      'stage inspector'
+      'dock inspector';
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: clamp(320px, 34vw, 440px) auto;
+  }
+
+  .demo-console__stage .farm-sketch {
+    width: auto;
+    height: 100%;
+  }
+
+  .demo-console .console__inspector {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}

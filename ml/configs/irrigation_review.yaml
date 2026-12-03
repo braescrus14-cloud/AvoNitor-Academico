@@ -1,0 +1,90 @@
+# Revisión del modelo de riego (docs/ml/revision-modelo-riego.md). Experimentos, no entrenamiento:
+# nada de aquí cambia irrigation-0.2.0. Usa el mismo dataset, la misma separación de fincas, la
+# misma validación cruzada y el mismo ajuste de umbral que train.py (sección training de
+# irrigation.yaml).
+
+# Ventana cruda de las últimas horas para los modelos «secuenciales» (sin features de ventana):
+# una muestra cada `step_h` horas de las últimas `hours` horas, incluida la de decisión.
+sequence_window: { hours: 72, step_h: 3 }
+
+# Candidatos. `features`: `temporal` (las 38 de irrigation-0.2.0), `temporal+sequence` o
+# `sequence` (las seis del FDC, la variedad, la hora y la estación, más la ventana cruda).
+# Los hiperparámetros de `gradient_boosting`, `decision_tree_grid` y `logistic_regression` son los
+# que eligió la búsqueda de train.py (ml/reports/irrigation/irrigation-0.2.0/metrics.json).
+candidates:
+  gradient_boosting:
+    { kind: hgb, features: temporal, params: { learning_rate: 0.05, max_leaf_nodes: 31, min_samples_leaf: 200, l2_regularization: 1.0, max_iter: 500, early_stopping: true } }
+  gradient_boosting_balanced:
+    { kind: hgb, features: temporal, params: { learning_rate: 0.05, max_leaf_nodes: 31, min_samples_leaf: 200, l2_regularization: 1.0, max_iter: 500, early_stopping: true, class_weight: balanced } }
+  # Menos árboles y hojas: ¿cuánto se pierde con un modelo 10 veces más chico?
+  gradient_boosting_small:
+    { kind: hgb, features: temporal, params: { learning_rate: 0.1, max_leaf_nodes: 15, min_samples_leaf: 200, l2_regularization: 1.0, max_iter: 100, early_stopping: false } }
+  # Árbol que una persona puede leer entero (16 hojas como máximo).
+  decision_tree_depth4:
+    { kind: tree, features: temporal, params: { max_depth: 4, min_samples_leaf: 400 } }
+  decision_tree_grid:
+    { kind: tree, features: temporal, params: { max_depth: 8, min_samples_leaf: 100 } }
+  logistic_regression:
+    { kind: logistic, features: temporal, params: { C: 1.0 } }
+  mlp:
+    { kind: mlp, features: temporal, params: { hidden_layer_sizes: [64, 32], alpha: 0.001, learning_rate_init: 0.001, max_iter: 200, early_stopping: true, n_iter_no_change: 10 } }
+  # «Secuencial» sin PyTorch: el MLP ve la ventana cruda de 72 h en lugar de las features de
+  # ventana. Si iguala al Gradient Boosting, una red recurrente o convolucional podría valer la
+  # pena; si no, las features hechas a mano ya capturan la secuencia.
+  mlp_sequence:
+    { kind: mlp, features: sequence, params: { hidden_layer_sizes: [128, 64], alpha: 0.001, learning_rate_init: 0.001, max_iter: 200, early_stopping: true, n_iter_no_change: 10 } }
+  gradient_boosting_sequence:
+    { kind: hgb, features: temporal+sequence, params: { learning_rate: 0.05, max_leaf_nodes: 31, min_samples_leaf: 200, l2_regularization: 1.0, max_iter: 500, early_stopping: true } }
+
+# Umbrales para ver el costo de cada error (falsos riegos frente a riegos perdidos).
+tradeoff_thresholds: [0.21, 0.3, 0.4, 0.5, 0.6]
+# Calibración: error de calibración esperado (ECE) con bins de igual ancho.
+calibration_bins: 10
+# Intervalos de confianza: remuestreo de las fincas de prueba con reemplazo.
+bootstrap: { repeats: 1000, confidence: 0.95 }
+# Latencia en el proceso: `predict_proba` de una sola fila, repetido.
+latency: { repeats: 300, warmup: 20 }
+
+# Validación con otros grupos: si la cifra cae mucho al separar municipios o años, separar fincas
+# no bastaba (fincas del mismo municipio comparten la celda de clima).
+group_checks: [site_id, location, year]
+
+# Arranque en frío (review_cold_start.py): el nodo se instala en una hora al azar de cada finca de
+# prueba y se decide `days` días después, sin lecturas ni riegos registrados antes de instalarlo
+# (el clima sí: el core trae hasta 30 días atrás de Open-Meteo). `repeats` instalaciones por finca.
+cold_start: { days: [1, 2, 3, 7, 14, 21, 31], repeats: 100 }
+
+# Adaptación a un dominio nuevo (review_adaptation.py): un «piloto» simulado con supuestos
+# [PROVISIONAL] distintos a los del entrenamiento, para medir qué ganan los ajustes con pocos datos
+# etiquetados. No es un dato de campo: es un banco de pruebas de los métodos.
+adaptation:
+  seed: 2026
+  sites: 16
+  rows: 160000
+  pilot_sites: [2, 5]          # fincas del piloto con etiquetas
+  labeled_days: [7, 30, 90]    # días etiquetados por finca del piloto
+  gap_days: 1                  # se evalúa en las mismas fincas desde el día siguiente
+  pilot_weight: 20.0           # peso de una fila del piloto al reentrenar con la simulación
+  warm_start_trees: 50         # árboles que se agregan al afinar el Gradient Boosting
+  # Features relativas a la propia sonda (autocalibración de 30 días): se mide si ayudan a
+  # generalizar a otra sonda comparando con un modelo entrenado sin ellas.
+  relative_features:
+    - soil_moisture_p95_30d_pct
+    - soil_moisture_p05_30d_pct
+    - soil_moisture_relative_30d
+    - soil_moisture_drop_from_max_7d_pct
+  # Dominios del piloto. `calibration`: solo la sonda calibrada por nodo en el servidor (ADR 0015:
+  # el % sale de una calibración propia, sin el desfase grande de fábrica). `moderate`: además p
+  # más bajo (aguacate más sensible) y más riego a mano. `strong`: una sonda que lee más seco y
+  # con más curva que cualquiera de la simulación, p aún más bajo y casi todo riego a mano.
+  shifts:
+    calibration:
+      soil: { gain: [0.95, 1.05], offset_sd_pct: 2.0, curve_exponent: [0.9, 1.1] }
+    moderate:
+      depletion_fraction: 0.4
+      soil: { gain: [0.95, 1.05], offset_sd_pct: 2.0, curve_exponent: [0.9, 1.1] }
+      management_weights: { firmware: 0.2, calendar: 0.2, manual: 0.5, rainfed: 0.1 }
+    strong:
+      depletion_fraction: 0.35
+      soil: { gain: [0.6, 0.8], offset_sd_pct: 10.0, curve_exponent: [0.5, 1.6] }
+      management_weights: { firmware: 0.1, calendar: 0.1, manual: 0.7, rainfed: 0.1 }

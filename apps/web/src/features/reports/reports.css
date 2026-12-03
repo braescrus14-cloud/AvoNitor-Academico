@@ -1,0 +1,358 @@
+.reports-layout {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .reports-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: calc(var(--space-unit) * 3);
+  }
+}
+
+/* Selección de nodos */
+.node-picker {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.node-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+}
+
+.node-picker__option[aria-checked='true'] {
+  border-color: var(--primary);
+}
+
+.node-picker__box {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-strong);
+  border-radius: 7px;
+  color: var(--on-primary);
+}
+
+.node-picker__option[aria-checked='true'] .node-picker__box {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+/* Lista de reportes */
+.report-list {
+  display: grid;
+  gap: var(--space-unit);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-list__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.report-list__item:hover {
+  transform: translateX(2px);
+}
+
+.report-list__item > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+}
+
+.report-list__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Detalle */
+.report-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-unit);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .report-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.report-kpis li {
+  display: grid;
+  gap: 2px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.report-kpis strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table th,
+.report-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.report-table th[scope='row'],
+.report-table thead th:first-child {
+  text-align: left;
+}
+
+.report-table thead th {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.report-table__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+/* En celular cada variable es un bloque con sus tres cifras, sin desplazamiento lateral. */
+@media (max-width: 599px) {
+  .report-table {
+    min-width: 0;
+  }
+
+  .report-table thead {
+    display: none;
+  }
+
+  .report-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .report-table th[scope='row'],
+  .report-table__empty {
+    grid-column: 1 / -1;
+  }
+
+  .report-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-subtle);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    text-transform: uppercase;
+  }
+}
+
+/* Impresión: solo el reporte, sin navegación ni fondo. */
+.report-kpis__share {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-soft);
+}
+
+.report-kpis__share > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.report-section {
+  display: grid;
+  gap: calc(var(--space-unit) * 1.5);
+}
+
+.report-section__title {
+  margin: calc(var(--space-unit) * 2) 0 0;
+  font-size: 1.125rem;
+}
+
+.report-ranges {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+@media (min-width: 900px) {
+  .report-ranges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.report-range {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-range li {
+  display: grid;
+  grid-template-columns: minmax(70px, auto) minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.report-range__name {
+  font-weight: 600;
+}
+
+.report-range__track {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-soft);
+}
+
+.report-range__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: var(--range-color);
+  opacity: 0.45;
+}
+
+.report-range__avg {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 16px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--range-color);
+}
+
+.report-range__values,
+.report-range__empty {
+  grid-column: 2;
+  font-size: 0.8125rem;
+}
+
+.report-range__scale {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 0;
+  padding-left: calc(70px + 12px);
+  font-size: 0.75rem;
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: none;
+  }
+
+  .app {
+    display: block;
+    padding: 0;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  /* Los navegadores no imprimen fondos por defecto: las barras son el dato. */
+  .report-range__bar,
+  .report-range__avg,
+  .report-kpis__share > span {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.report-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.report-search > svg {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+}
+
+.report-search .input {
+  width: 100%;
+  padding-left: 34px;
+}
+
+/* Imprimir y descargar, uno al lado del otro; en el celular bajan de línea si no caben. */
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-unit);
+}

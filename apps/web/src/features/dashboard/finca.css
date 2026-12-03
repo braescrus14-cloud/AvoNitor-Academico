@@ -1,0 +1,183 @@
+/* Pestaña «Finca» de la consola: capas del mapa y resumen del modelo. */
+.layer-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.layer-list__item {
+  display: grid;
+  gap: 4px;
+  padding: 6px 4px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.layer-list__item:last-child {
+  border-bottom: 0;
+}
+
+.layer-list__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.layer-list__item.is-on .layer-list__toggle {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.layer-list__toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.layer-list__opacity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 10px;
+  padding-left: 28px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.layer-list__opacity input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.overview-recommendations {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-recommendations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.overview-recommendations .recommendation {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.panel-note {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+/* Estado de la finca de un vistazo (panel «Resumen» de la consola). */
+.farm-status__farm {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.farm-status__farm strong {
+  color: var(--text);
+}
+
+.farm-status {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-tile {
+  --tile-color: var(--text-muted);
+  --tile-bg: var(--surface-soft);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--tile-color);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.status-tile:hover,
+.status-tile:focus-visible {
+  background: var(--surface-soft);
+}
+
+.status-tile--ok {
+  --tile-color: var(--ok);
+  --tile-bg: var(--ok-bg);
+}
+
+.status-tile--info {
+  --tile-color: var(--info);
+  --tile-bg: var(--info-bg);
+}
+
+.status-tile--warning {
+  --tile-color: var(--warning);
+  --tile-bg: var(--warning-bg);
+}
+
+.status-tile--danger {
+  --tile-color: var(--danger);
+  --tile-bg: var(--danger-bg);
+}
+
+.status-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--tile-bg);
+  color: var(--tile-color);
+}
+
+.status-tile__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.status-tile__label {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-tile__text strong {
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.status-tile__detail {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

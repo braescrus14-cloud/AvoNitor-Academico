@@ -1,0 +1,547 @@
+/*
+ * Marco de la app con sesión.
+ * - Páginas (Nodos, Riego, Alertas, Análisis, Histórico, pH, Reportes, Sistema): barra
+ *   superior y contenido a lo ancho, con el desplazamiento normal de la página.
+ * - Consola («Finca»): mapa 3D, línea de tiempo con gráficas y panel lateral.
+ *   · Celular y tableta: todo en una columna que se desplaza (mapa, línea de tiempo,
+ *     panel); en tableta el panel reparte sus bloques en dos columnas.
+ *   · Escritorio con alto suficiente (≥ 1200 × 720 px): todo cabe en la pantalla, el mapa
+ *     al centro, el panel a la derecha y la línea de tiempo abajo; solo el panel y el
+ *     registro se desplazan.
+ */
+.shell {
+  min-height: 100dvh;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+
+.console__page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 2);
+}
+
+.console__page > * + * {
+  margin-top: calc(var(--space-unit) * 3);
+}
+
+.console__loading {
+  min-height: 200px;
+}
+
+/* Consola: columna en celular y tableta */
+.shell--console {
+  display: flex;
+  flex-direction: column;
+}
+
+.console__stage {
+  position: relative;
+  height: clamp(300px, 52svh, 520px);
+  border-bottom: 1px solid var(--border);
+}
+
+.console__dock {
+  display: grid;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.console__inspector {
+  display: grid;
+  /* Cada fila mide su contenido. Si el panel no cabe, se desplaza; sin esto, las pestañas
+     (que se desplazan de lado y por eso pueden encogerse a 0) quedaban aplastadas. */
+  grid-auto-rows: max-content;
+  align-content: start;
+  background: var(--surface);
+}
+
+/* Barra superior */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px calc(var(--space-unit) * 2);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.topbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar__brand {
+  display: inline-flex;
+  flex: none;
+}
+
+/* Con `.topbar__brand` delante para ganarle a `.logo`, que se carga después. */
+.topbar__brand .topbar__logo-full {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .topbar__brand .topbar__logo-full {
+    display: inline-flex;
+  }
+
+  .topbar__brand .topbar__logo-icon {
+    display: none;
+  }
+}
+
+.topbar__divider,
+.topbar__context,
+.topbar__range,
+.topbar__tabs {
+  display: none;
+}
+
+.topbar__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.topbar__end .icon-button {
+  width: 40px;
+  height: 40px;
+}
+
+.topbar__context {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.topbar__title {
+  display: block;
+  color: var(--text-subtle);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* La finca que se ve: un botón con borde, visible en todos los tamaños (FarmMenu). */
+.farm-menu {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.farm-menu__trigger,
+.farm-menu--static {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: var(--touch-target);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* El ícono del árbol solo desde tableta: en celular el espacio es para el nombre. */
+.farm-menu__trigger > .icon:first-child,
+.farm-menu--static > .icon {
+  display: none;
+  flex: none;
+  color: var(--accent);
+}
+
+.farm-menu__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.15;
+  text-align: left;
+}
+
+/* En celular solo cabe el nombre: la etiqueta «Finca» aparece desde tableta. */
+.farm-menu__label {
+  display: none;
+  color: var(--text-subtle);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.farm-menu__name {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* El menú de la finca abre hacia la derecha: el botón está a la izquierda de la barra. Va con
+   `.farm-menu` delante para ganarle a `.menu__panel`, que está más abajo. */
+.farm-menu .farm-menu__panel {
+  right: auto;
+  left: 0;
+  min-width: 260px;
+}
+
+@media (min-width: 640px) {
+  .farm-menu {
+    max-width: 260px;
+  }
+
+  .farm-menu__label {
+    display: block;
+  }
+
+  .farm-menu__trigger > .icon:first-child,
+  .farm-menu--static > .icon {
+    display: block;
+  }
+}
+
+.topbar__range {
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.topbar__tabs {
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topbar__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topbar__tab:hover {
+  background: var(--surface-soft);
+}
+
+.topbar__tab.active {
+  color: var(--text);
+}
+
+.topbar__tab > :not(.topbar__tab-active) {
+  position: relative;
+}
+
+.topbar__tab-active {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+/* Contadores de pestañas y registros */
+.count-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-weight: 750;
+}
+
+.count-pill--alert {
+  background: var(--danger);
+  color: var(--color-white);
+}
+
+/* Menús desplegables de la barra */
+.menu {
+  position: relative;
+}
+
+.menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.menu__trigger:hover {
+  background: var(--surface-soft);
+}
+
+.menu--user .menu__trigger {
+  padding: 0 2px;
+}
+
+.menu__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu__item:hover,
+.menu__item.active {
+  background: var(--surface-soft);
+}
+
+.menu__user {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.menu__user .muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+
+/* En celular el avatar abre el menú completo (hoja inferior); el desplegable de la cuenta
+   es de tableta y escritorio. */
+.topbar__end .menu--user {
+  display: none;
+}
+
+.topbar__menu-button {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Tableta: más mapa, pestañas solo con ícono y el panel en dos columnas. */
+@media (min-width: 768px) {
+  .shell {
+    padding-bottom: 0;
+  }
+
+  .console__page {
+    padding: calc(var(--space-unit) * 3);
+  }
+
+  .console__stage {
+    height: clamp(380px, 58svh, 640px);
+  }
+
+  .console__inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .console__inspector > .tabs {
+    grid-column: 1 / -1;
+  }
+
+  .topbar__tabs {
+    display: flex;
+  }
+
+  .topbar__tab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .topbar__end .menu--user {
+    display: block;
+  }
+
+  .topbar__menu-button {
+    display: none;
+  }
+}
+
+/*
+ * Escritorio ancho: las pestañas recuperan su nombre. Con las ocho del administrador, la
+ * finca y el avatar necesitan unos 1360 px; por debajo, solo el ícono (con su nombre en
+ * `title` y para lectores de pantalla) para que ninguna quede escondida.
+ */
+@media (min-width: 1440px) {
+  .topbar__tab-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .console__page {
+    padding: calc(var(--space-unit) * 4);
+  }
+
+  .topbar__divider {
+    display: block;
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+  }
+
+  .topbar__context {
+    display: flex;
+    flex-direction: column;
+    max-width: 220px;
+  }
+}
+
+/* Las fechas repiten la ventana de la línea de tiempo: solo cuando sobra espacio. */
+@media (min-width: 1680px) {
+  .topbar__range {
+    display: flex;
+  }
+}
+
+/* Escritorio con alto suficiente: la consola ocupa la pantalla sin desplazarse. */
+@media (min-width: 1200px) and (min-height: 720px) {
+  .shell--console {
+    display: grid;
+    grid-template-areas:
+      'top top'
+      'stage inspector'
+      'dock inspector';
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .shell--console > .topbar {
+    grid-area: top;
+  }
+
+  .console__stage {
+    grid-area: stage;
+    height: auto;
+    min-height: 0;
+    border-bottom: 0;
+  }
+
+  .console__dock {
+    grid-area: dock;
+    min-width: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+  }
+
+  .console__inspector {
+    grid-area: inspector;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 720px) {
+  .shell--console {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+}
+
+/* Portátiles de poco alto: gráficas más bajas para que el mapa respire. */
+@media (min-width: 1200px) and (min-height: 720px) and (max-height: 860px) {
+  .shell--console .time-chart__plot {
+    height: 52px;
+  }
+}
+
+/* Fincas para cambiar, en el menú de la finca y en el del celular (con más de una finca). */
+.menu__group {
+  display: grid;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.menu__label {
+  margin: 0;
+  padding: 8px 10px 4px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.menu__item-text {
+  display: grid;
+  min-width: 0;
+  padding: 6px 0;
+  line-height: 1.25;
+}
+
+.menu__item-text .muted {
+  font-size: 0.75rem;
+}

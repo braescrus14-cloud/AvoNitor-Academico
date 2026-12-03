@@ -1,0 +1,151 @@
+# AvoNitor completo en contenedores: web, API, ingestor, inferencia y broker MQTT.
+# La base de datos NO va aquí: es PostgreSQL gestionado (Supabase) y se configura con
+# DATABASE_URL en el .env de la raíz.
+#
+# Uso (desde la raíz):  docker compose -f infra/compose.yaml --env-file .env up -d --build
+#                  o:  podman compose -f infra/compose.yaml --env-file .env up -d --build
+name: avonitor
+
+# Los servicios Python leen su configuración del .env de la raíz al arrancar (nunca se
+# copia en las imágenes). Las URL internas se fijan abajo para que apunten a los
+# contenedores y no a localhost.
+x-app-env: &app-env
+  env_file:
+    - path: ../.env
+      required: false
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2.0.20
+    restart: unless-stopped
+    # Broker de desarrollo, sin usuario (ADR 0011): por defecto solo en este equipo. Para que
+    # una placa ESP32 de la red se conecte, MQTT_BIND=0.0.0.0 (lo pone `start.sh --placa`).
+    ports:
+      - "${MQTT_BIND:-127.0.0.1}:${MQTT_PUBLISHED_PORT:-1883}:1883"
+      - "${MQTT_BIND:-127.0.0.1}:${MQTT_WS_PUBLISHED_PORT:-9001}:9001"
+    volumes:
+      # `z`: en Linux con SELinux (Fedora, RHEL) etiqueta el archivo para que el contenedor lo
+      # pueda leer; sin ella Mosquitto no abre su configuración y se reinicia sin fin. Donde no
+      # hay SELinux (Docker Desktop, Ubuntu) no hace nada.
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro,z
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-h", "localhost", "-t", "$$SYS/broker/version", "-C", "1", "-W", "3"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  inference:
+    <<: *app-env
+    build:
+      context: ..
+      dockerfile: services/inference/Dockerfile
+    image: avonitor/inference:local
+    restart: unless-stopped
+    environment:
+      # ml/models se monta en /models: este es el modelo de riego que se sirve.
+      IRRIGATION_MODEL_DIR: /models/irrigation/irrigation-0.2.0
+    # Servicio interno: solo lo consultan los demás contenedores, no se publica en el host.
+    expose: ["8100"]
+    volumes:
+      - ../ml/models:/models:ro
+
+  api:
+    <<: *app-env
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    image: avonitor/api:local
+    restart: unless-stopped
+    environment:
+      INFERENCE_URL: http://inference:8100
+    # Solo en el propio equipo: desde la red se entra por la web (nginx). La API confía en
+    # X-Forwarded-* (--proxy-headers), así que expuesta en la red cualquiera podría falsear su IP.
+    ports:
+      - "127.0.0.1:${API_PUBLISHED_PORT:-8000}:8000"
+    depends_on:
+      inference:
+        condition: service_healthy
+
+  ingestor:
+    <<: *app-env
+    build:
+      context: ..
+      dockerfile: services/ingestor/Dockerfile
+    image: avonitor/ingestor:local
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: mqtt
+      MQTT_PORT: "1883"
+      INFERENCE_URL: http://inference:8100
+    depends_on:
+      mqtt:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        # Vacío = la web llama a /api/v1 en su mismo origen y nginx lo reenvía al servicio api.
+        VITE_API_URL: ""
+        VITE_USE_MOCKS: ${VITE_USE_MOCKS:-false}
+    image: avonitor/web:local
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: api:8000
+    ports:
+      - "${WEB_PUBLISHED_PORT:-8080}:8080"
+    depends_on:
+      - api
+
+  # Refresca el clima de todas las fincas cada hora (`avonitor-refresh-weather`): sin él,
+  # una finca que nadie consulta se queda sin lluvia ni ET0 guardadas. Usa la imagen de la
+  # API, que ya trae el core instalado.
+  weather-refresh:
+    <<: *app-env
+    image: avonitor/api:local
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    restart: unless-stopped
+    # Se llama cada 5 min, pero refresca una sola vez por hora del reloj aunque corran dos
+    # copias (`avonitor_core/scheduling.py`). Si una corrida falla, se registra y se espera a
+    # la siguiente: `|| true` evita que el contenedor se reinicie en bucle contra un
+    # proveedor caído.
+    command: ["sh", "-c", "while true; do avonitor-refresh-weather || true; sleep 300; done"]
+    # El healthcheck de la imagen mira el puerto 8000 de la API, que aquí no existe.
+    healthcheck:
+      disable: true
+
+  # Recomendación de riego de todos los nodos activos cada 30 min (`datos-api.md`,
+  # `schedule_minutes`). Solo guarda la recomendación: no envía órdenes.
+  irrigation-recommend:
+    <<: *app-env
+    image: avonitor/api:local
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      INFERENCE_URL: http://inference:8100
+    # Basta con que arranque: si la inferencia está caída, la recomendación se guarda sin
+    # modelo y sin regar, que es justo lo que debe quedar registrado.
+    depends_on:
+      inference:
+        condition: service_started
+    # Como en `weather-refresh`: se llama cada 5 min y analiza una vez por cada media hora del
+    # reloj; una corrida fallida se registra y se espera a la siguiente.
+    command: ["sh", "-c", "while true; do avonitor-recommend || true; sleep 300; done"]
+    healthcheck:
+      disable: true
+
+  # Aplica las migraciones de Alembic sobre la BD de DATABASE_URL. No arranca con `up`:
+  #   docker compose -f infra/compose.yaml --env-file .env run --rm migrate
+  migrate:
+    <<: *app-env
+    image: avonitor/api:local
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    profiles: [migrate]
+    working_dir: /app/core
+    command: ["alembic", "upgrade", "head"]

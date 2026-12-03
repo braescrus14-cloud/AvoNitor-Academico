@@ -1,0 +1,247 @@
+/* Página de presentación: barra superior, base de las secciones, cierre y pie. La portada
+   está en hero.css, la consola de demostración en demo.css y scene.css, y el contenido de
+   cada sección en sections.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+}
+
+.landing {
+  min-height: 100vh;
+}
+
+/* Barra superior */
+.landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.landing-header.is-raised {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.landing-header__inner {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px calc(var(--space-unit) * 2);
+}
+
+.landing-header__brand {
+  margin-right: auto;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.landing-header__links {
+  display: none;
+}
+
+.landing-header__links a {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing-header__links a:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+/* Secciones */
+.landing-section {
+  display: grid;
+  gap: calc(var(--space-unit) * 4);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 8) calc(var(--space-unit) * 2);
+  scroll-margin-top: 64px;
+}
+
+.landing-section__head {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.landing-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.landing-section h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+.landing-section__lead {
+  color: var(--text-subtle);
+  font-size: 1.0625rem;
+}
+
+/* Cierre y pie */
+.landing-closing {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space-unit) * 2);
+  margin: calc(var(--space-unit) * 2) var(--space-unit) 0;
+  padding: calc(var(--space-unit) * 7) calc(var(--space-unit) * 3);
+  border-radius: var(--radius-leaf);
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  text-align: center;
+}
+
+.landing-closing__eyebrow {
+  color: var(--hero-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.landing-closing h2 {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.landing-roadmap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: var(--space-unit) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-roadmap li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--hero-line);
+  border-radius: var(--radius-pill);
+  background: var(--hero-surface);
+  font-weight: 600;
+}
+
+.landing-roadmap li > .icon {
+  color: var(--hero-accent);
+}
+
+.landing-roadmap small {
+  color: var(--hero-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.landing-footer__base {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 4) calc(var(--space-unit) * 2) calc(var(--space-unit) * 5);
+  color: var(--text-subtle);
+  font-size: 0.875rem;
+}
+
+.landing-footer__brand {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.landing-footer__brand .logo {
+  color: var(--text);
+}
+
+.landing-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.landing-footer__links a {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing-footer__links a:hover {
+  color: var(--text);
+}
+
+.landing-footer__origin {
+  padding-top: calc(var(--space-unit) * 2);
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+}
+
+/* Celular angosto: el logo se achica para que quepan el modo y «Ingresar». */
+@media (max-width: 479px) {
+  .landing-header__inner {
+    gap: 10px;
+  }
+
+  .landing-header__brand img {
+    width: auto;
+    height: 30px;
+  }
+}
+
+@media (min-width: 640px) {
+  .landing-section {
+    padding: calc(var(--space-unit) * 10) calc(var(--space-unit) * 3);
+  }
+
+  .landing-closing {
+    margin: calc(var(--space-unit) * 2) calc(var(--space-unit) * 2) 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .landing-footer__base {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .landing-footer__origin {
+    grid-column: 1 / -1;
+  }
+
+  .landing-header__brand {
+    margin-right: 0;
+  }
+
+  .landing-header__links {
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+    margin-left: calc(var(--space-unit) * 3);
+  }
+}

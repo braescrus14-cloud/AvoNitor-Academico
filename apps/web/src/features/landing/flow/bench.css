@@ -1,0 +1,117 @@
+/* Figura «Recorrido de un dato» de «Cómo funciona» (bench.svg, generada con el kit de
+   /anatomy) y la ruta del pulso encima. Los colores vienen de `figure-palette.css`
+   (clase `anatomy-figure`). */
+
+.flow-bench__figure > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* La ruta y el pulso van en un SVG del mismo lienzo, encima de la maqueta. */
+.flow-bench__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Recorrido completo, apenas marcado: los cables y, entre antenas, el arco por el aire. */
+.flow-diagram__route {
+  fill: none;
+  stroke: var(--anatomy-mid);
+  stroke-dasharray: 0.5 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+  opacity: 0.7;
+}
+
+.flow-diagram__trail {
+  fill: none;
+  stroke: var(--color-leaf-500);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px rgb(63 160 44 / 60%));
+}
+
+.flow-diagram__pulse {
+  fill: var(--color-leaf-300);
+  stroke: var(--anatomy-hi);
+  stroke-width: 1;
+}
+
+.flow-diagram__halo {
+  fill: var(--color-leaf-500);
+  animation: flow-halo 1.4s var(--ease-out) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* LED del nodo, del router y del servidor: parpadean en la estación activa. */
+.flow-led {
+  fill: var(--figure-led-off);
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.4;
+  transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.flow-led[data-on] {
+  fill: var(--ok);
+  animation: flow-blink 1.2s var(--ease-out) infinite;
+}
+
+/* Notificación en la pantalla del celular: aparece al llegar el aviso. */
+.flow-notice {
+  fill: var(--anatomy-paper);
+  stroke: var(--anatomy-lo);
+  stroke-width: 0.5;
+  transition:
+    fill var(--duration-base) var(--ease-out),
+    stroke var(--duration-base) var(--ease-out);
+}
+
+.flow-notice[data-on] {
+  fill: var(--anatomy-lit-top);
+  stroke: var(--anatomy-lit);
+}
+
+/* Tierra mojada bajo el gotero: se moja al regar y se seca despacio. */
+.flow-wet {
+  fill: var(--figure-water);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 2.4s var(--ease-out);
+}
+
+.flow-wet[data-on] {
+  opacity: 0.45;
+  transition-duration: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-diagram__halo,
+  .flow-led[data-on] {
+    animation: none;
+  }
+}
+
+@keyframes flow-halo {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes flow-blink {
+  50% {
+    opacity: 0.35;
+  }
+}

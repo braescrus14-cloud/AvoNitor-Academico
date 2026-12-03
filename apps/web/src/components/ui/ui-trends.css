@@ -1,0 +1,369 @@
+/*
+ * Sección de gráficas de las páginas (TrendCard y TrendChart): cabecera con la ventana, un
+ * panel por variable a todo el ancho con la gráfica grande y, debajo, una tarjeta por nodo.
+ */
+.trend-section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.trend-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.trend-section__heading {
+  display: grid;
+  gap: 4px;
+  max-width: 62ch;
+}
+
+.trend-section__heading h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.trend-section__heading p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.trend-section__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.trend-section__at {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.trend-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.trend-panel__head {
+  display: grid;
+  gap: 2px;
+}
+
+.trend-panel__head h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.trend-panel__head h3 small {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.trend-panel__head p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+/*
+ * Tarjetas por nodo: tantas columnas de al menos 220 px como quepan. `auto-fill` deja las
+ * columnas vacías, así una tarjeta sola no se estira a todo el ancho.
+ */
+.trend-panel__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trend-panel__stats li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--series);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.trend-panel__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trend-panel__name i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--series);
+}
+
+.trend-panel__value {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.trend-panel__value small {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.trend-panel__note {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.trend-panel__range {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 2px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.trend-panel__range dt {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.trend-panel__range dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Gráfica grande: margen izquierdo para el eje Y y abajo el eje de tiempo. */
+.trend-chart {
+  margin: 0;
+  padding-left: 52px;
+}
+
+.trend-chart__plot {
+  position: relative;
+  height: 280px;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* Abierta o cerrada, regar o no: dos estados no necesitan la altura de una medición. */
+.trend-chart--states .trend-chart__plot {
+  height: 120px;
+}
+
+.trend-chart__plot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.trend-chart__plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trend-chart__grid {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.trend-chart__area {
+  fill: var(--series);
+  opacity: 0.12;
+}
+
+.trend-chart__line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.trend-chart__dot,
+.trend-chart__live,
+.trend-chart__mark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--series);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.trend-chart__mark {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+/* El último punto, lo de ahora: un halo que se abre como el indicador «En vivo». */
+.trend-chart__live {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.trend-chart__live::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--series);
+  content: '';
+  animation: live-ping 1.8s var(--ease-out) infinite;
+}
+
+.trend-chart__axis-y {
+  position: absolute;
+  inset: 0 auto 0 -52px;
+  width: 44px;
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  text-align: right;
+  pointer-events: none;
+}
+
+.trend-chart__axis-y span {
+  position: absolute;
+  right: 0;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.trend-chart__axis-x {
+  position: relative;
+  height: 22px;
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+}
+
+.trend-chart__axis-x span {
+  position: absolute;
+  top: 6px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.trend-chart__cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--text);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Lectura del cursor: la hora y el valor de cada serie, al lado de la línea vertical. */
+.trend-chart__readout {
+  position: absolute;
+  top: 8px;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+  margin-left: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8125rem;
+  pointer-events: none;
+}
+
+.trend-chart__readout--left {
+  margin-left: 0;
+  transform: translateX(calc(-100% - 12px));
+}
+
+.trend-chart__readout span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.trend-chart__readout i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--series);
+}
+
+.trend-chart__readout b {
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+@media (max-width: 760px) {
+  .trend-section__heading h2 {
+    font-size: 1.1875rem;
+  }
+
+  .trend-chart {
+    padding-left: 40px;
+  }
+
+  .trend-chart__plot {
+    height: 220px;
+  }
+
+  .trend-chart--states .trend-chart__plot {
+    height: 100px;
+  }
+
+  .trend-chart__axis-y {
+    left: -40px;
+    width: 34px;
+    font-size: 0.6875rem;
+  }
+
+  .trend-chart__axis-x {
+    font-size: 0.6875rem;
+  }
+
+  /* Seis horas como «9:00 a. m.» no caben en ~300 px: se ve una sí y una no. */
+  .trend-chart__tick--alt {
+    display: none;
+  }
+
+  .trend-panel__value {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-chart__live::after {
+    animation: none;
+  }
+}

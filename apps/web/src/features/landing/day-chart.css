@@ -1,0 +1,163 @@
+/* Gráfica de «Qué mide» (VariableChart): una columna por hora del día, o un punto por
+   registro del mes, con las franjas de noche y la cifra al pasar el puntero. */
+
+.day-chart {
+  margin: 0;
+}
+
+.day-chart__frame {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+}
+
+.day-chart__axis-y {
+  position: relative;
+}
+
+.day-chart__axis-y span {
+  position: absolute;
+  right: 8px;
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transform: translateY(50%);
+}
+
+.day-chart__plot {
+  position: relative;
+  height: clamp(180px, 22vw, 240px);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* Unos pocos registros al mes: con menos alto se leen igual y no queda un hueco. */
+.day-chart--manual .day-chart__plot {
+  height: clamp(120px, 14vw, 160px);
+}
+
+.day-chart__grid {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--chart-grid);
+}
+
+.day-chart__night {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.day-chart__night-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-subtle);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* Cada columna ocupa su hora entera: así toda la franja responde al puntero. */
+.day-chart__column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.day-chart__column i {
+  display: block;
+  /* Separación de 2 px entre columnas vecinas y un ancho máximo para que respiren. */
+  width: calc(100% - 2px);
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--tone) 50%, transparent);
+  transform-origin: bottom;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.day-chart__column.is-hovered {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.day-chart__column.is-now i,
+.day-chart__column.is-hovered i {
+  background: var(--tone);
+}
+
+.day-chart__dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--tone);
+  transform: translate(-50%, 50%);
+}
+
+/* Área de toque más grande que el punto. */
+.day-chart__dot::after {
+  position: absolute;
+  inset: -12px;
+  content: '';
+}
+
+.day-chart__label {
+  position: absolute;
+  left: 50%;
+  padding-bottom: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.day-chart__dot .day-chart__label {
+  bottom: 100%;
+}
+
+.day-chart__tip {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+  pointer-events: none;
+}
+
+.day-chart__tip small {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.day-chart__axis-x {
+  position: relative;
+  grid-column: 2;
+  height: 24px;
+}
+
+.day-chart__axis-x span {
+  position: absolute;
+  top: 6px;
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}

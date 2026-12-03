@@ -1,0 +1,24 @@
+# Evaluación del detector de calidad de la lectura (ADR 0013, tarea 1;
+# docs/ml/calidad-lectura.md). El detector vive en services/inference (reading_quality.py);
+# aquí se mide con la simulación de riego: sus propias fallas (sonda pegada o suelta, DHT sin
+# responder) y otras que se inyectan después, con su propia semilla, para no cambiar el dataset
+# del modelo de riego.
+# [PROVISIONAL]: frecuencias y duraciones supuestas para medir; no salen de datos de campo.
+
+seed: 7
+sites: 40
+days: 365
+climate_source: synthetic
+
+# Una detección cuenta para un episodio si llega antes de que termine o hasta estas horas
+# después.
+tolerance_h: 3
+# Límite de falsas alarmas para aceptar los umbrales: episodios de detección sin ninguna falla
+# real cerca, por nodo y por día [PROVISIONAL] (ADR 0013, por confirmar con la coordinación).
+max_false_alarms_per_node_day: 0.05
+
+inject:
+  soil_saturated: { rate_per_year: 2.0, hours: [24, 120] }   # punto húmedo mal calibrado
+  soil_jump: { rate_per_year: 6.0, size_pct: [25, 60] }     # lectura suelta absurda
+  light_never: { rate_per_year: 2.0, hours: [48, 168] }     # LDR tapada o umbral muy alto
+  light_at_night: { rate_per_year: 1.0, hours: [48, 168] }  # LDR con umbral muy bajo

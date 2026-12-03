@@ -1,0 +1,192 @@
+{
+  "soil_moisture_pct": {
+    "nan": 74,
+    "sum": 337777.60000000003,
+    "weighted_sum": 16548884.3
+  },
+  "air_temperature_c": {
+    "nan": 107,
+    "sum": 173218.8,
+    "weighted_sum": 8513210.4
+  },
+  "air_humidity_pct": {
+    "nan": 107,
+    "sum": 574048.6000000001,
+    "weighted_sum": 28184388.1
+  },
+  "light_detected": {
+    "nan": 74,
+    "sum": 4204.0,
+    "weighted_sum": 204686.0
+  },
+  "precipitation_mm": {
+    "nan": 61,
+    "sum": 29192.079187391624,
+    "weighted_sum": 1288721.6209154879
+  },
+  "precipitation_probability_pct": {
+    "nan": 61,
+    "sum": 263036.0,
+    "weighted_sum": 12639477.0
+  },
+  "soil_moisture_change_6h_pct": {
+    "nan": 134,
+    "sum": -167.89999999999998,
+    "weighted_sum": -17506.799999999996
+  },
+  "soil_moisture_change_24h_pct": {
+    "nan": 286,
+    "sum": -621.7,
+    "weighted_sum": -57283.69999999998
+  },
+  "soil_moisture_min_24h_pct": {
+    "nan": 129,
+    "sum": 316212.9,
+    "weighted_sum": 15501927.5
+  },
+  "soil_moisture_max_24h_pct": {
+    "nan": 129,
+    "sum": 355507.0,
+    "weighted_sum": 17412370.7
+  },
+  "soil_moisture_std_6h_pct": {
+    "nan": 82,
+    "sum": 8515.598467334363,
+    "weighted_sum": 418395.6601860196
+  },
+  "soil_moisture_p95_30d_pct": {
+    "nan": 2154,
+    "sum": 297743.485,
+    "weighted_sum": 14581446.584999999
+  },
+  "soil_moisture_p05_30d_pct": {
+    "nan": 2154,
+    "sum": 222291.99000000002,
+    "weighted_sum": 10895927.114999998
+  },
+  "soil_moisture_relative_30d": {
+    "nan": 2228,
+    "sum": 2171.9795359823374,
+    "weighted_sum": 106357.15976043494
+  },
+  "soil_moisture_drop_from_max_7d_pct": {
+    "nan": 572,
+    "sum": 41958.399999999994,
+    "weighted_sum": 2075563.2
+  },
+  "soil_saturation_hours": {
+    "nan": 0,
+    "sum": 0.0,
+    "weighted_sum": 0.0
+  },
+  "missing_readings_24h": {
+    "nan": 0,
+    "sum": 1776.0,
+    "weighted_sum": 71284.0
+  },
+  "air_temperature_max_24h_c": {
+    "nan": 151,
+    "sum": 212258.90000000002,
+    "weighted_sum": 10426859.3
+  },
+  "air_temperature_min_24h_c": {
+    "nan": 151,
+    "sum": 132864.7,
+    "weighted_sum": 6513324.9
+  },
+  "vapor_pressure_deficit_24h_kpa": {
+    "nan": 151,
+    "sum": 7380.590152440073,
+    "weighted_sum": 363962.571861794
+  },
+  "light_hours_24h": {
+    "nan": 129,
+    "sum": 99744.0,
+    "weighted_sum": 4886295.0
+  },
+  "precipitation_72h_mm": {
+    "nan": 61,
+    "sum": 84822.72928737383,
+    "weighted_sum": 4247268.951416278
+  },
+  "hours_since_rain": {
+    "nan": 0,
+    "sum": 1174890.0,
+    "weighted_sum": 58172198.0
+  },
+  "et0_24h_mm": {
+    "nan": 61,
+    "sum": 31067.77283684729,
+    "weighted_sum": 1525554.6391251523
+  },
+  "climatic_balance_72h_mm": {
+    "nan": 61,
+    "sum": -6672.459472890063,
+    "weighted_sum": -238040.37635677634
+  },
+  "et0_since_wetting_mm": {
+    "nan": 0,
+    "sum": 55432.231593213975,
+    "weighted_sum": 2662963.132342389
+  },
+  "hours_since_wetting": {
+    "nan": 0,
+    "sum": 567179.0,
+    "weighted_sum": 27925301.0
+  },
+  "forecast_precipitation_24h_mm": {
+    "nan": 61,
+    "sum": 23491.923360368044,
+    "weighted_sum": 1036212.5623438105
+  },
+  "irrigation_hours_24h": {
+    "nan": 0,
+    "sum": 6830.0,
+    "weighted_sum": 352725.0
+  },
+  "hours_since_irrigation": {
+    "nan": 0,
+    "sum": 832176.0,
+    "weighted_sum": 40286999.0
+  },
+  "hour_sin": {
+    "nan": 0,
+    "sum": -1.5631940186722204e-13,
+    "weighted_sum": 1348.2802637242453
+  },
+  "hour_cos": {
+    "nan": 0,
+    "sum": -4.760636329592671e-13,
+    "weighted_sum": 1788.2594775859363
+  },
+  "season_sin": {
+    "nan": 0,
+    "sum": 4138.520119573153,
+    "weighted_sum": 202500.93094281718
+  },
+  "season_cos": {
+    "nan": 0,
+    "sum": 7150.362046523902,
+    "weighted_sum": 350212.7651777055
+  },
+  "race_antillana_share": {
+    "nan": 0,
+    "sum": 3600.0,
+    "weighted_sum": 176887.5
+  },
+  "race_guatemalteca_share": {
+    "nan": 0,
+    "sum": 4391.999999999999,
+    "weighted_sum": 214513.5
+  },
+  "race_mexicana_share": {
+    "nan": 0,
+    "sum": 648.0,
+    "weighted_sum": 31644.0
+  },
+  "variety_cold_block_c": {
+    "nan": 0,
+    "sum": 25920.0,
+    "weighted_sum": 1270260.0
+  }
+}

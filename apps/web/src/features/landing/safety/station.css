@@ -1,0 +1,51 @@
+/* Partes vivas de la figura «Estación de riego» (station.svg, generada con el kit de
+   /anatomy). Los colores vienen de `figure-palette.css` (clase `anatomy-figure`). */
+
+/* LED del ESP32 (señal) y del relé (bobina con corriente). */
+.station-led {
+  fill: var(--figure-led-off);
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.4;
+  transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.station-led[data-state='online'] {
+  fill: var(--ok);
+}
+
+.station-led[data-state='booting'] {
+  fill: var(--warning);
+}
+
+.station-led[data-state='offline'],
+.station-led[data-state='on'] {
+  fill: var(--danger);
+}
+
+.station-needle {
+  stroke: var(--anatomy-lit);
+  stroke-width: 1.1;
+}
+
+.station-water {
+  fill: var(--figure-water);
+  stroke: none;
+  opacity: 0;
+}
+
+/* Tierra mojada bajo el gotero: se oscurece mientras cae agua y se seca despacio. */
+.station-wet {
+  fill: var(--figure-water);
+  stroke: none;
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+
+.station-drops path {
+  fill: var(--figure-water);
+  stroke: none;
+}
+
+:root[data-theme='dark'] .station-wet {
+  mix-blend-mode: normal;
+}

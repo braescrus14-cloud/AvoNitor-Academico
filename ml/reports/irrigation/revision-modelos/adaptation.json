@@ -1,0 +1,863 @@
+{
+  "source_threshold": 0.21,
+  "shifts": {
+    "calibration": {
+      "pilot_sites": [
+        "finca-002",
+        "finca-005"
+      ],
+      "target_positive_share": 0.1136,
+      "target_oracle": {
+        "roc_auc": 0.8132,
+        "f1": 0.4137,
+        "precision": 0.3615,
+        "recall": 0.4836,
+        "false_irrigations_per_1000": 97.0,
+        "threshold": 0.21
+      },
+      "by_days": {
+        "7": {
+          "labeled_rows": 199,
+          "labeled_positives": 0,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9624,
+              "f1": 0.8224,
+              "precision": 0.8634,
+              "recall": 0.7851,
+              "false_irrigations_per_1000": 34.9,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.5651,
+              "precision": 0.5554,
+              "recall": 0.5751,
+              "false_irrigations_per_1000": 41.4,
+              "threshold": 0.21
+            }
+          },
+          "threshold": null,
+          "platt": null,
+          "warm_start": null,
+          "pilot_only": null,
+          "mixed": null
+        },
+        "30": {
+          "labeled_rows": 860,
+          "labeled_positives": 67,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9633,
+              "f1": 0.8245,
+              "precision": 0.8719,
+              "recall": 0.782,
+              "false_irrigations_per_1000": 32.9,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.5651,
+              "precision": 0.5554,
+              "recall": 0.5751,
+              "false_irrigations_per_1000": 41.4,
+              "threshold": 0.21
+            }
+          },
+          "threshold": {
+            "same_farms": {
+              "roc_auc": 0.9633,
+              "f1": 0.7712,
+              "precision": 0.9454,
+              "recall": 0.6513,
+              "false_irrigations_per_1000": 10.8,
+              "threshold": 0.5
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.5386,
+              "precision": 0.694,
+              "recall": 0.4401,
+              "false_irrigations_per_1000": 17.5,
+              "threshold": 0.5
+            }
+          },
+          "platt": {
+            "same_farms": {
+              "roc_auc": 0.9633,
+              "f1": 0.7689,
+              "precision": 0.9456,
+              "recall": 0.6478,
+              "false_irrigations_per_1000": 10.7,
+              "threshold": 0.63
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.5374,
+              "precision": 0.6955,
+              "recall": 0.4379,
+              "false_irrigations_per_1000": 17.3,
+              "threshold": 0.63
+            }
+          },
+          "warm_start": {
+            "same_farms": {
+              "roc_auc": 0.9714,
+              "f1": 0.7972,
+              "precision": 0.9249,
+              "recall": 0.7005,
+              "false_irrigations_per_1000": 16.3,
+              "threshold": 0.62
+            },
+            "new_farms": {
+              "roc_auc": 0.8795,
+              "f1": 0.3981,
+              "precision": 0.648,
+              "recall": 0.2873,
+              "false_irrigations_per_1000": 14.0,
+              "threshold": 0.62
+            }
+          },
+          "pilot_only": {
+            "same_farms": {
+              "roc_auc": 0.8217,
+              "f1": 0.5192,
+              "precision": 0.5203,
+              "recall": 0.5182,
+              "false_irrigations_per_1000": 136.8,
+              "threshold": 0.31
+            },
+            "new_farms": {
+              "roc_auc": 0.6498,
+              "f1": 0.146,
+              "precision": 0.1563,
+              "recall": 0.1369,
+              "false_irrigations_per_1000": 66.5,
+              "threshold": 0.31
+            }
+          },
+          "mixed": {
+            "same_farms": {
+              "roc_auc": 0.9672,
+              "f1": 0.6505,
+              "precision": 0.9715,
+              "recall": 0.4889,
+              "false_irrigations_per_1000": 4.1,
+              "threshold": 0.75
+            },
+            "new_farms": {
+              "roc_auc": 0.9153,
+              "f1": 0.4766,
+              "precision": 0.7875,
+              "recall": 0.3417,
+              "false_irrigations_per_1000": 8.3,
+              "threshold": 0.75
+            }
+          }
+        },
+        "90": {
+          "labeled_rows": 2518,
+          "labeled_positives": 894,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9628,
+              "f1": 0.8114,
+              "precision": 0.8757,
+              "recall": 0.7558,
+              "false_irrigations_per_1000": 28.6,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.5651,
+              "precision": 0.5554,
+              "recall": 0.5751,
+              "false_irrigations_per_1000": 41.4,
+              "threshold": 0.21
+            }
+          },
+          "threshold": {
+            "same_farms": {
+              "roc_auc": 0.9628,
+              "f1": 0.8147,
+              "precision": 0.8604,
+              "recall": 0.7736,
+              "false_irrigations_per_1000": 33.4,
+              "threshold": 0.18
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.5632,
+              "precision": 0.5358,
+              "recall": 0.5935,
+              "false_irrigations_per_1000": 46.3,
+              "threshold": 0.18
+            }
+          },
+          "platt": {
+            "same_farms": {
+              "roc_auc": 0.9628,
+              "f1": 0.8141,
+              "precision": 0.8556,
+              "recall": 0.7764,
+              "false_irrigations_per_1000": 34.9,
+              "threshold": 0.25
+            },
+            "new_farms": {
+              "roc_auc": 0.9164,
+              "f1": 0.562,
+              "precision": 0.5302,
+              "recall": 0.5979,
+              "false_irrigations_per_1000": 47.7,
+              "threshold": 0.25
+            }
+          },
+          "warm_start": {
+            "same_farms": {
+              "roc_auc": 0.9709,
+              "f1": 0.8214,
+              "precision": 0.7404,
+              "recall": 0.9223,
+              "false_irrigations_per_1000": 86.1,
+              "threshold": 0.81
+            },
+            "new_farms": {
+              "roc_auc": 0.8619,
+              "f1": 0.3198,
+              "precision": 0.3747,
+              "recall": 0.2789,
+              "false_irrigations_per_1000": 41.9,
+              "threshold": 0.81
+            }
+          },
+          "pilot_only": {
+            "same_farms": {
+              "roc_auc": 0.8771,
+              "f1": 0.6507,
+              "precision": 0.4822,
+              "recall": 1.0,
+              "false_irrigations_per_1000": 285.8,
+              "threshold": 0.09
+            },
+            "new_farms": {
+              "roc_auc": 0.6274,
+              "f1": 0.2018,
+              "precision": 0.1623,
+              "recall": 0.2669,
+              "false_irrigations_per_1000": 124.0,
+              "threshold": 0.09
+            }
+          },
+          "mixed": {
+            "same_farms": {
+              "roc_auc": 0.9684,
+              "f1": 0.7863,
+              "precision": 0.9187,
+              "recall": 0.6873,
+              "false_irrigations_per_1000": 16.2,
+              "threshold": 0.43
+            },
+            "new_farms": {
+              "roc_auc": 0.9135,
+              "f1": 0.5455,
+              "precision": 0.648,
+              "recall": 0.471,
+              "false_irrigations_per_1000": 23.0,
+              "threshold": 0.43
+            }
+          }
+        }
+      },
+      "relative_check": {
+        "with_relative": {
+          "roc_auc": 0.9287,
+          "f1": 0.6407,
+          "precision": 0.6417,
+          "recall": 0.6396,
+          "false_irrigations_per_1000": 40.6,
+          "threshold": 0.21
+        },
+        "without_relative": {
+          "roc_auc": 0.9142,
+          "f1": 0.611,
+          "precision": 0.5559,
+          "recall": 0.6781,
+          "false_irrigations_per_1000": 61.5,
+          "threshold": 0.21
+        }
+      }
+    },
+    "moderate": {
+      "pilot_sites": [
+        "finca-002",
+        "finca-005"
+      ],
+      "target_positive_share": 0.2002,
+      "target_oracle": {
+        "roc_auc": 0.7918,
+        "f1": 0.5679,
+        "precision": 0.5653,
+        "recall": 0.5705,
+        "false_irrigations_per_1000": 87.8,
+        "threshold": 0.37
+      },
+      "by_days": {
+        "7": {
+          "labeled_rows": 199,
+          "labeled_positives": 0,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9327,
+              "f1": 0.7856,
+              "precision": 0.8933,
+              "recall": 0.7011,
+              "false_irrigations_per_1000": 29.8,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.6284,
+              "precision": 0.7549,
+              "recall": 0.5383,
+              "false_irrigations_per_1000": 31.2,
+              "threshold": 0.21
+            }
+          },
+          "threshold": null,
+          "platt": null,
+          "warm_start": null,
+          "pilot_only": null,
+          "mixed": null
+        },
+        "30": {
+          "labeled_rows": 860,
+          "labeled_positives": 179,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9346,
+              "f1": 0.7872,
+              "precision": 0.8996,
+              "recall": 0.6998,
+              "false_irrigations_per_1000": 28.0,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.6284,
+              "precision": 0.7549,
+              "recall": 0.5383,
+              "false_irrigations_per_1000": 31.2,
+              "threshold": 0.21
+            }
+          },
+          "threshold": {
+            "same_farms": {
+              "roc_auc": 0.9346,
+              "f1": 0.7559,
+              "precision": 0.9234,
+              "recall": 0.6398,
+              "false_irrigations_per_1000": 19.1,
+              "threshold": 0.32
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.6033,
+              "precision": 0.8051,
+              "recall": 0.4824,
+              "false_irrigations_per_1000": 20.8,
+              "threshold": 0.32
+            }
+          },
+          "platt": {
+            "same_farms": {
+              "roc_auc": 0.9346,
+              "f1": 0.7813,
+              "precision": 0.9049,
+              "recall": 0.6874,
+              "false_irrigations_per_1000": 25.9,
+              "threshold": 0.33
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.624,
+              "precision": 0.7662,
+              "recall": 0.5263,
+              "false_irrigations_per_1000": 28.6,
+              "threshold": 0.33
+            }
+          },
+          "warm_start": {
+            "same_farms": {
+              "roc_auc": 0.9537,
+              "f1": 0.8385,
+              "precision": 0.7959,
+              "recall": 0.8859,
+              "false_irrigations_per_1000": 81.5,
+              "threshold": 0.73
+            },
+            "new_farms": {
+              "roc_auc": 0.8712,
+              "f1": 0.566,
+              "precision": 0.6221,
+              "recall": 0.5192,
+              "false_irrigations_per_1000": 56.2,
+              "threshold": 0.73
+            }
+          },
+          "pilot_only": {
+            "same_farms": {
+              "roc_auc": 0.8467,
+              "f1": 0.7053,
+              "precision": 0.5519,
+              "recall": 0.9766,
+              "false_irrigations_per_1000": 284.5,
+              "threshold": 0.05
+            },
+            "new_farms": {
+              "roc_auc": 0.7277,
+              "f1": 0.4501,
+              "precision": 0.3688,
+              "recall": 0.5774,
+              "false_irrigations_per_1000": 176.2,
+              "threshold": 0.05
+            }
+          },
+          "mixed": {
+            "same_farms": {
+              "roc_auc": 0.9403,
+              "f1": 0.8124,
+              "precision": 0.7779,
+              "recall": 0.8501,
+              "false_irrigations_per_1000": 87.1,
+              "threshold": 0.05
+            },
+            "new_farms": {
+              "roc_auc": 0.9018,
+              "f1": 0.6322,
+              "precision": 0.5899,
+              "recall": 0.681,
+              "false_irrigations_per_1000": 84.4,
+              "threshold": 0.05
+            }
+          }
+        },
+        "90": {
+          "labeled_rows": 2518,
+          "labeled_positives": 1145,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9359,
+              "f1": 0.7671,
+              "precision": 0.9179,
+              "recall": 0.6588,
+              "false_irrigations_per_1000": 19.9,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.6284,
+              "precision": 0.7549,
+              "recall": 0.5383,
+              "false_irrigations_per_1000": 31.2,
+              "threshold": 0.21
+            }
+          },
+          "threshold": {
+            "same_farms": {
+              "roc_auc": 0.9359,
+              "f1": 0.7533,
+              "precision": 0.9287,
+              "recall": 0.6337,
+              "false_irrigations_per_1000": 16.4,
+              "threshold": 0.25
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.6189,
+              "precision": 0.7749,
+              "recall": 0.5152,
+              "false_irrigations_per_1000": 26.7,
+              "threshold": 0.25
+            }
+          },
+          "platt": {
+            "same_farms": {
+              "roc_auc": 0.9359,
+              "f1": 0.7535,
+              "precision": 0.9274,
+              "recall": 0.6345,
+              "false_irrigations_per_1000": 16.8,
+              "threshold": 0.37
+            },
+            "new_farms": {
+              "roc_auc": 0.9054,
+              "f1": 0.6193,
+              "precision": 0.7734,
+              "recall": 0.5164,
+              "false_irrigations_per_1000": 27.0,
+              "threshold": 0.37
+            }
+          },
+          "warm_start": {
+            "same_farms": {
+              "roc_auc": 0.9375,
+              "f1": 0.7768,
+              "precision": 0.8195,
+              "recall": 0.7384,
+              "false_irrigations_per_1000": 54.9,
+              "threshold": 0.95
+            },
+            "new_farms": {
+              "roc_auc": 0.8798,
+              "f1": 0.5316,
+              "precision": 0.6645,
+              "recall": 0.443,
+              "false_irrigations_per_1000": 39.9,
+              "threshold": 0.95
+            }
+          },
+          "pilot_only": {
+            "same_farms": {
+              "roc_auc": 0.8432,
+              "f1": 0.7199,
+              "precision": 0.57,
+              "recall": 0.9769,
+              "false_irrigations_per_1000": 248.8,
+              "threshold": 0.29
+            },
+            "new_farms": {
+              "roc_auc": 0.7235,
+              "f1": 0.4746,
+              "precision": 0.4206,
+              "recall": 0.5446,
+              "false_irrigations_per_1000": 133.7,
+              "threshold": 0.29
+            }
+          },
+          "mixed": {
+            "same_farms": {
+              "roc_auc": 0.9416,
+              "f1": 0.751,
+              "precision": 0.914,
+              "recall": 0.6374,
+              "false_irrigations_per_1000": 20.2,
+              "threshold": 0.36
+            },
+            "new_farms": {
+              "roc_auc": 0.9028,
+              "f1": 0.5968,
+              "precision": 0.7972,
+              "recall": 0.4769,
+              "false_irrigations_per_1000": 21.6,
+              "threshold": 0.36
+            }
+          }
+        }
+      },
+      "relative_check": {
+        "with_relative": {
+          "roc_auc": 0.9114,
+          "f1": 0.6643,
+          "precision": 0.7878,
+          "recall": 0.5743,
+          "false_irrigations_per_1000": 31.0,
+          "threshold": 0.21
+        },
+        "without_relative": {
+          "roc_auc": 0.8793,
+          "f1": 0.6227,
+          "precision": 0.6711,
+          "recall": 0.5808,
+          "false_irrigations_per_1000": 57.0,
+          "threshold": 0.21
+        }
+      }
+    },
+    "strong": {
+      "pilot_sites": [
+        "finca-002",
+        "finca-005"
+      ],
+      "target_positive_share": 0.2416,
+      "target_oracle": {
+        "roc_auc": 0.7352,
+        "f1": 0.5585,
+        "precision": 0.5574,
+        "recall": 0.5596,
+        "false_irrigations_per_1000": 107.4,
+        "threshold": 0.33
+      },
+      "by_days": {
+        "7": {
+          "labeled_rows": 199,
+          "labeled_positives": 0,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9143,
+              "f1": 0.7559,
+              "precision": 0.6341,
+              "recall": 0.9356,
+              "false_irrigations_per_1000": 208.8,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5818,
+              "precision": 0.5392,
+              "recall": 0.6317,
+              "false_irrigations_per_1000": 119.5,
+              "threshold": 0.21
+            }
+          },
+          "threshold": null,
+          "platt": null,
+          "warm_start": null,
+          "pilot_only": null,
+          "mixed": null
+        },
+        "30": {
+          "labeled_rows": 860,
+          "labeled_positives": 236,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9248,
+              "f1": 0.7656,
+              "precision": 0.6433,
+              "recall": 0.9454,
+              "false_irrigations_per_1000": 202.9,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5818,
+              "precision": 0.5392,
+              "recall": 0.6317,
+              "false_irrigations_per_1000": 119.5,
+              "threshold": 0.21
+            }
+          },
+          "threshold": {
+            "same_farms": {
+              "roc_auc": 0.9248,
+              "f1": 0.8062,
+              "precision": 0.7332,
+              "recall": 0.8954,
+              "false_irrigations_per_1000": 126.1,
+              "threshold": 0.44
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5661,
+              "precision": 0.6134,
+              "recall": 0.5255,
+              "false_irrigations_per_1000": 73.3,
+              "threshold": 0.44
+            }
+          },
+          "platt": {
+            "same_farms": {
+              "roc_auc": 0.9248,
+              "f1": 0.7968,
+              "precision": 0.7111,
+              "recall": 0.906,
+              "false_irrigations_per_1000": 142.5,
+              "threshold": 0.3
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5719,
+              "precision": 0.5986,
+              "recall": 0.5475,
+              "false_irrigations_per_1000": 81.3,
+              "threshold": 0.3
+            }
+          },
+          "warm_start": {
+            "same_farms": {
+              "roc_auc": 0.9,
+              "f1": 0.6918,
+              "precision": 0.852,
+              "recall": 0.5822,
+              "false_irrigations_per_1000": 39.2,
+              "threshold": 0.89
+            },
+            "new_farms": {
+              "roc_auc": 0.8304,
+              "f1": 0.5062,
+              "precision": 0.715,
+              "recall": 0.3918,
+              "false_irrigations_per_1000": 34.6,
+              "threshold": 0.89
+            }
+          },
+          "pilot_only": {
+            "same_farms": {
+              "roc_auc": 0.6467,
+              "f1": 0.2264,
+              "precision": 0.5337,
+              "recall": 0.1436,
+              "false_irrigations_per_1000": 48.6,
+              "threshold": 0.33
+            },
+            "new_farms": {
+              "roc_auc": 0.7292,
+              "f1": 0.273,
+              "precision": 0.5086,
+              "recall": 0.1866,
+              "false_irrigations_per_1000": 39.9,
+              "threshold": 0.33
+            }
+          },
+          "mixed": {
+            "same_farms": {
+              "roc_auc": 0.9239,
+              "f1": 0.6883,
+              "precision": 0.5297,
+              "recall": 0.9826,
+              "false_irrigations_per_1000": 337.8,
+              "threshold": 0.06
+            },
+            "new_farms": {
+              "roc_auc": 0.8217,
+              "f1": 0.5537,
+              "precision": 0.4353,
+              "recall": 0.7607,
+              "false_irrigations_per_1000": 218.5,
+              "threshold": 0.06
+            }
+          }
+        },
+        "90": {
+          "labeled_rows": 2518,
+          "labeled_positives": 1313,
+          "as_is": {
+            "same_farms": {
+              "roc_auc": 0.9243,
+              "f1": 0.753,
+              "precision": 0.6292,
+              "recall": 0.9374,
+              "false_irrigations_per_1000": 200.1,
+              "threshold": 0.21
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5818,
+              "precision": 0.5392,
+              "recall": 0.6317,
+              "false_irrigations_per_1000": 119.5,
+              "threshold": 0.21
+            }
+          },
+          "threshold": {
+            "same_farms": {
+              "roc_auc": 0.9243,
+              "f1": 0.8021,
+              "precision": 0.8051,
+              "recall": 0.7992,
+              "false_irrigations_per_1000": 70.1,
+              "threshold": 0.65
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5163,
+              "precision": 0.6787,
+              "recall": 0.4166,
+              "false_irrigations_per_1000": 43.7,
+              "threshold": 0.65
+            }
+          },
+          "platt": {
+            "same_farms": {
+              "roc_auc": 0.9243,
+              "f1": 0.8037,
+              "precision": 0.785,
+              "recall": 0.8234,
+              "false_irrigations_per_1000": 81.7,
+              "threshold": 0.49
+            },
+            "new_farms": {
+              "roc_auc": 0.829,
+              "f1": 0.5346,
+              "precision": 0.6643,
+              "recall": 0.4473,
+              "false_irrigations_per_1000": 50.0,
+              "threshold": 0.49
+            }
+          },
+          "warm_start": {
+            "same_farms": {
+              "roc_auc": 0.9193,
+              "f1": 0.7443,
+              "precision": 0.6097,
+              "recall": 0.9553,
+              "false_irrigations_per_1000": 221.6,
+              "threshold": 0.88
+            },
+            "new_farms": {
+              "roc_auc": 0.7431,
+              "f1": 0.4888,
+              "precision": 0.4759,
+              "recall": 0.5024,
+              "false_irrigations_per_1000": 122.5,
+              "threshold": 0.88
+            }
+          },
+          "pilot_only": {
+            "same_farms": {
+              "roc_auc": 0.8266,
+              "f1": 0.7262,
+              "precision": 0.5873,
+              "recall": 0.9511,
+              "false_irrigations_per_1000": 242.1,
+              "threshold": 0.2
+            },
+            "new_farms": {
+              "roc_auc": 0.6959,
+              "f1": 0.3999,
+              "precision": 0.3745,
+              "recall": 0.429,
+              "false_irrigations_per_1000": 158.6,
+              "threshold": 0.2
+            }
+          },
+          "mixed": {
+            "same_farms": {
+              "roc_auc": 0.9384,
+              "f1": 0.7703,
+              "precision": 0.6542,
+              "recall": 0.9364,
+              "false_irrigations_per_1000": 179.3,
+              "threshold": 0.26
+            },
+            "new_farms": {
+              "roc_auc": 0.8138,
+              "f1": 0.5555,
+              "precision": 0.5444,
+              "recall": 0.5671,
+              "false_irrigations_per_1000": 105.0,
+              "threshold": 0.26
+            }
+          }
+        }
+      },
+      "relative_check": {
+        "with_relative": {
+          "roc_auc": 0.8426,
+          "f1": 0.6197,
+          "precision": 0.561,
+          "recall": 0.6921,
+          "false_irrigations_per_1000": 130.9,
+          "threshold": 0.21
+        },
+        "without_relative": {
+          "roc_auc": 0.8212,
+          "f1": 0.5917,
+          "precision": 0.5039,
+          "recall": 0.7165,
+          "false_irrigations_per_1000": 170.4,
+          "threshold": 0.21
+        }
+      }
+    }
+  }
+}

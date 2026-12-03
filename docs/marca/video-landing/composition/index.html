@@ -1,0 +1,550 @@
+<!doctype html>
+<!--
+  Video de la presentación de AvoNitor (HyperFrames). Muestra la consola real recorriendo un
+  caso simulado de la Finca UTS: los clips salen de record.mjs + build-clips.mjs. Colores y
+  logo del logo oficial (docs/marca/LogoV1.jpeg). Los tiempos de data-start de cada clip
+  coinciden con CHAPTERS, más abajo: si cambia la duración de un clip, cambian los dos.
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        src: url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('assets/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #06140a;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: 'Inter', Arial, sans-serif;
+        color: #f3f8ee;
+        background:
+          radial-gradient(1200px 700px at 78% 18%, rgb(63 160 44 / 22%), transparent 70%),
+          radial-gradient(900px 600px at 10% 95%, rgb(0 138 50 / 18%), transparent 70%),
+          linear-gradient(160deg, #0f2e14 0%, #0a2410 45%, #06140a 100%);
+      }
+
+      /* Surcos del cultivo, como en la portada de la web. */
+      #rows {
+        position: absolute;
+        inset: -80px -120px;
+        width: 2160px;
+        height: 1240px;
+        opacity: 0.5;
+      }
+      #rows path {
+        fill: none;
+        stroke: rgb(221 239 203 / 9%);
+        stroke-width: 2;
+      }
+
+      /* Portada: el logo se arma por partes (la A con la hoja, el nombre, el lema). */
+      #intro-logo {
+        position: absolute;
+        left: 438px;
+        top: 392px;
+        width: 1044px;
+        height: 296px;
+      }
+      #intro-logo img {
+        position: absolute;
+        inset: 0;
+        width: 1044px;
+        height: 296px;
+      }
+
+      /* Encabezado de cada capítulo. */
+      .caption {
+        position: absolute;
+        left: 224px;
+        top: 52px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        opacity: 0;
+      }
+      .caption__number {
+        display: grid;
+        place-items: center;
+        width: 76px;
+        height: 76px;
+        border-radius: 26px 26px 26px 8px;
+        background: linear-gradient(135deg, #3fa02c, #008a32);
+        font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: #f3f8ee;
+        box-shadow: 0 12px 30px -10px rgb(63 160 44 / 60%);
+      }
+      .caption__text {
+        display: grid;
+        gap: 4px;
+      }
+      .caption__title {
+        font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+        font-size: 50px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .caption__detail {
+        font-size: 24px;
+        font-weight: 500;
+        color: #9bd06a;
+      }
+
+      #corner-logo {
+        position: absolute;
+        right: 224px;
+        top: 66px;
+        width: 209px;
+        height: 48px;
+        opacity: 0;
+      }
+
+      /* Ventana del navegador con la consola. */
+      #window {
+        position: absolute;
+        left: 224px;
+        top: 168px;
+        width: 1472px;
+        height: 872px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #f3f8ee;
+        box-shadow:
+          0 0 0 1px rgb(221 239 203 / 18%),
+          0 40px 90px -30px rgb(0 0 0 / 75%),
+          0 0 120px -40px rgb(63 160 44 / 45%);
+        opacity: 0;
+      }
+      #chrome {
+        position: relative;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 18px;
+        background: #0f2e14;
+        border-bottom: 1px solid rgb(221 239 203 / 12%);
+      }
+      #chrome .dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: rgb(221 239 203 / 28%);
+      }
+      #address {
+        position: relative;
+        margin-left: 24px;
+        width: 520px;
+        height: 28px;
+        border-radius: 999px;
+        background: rgb(221 239 203 / 10%);
+        font-size: 15px;
+        font-weight: 500;
+        color: #ddefcb;
+      }
+      .address__path {
+        position: absolute;
+        left: 16px;
+        top: 5px;
+        opacity: 0;
+      }
+      .address__path b {
+        color: #9bd06a;
+        font-weight: 600;
+      }
+      #progress {
+        position: absolute;
+        right: 18px;
+        top: 17px;
+        display: flex;
+        gap: 6px;
+      }
+      #progress span {
+        position: relative;
+        width: 46px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgb(221 239 203 / 16%);
+        overflow: hidden;
+      }
+      #progress i {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #3fa02c, #9bd06a);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+      }
+      #screen {
+        position: relative;
+        width: 1472px;
+        height: 828px;
+        overflow: hidden;
+        background: #f3f8ee;
+      }
+      .shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1472px;
+        height: 828px;
+        opacity: 0;
+      }
+      .shot video {
+        display: block;
+        width: 1472px;
+        height: 828px;
+      }
+
+      /* Cierre. */
+      #outro {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 720px;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+      }
+      #outro-actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+      }
+      .pill {
+        padding: 20px 38px;
+        border-radius: 999px;
+      }
+      .pill--solid {
+        background: #9bd06a;
+        color: #0a2410;
+      }
+      .pill--outline {
+        border: 2px solid rgb(221 239 203 / 45%);
+        color: #f3f8ee;
+      }
+      .pill-separator {
+        color: #9bd06a;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="84"
+      data-width="1920"
+      data-height="1080"
+    >
+      <svg id="rows" viewBox="0 0 2160 1240" aria-hidden="true" data-layout-allow-overflow>
+        <path d="M -60 40 Q 1080 -110 2220 120" />
+        <path d="M -60 140 Q 1080 -10 2220 220" />
+        <path d="M -60 240 Q 1080 90 2220 320" />
+        <path d="M -60 340 Q 1080 190 2220 420" />
+        <path d="M -60 440 Q 1080 290 2220 520" />
+        <path d="M -60 540 Q 1080 390 2220 620" />
+        <path d="M -60 640 Q 1080 490 2220 720" />
+        <path d="M -60 740 Q 1080 590 2220 820" />
+        <path d="M -60 840 Q 1080 690 2220 920" />
+        <path d="M -60 940 Q 1080 790 2220 1020" />
+        <path d="M -60 1040 Q 1080 890 2220 1120" />
+        <path d="M -60 1140 Q 1080 990 2220 1220" />
+        <path d="M -60 1240 Q 1080 1090 2220 1320" />
+      </svg>
+
+      <div id="intro-logo">
+        <img id="intro-logo-img" src="assets/brand/logo-full-dark.webp" alt="AvoNitor" />
+      </div>
+
+      <img id="corner-logo" src="assets/brand/logo-wordmark-dark.webp" alt="AvoNitor" />
+
+      <div class="caption" id="cap-1">
+        <span class="caption__number">01</span>
+        <span class="caption__text">
+          <span class="caption__title">La finca en 3D, en vivo</span>
+          <span class="caption__detail">Cada nodo sobre el mapa y el estado de la finca de un vistazo</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-2">
+        <span class="caption__number">02</span>
+        <span class="caption__text">
+          <span class="caption__title">Repase el día como un video</span>
+          <span class="caption__detail">La línea de tiempo mueve el mapa y las gráficas a la vez</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-3">
+        <span class="caption__number">03</span>
+        <span class="caption__text">
+          <span class="caption__title">Cada nodo con su kit</span>
+          <span class="caption__detail">Qué mide cada sensor, la señal y la válvula, pieza por pieza</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-4">
+        <span class="caption__number">04</span>
+        <span class="caption__text">
+          <span class="caption__title">Alertas que dicen qué revisar</span>
+          <span class="caption__detail">Las reglas vigilan la finca y cada aviso explica qué pasó</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-5">
+        <span class="caption__number">05</span>
+        <span class="caption__text">
+          <span class="caption__title">El modelo recomienda cuándo regar</span>
+          <span class="caption__detail">De los sensores y el clima al modelo, parada por parada</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-6">
+        <span class="caption__number">06</span>
+        <span class="caption__text">
+          <span class="caption__title">Riego con tiempo seguro</span>
+          <span class="caption__detail">La válvula se cierra sola y se ve el agua de la bomba</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-7">
+        <span class="caption__number">07</span>
+        <span class="caption__text">
+          <span class="caption__title">Cada variable, en cualquier periodo</span>
+          <span class="caption__detail">Compare nodos en vivo, 24 horas, 7 o 30 días, y descárguelo</span>
+        </span>
+      </div>
+      <div class="caption" id="cap-8">
+        <span class="caption__number">08</span>
+        <span class="caption__text">
+          <span class="caption__title">Reportes listos para imprimir</span>
+          <span class="caption__detail">Riegos, agua, análisis y alertas, en PDF o en CSV</span>
+        </span>
+      </div>
+
+      <div id="window">
+        <div id="chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <div id="address">
+            <span class="address__path" id="url-1">AvoNitor <b>/ Finca</b></span>
+            <span class="address__path" id="url-2">AvoNitor <b>/ Finca · línea de tiempo</b></span>
+            <span class="address__path" id="url-3">AvoNitor <b>/ Nodos</b></span>
+            <span class="address__path" id="url-4">AvoNitor <b>/ Alertas</b></span>
+            <span class="address__path" id="url-5">AvoNitor <b>/ Análisis</b></span>
+            <span class="address__path" id="url-6">AvoNitor <b>/ Riego</b></span>
+            <span class="address__path" id="url-7">AvoNitor <b>/ Histórico</b></span>
+            <span class="address__path" id="url-8">AvoNitor <b>/ Reportes</b></span>
+          </div>
+          <div id="progress">
+            <span><i id="bar-1"></i></span><span><i id="bar-2"></i></span>
+            <span><i id="bar-3"></i></span><span><i id="bar-4"></i></span>
+            <span><i id="bar-5"></i></span><span><i id="bar-6"></i></span>
+            <span><i id="bar-7"></i></span><span><i id="bar-8"></i></span>
+          </div>
+        </div>
+        <div id="screen">
+          <div class="shot" id="shot-1" data-layout-allow-overflow>
+            <video id="video-1" class="clip" src="clips/finca.mp4" data-start="3" data-duration="10.44" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-2" data-layout-allow-overflow>
+            <video id="video-2" class="clip" src="clips/linea-de-tiempo.mp4" data-start="13.04" data-duration="9.58" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-3" data-layout-allow-overflow>
+            <video id="video-3" class="clip" src="clips/nodos.mp4" data-start="22.22" data-duration="10.46" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-4" data-layout-allow-overflow>
+            <video id="video-4" class="clip" src="clips/alertas.mp4" data-start="32.28" data-duration="9.35" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-5" data-layout-allow-overflow>
+            <video id="video-5" class="clip" src="clips/analisis.mp4" data-start="41.23" data-duration="12.07" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-6" data-layout-allow-overflow>
+            <video id="video-6" class="clip" src="clips/riego.mp4" data-start="52.9" data-duration="9.05" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-7" data-layout-allow-overflow>
+            <video id="video-7" class="clip" src="clips/historico.mp4" data-start="61.55" data-duration="10.35" muted playsinline></video>
+          </div>
+          <div class="shot" id="shot-8" data-layout-allow-overflow>
+            <video id="video-8" class="clip" src="clips/reportes.mp4" data-start="71.5" data-duration="8.19" muted playsinline></video>
+          </div>
+        </div>
+      </div>
+
+      <div id="outro">
+        <div id="outro-actions">
+          <span class="pill pill--solid">Ingrese a la plataforma</span>
+          <span class="pill-separator">·</span>
+          <span class="pill pill--outline">Pruebe la consola</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /** Tamaño de la pantalla de la ventana: los acercamientos no dejan ver bordes vacíos. */
+      const SCREEN_W = 1472;
+      const SCREEN_H = 828;
+      const CROSSFADE_S = 0.4;
+      const OUTRO_START_S = 79.29;
+      const EASE = 'power3.inOut';
+
+      /**
+       * Capítulos: inicio y duración de su clip (los mismos de data-start y data-duration) y
+       * los acercamientos, en segundos del clip: escala y punto que se centra (fracción del
+       * ancho y alto de la pantalla), elegidos donde ocurre cada clic.
+       */
+      const CHAPTERS = [
+        {
+          start: 3,
+          duration: 10.44,
+          zooms: [
+            { at: 1.0, scale: 1.3, fx: 0.4, fy: 0.35 },
+            { at: 3.6, scale: 1 },
+            { at: 5.6, scale: 1.5, fx: 0.87, fy: 0.33 },
+            { at: 9.6, scale: 1 },
+          ],
+        },
+        {
+          start: 13.04,
+          duration: 9.58,
+          zooms: [
+            { at: 0.2, scale: 1.5, fx: 0.2, fy: 0.64 },
+            { at: 2.6, scale: 1.35, fx: 0.6, fy: 0.72 },
+            { at: 6.2, scale: 1 },
+          ],
+        },
+        {
+          start: 22.22,
+          duration: 10.46,
+          zooms: [
+            { at: 0.8, scale: 1.4, fx: 0.27, fy: 0.45 },
+            { at: 3.6, scale: 1 },
+            { at: 5.6, scale: 1.45, fx: 0.72, fy: 0.38 },
+          ],
+        },
+        {
+          start: 32.28,
+          duration: 9.35,
+          zooms: [
+            { at: 0.4, scale: 1.4, fx: 0.45, fy: 0.42 },
+            { at: 2.6, scale: 1 },
+            { at: 5.0, scale: 1.4, fx: 0.72, fy: 0.7 },
+          ],
+        },
+        {
+          start: 41.23,
+          duration: 12.07,
+          zooms: [
+            { at: 0.8, scale: 1.5, fx: 0.74, fy: 0.22 },
+            { at: 3.6, scale: 1.3, fx: 0.45, fy: 0.55 },
+            { at: 11.3, scale: 1 },
+          ],
+        },
+        {
+          start: 52.9,
+          duration: 9.05,
+          zooms: [
+            { at: 0.5, scale: 1.45, fx: 0.3, fy: 0.6 },
+            { at: 4.9, scale: 1.35, fx: 0.7, fy: 0.6 },
+            { at: 7.2, scale: 1 },
+          ],
+        },
+        {
+          start: 61.55,
+          duration: 10.35,
+          zooms: [
+            { at: 1.6, scale: 1.45, fx: 0.2, fy: 0.35 },
+            { at: 3.6, scale: 1.45, fx: 0.8, fy: 0.35 },
+            { at: 5.8, scale: 1.3, fx: 0.3, fy: 0.5 },
+            { at: 7.6, scale: 1 },
+          ],
+        },
+        {
+          start: 71.5,
+          duration: 8.19,
+          zooms: [
+            { at: 0.6, scale: 1.4, fx: 0.7, fy: 0.3 },
+            { at: 2.6, scale: 1 },
+            { at: 3.6, scale: 1.4, fx: 0.7, fy: 0.25 },
+            { at: 5.4, scale: 1 },
+          ],
+        },
+      ];
+
+      const tl = gsap.timeline({ paused: true });
+
+      /** Lleva la toma a una escala centrando un punto, sin salirse de la pantalla. */
+      function zoomTo(target, at, { scale, fx = 0.5, fy = 0.5 }, duration = 1.1) {
+        const clamp = (value, min) => Math.min(0, Math.max(min, value));
+        const x = clamp(SCREEN_W / 2 - scale * fx * SCREEN_W, SCREEN_W - scale * SCREEN_W);
+        const y = clamp(SCREEN_H / 2 - scale * fy * SCREEN_H, SCREEN_H - scale * SCREEN_H);
+        tl.to(target, { scale, x, y, duration, ease: EASE }, at);
+      }
+
+      // Fondo: los surcos se desplazan despacio todo el video.
+      tl.fromTo('#rows', { x: 0, y: 0 }, { x: -90, y: -30, duration: 84, ease: 'none' }, 0);
+
+      // Portada: primero la A con la hoja, luego el nombre y al final el lema.
+      tl.set('#intro-logo-img', { clipPath: 'inset(0% 74% 20% 0%)' }, 0);
+      tl.fromTo('#intro-logo', { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, 0.15);
+      tl.to('#intro-logo-img', { clipPath: 'inset(0% 0% 20% 0%)', duration: 0.8, ease: 'power3.inOut' }, 0.85);
+      tl.to('#intro-logo-img', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out' }, 1.65);
+      tl.to('#intro-logo', { opacity: 0, scale: 0.9, y: -40, duration: 0.6, ease: 'power2.in' }, 2.55);
+
+      // Entra la ventana con la consola y el logo pequeño.
+      tl.fromTo('#window', { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'power3.out' }, 2.75);
+      tl.fromTo('#corner-logo', { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power2.out' }, 3.2);
+
+      CHAPTERS.forEach((chapter, index) => {
+        const n = index + 1;
+        const shot = `#shot-${n}`;
+        const end = chapter.start + chapter.duration;
+        const next = CHAPTERS[index + 1];
+        tl.set(shot, { transformOrigin: '0 0', scale: 1, x: 0, y: 0 }, 0);
+        tl.fromTo(shot, { opacity: 0 }, { opacity: 1, duration: index === 0 ? 0.01 : CROSSFADE_S, ease: 'none' }, chapter.start);
+        if (next) tl.to(shot, { opacity: 0, duration: 0.01 }, next.start + CROSSFADE_S);
+        chapter.zooms.forEach((zoom) => zoomTo(shot, chapter.start + zoom.at, zoom));
+
+        // Título del capítulo y dirección de la ventana.
+        const captionIn = index === 0 ? 3.35 : chapter.start + 0.1;
+        tl.fromTo(`#cap-${n}`, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, captionIn);
+        tl.to(`#cap-${n}`, { opacity: 0, y: -18, duration: 0.35, ease: 'power2.in' }, (next ? next.start : OUTRO_START_S) - 0.25);
+        tl.fromTo(`#url-${n}`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, captionIn);
+        tl.to(`#url-${n}`, { opacity: 0, duration: 0.2 }, (next ? next.start : OUTRO_START_S) - 0.1);
+        tl.fromTo(`#bar-${n}`, { scaleX: 0 }, { scaleX: 1, duration: end - chapter.start, ease: 'none' }, chapter.start);
+      });
+
+      // Cierre: la ventana se aleja y queda el logo con las dos entradas.
+      tl.to('#window', { opacity: 0, scale: 0.9, y: 40, duration: 0.7, ease: 'power2.in' }, OUTRO_START_S);
+      tl.to('#corner-logo', { opacity: 0, duration: 0.4 }, OUTRO_START_S);
+      // El mismo logo de la portada vuelve, un poco más arriba, sobre las dos entradas.
+      tl.fromTo('#intro-logo', { opacity: 0, scale: 0.86, y: -60 }, { opacity: 1, scale: 0.9, y: -110, duration: 0.9, ease: 'power3.out', immediateRender: false }, OUTRO_START_S + 0.4);
+      tl.fromTo('#outro', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, OUTRO_START_S + 0.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

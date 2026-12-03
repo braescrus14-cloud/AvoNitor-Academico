@@ -1,0 +1,10 @@
+# Quién revisa qué. Reemplaza los comentarios por los usuarios de GitHub de cada responsable.
+*                    @Araxel19
+/contracts/          @Araxel19
+/packages/core/      @Araxel19   # + responsable backend
+/services/api/       @Araxel19   # + responsable backend
+/services/ingestor/  @Araxel19   # + responsable backend / IoT
+/services/inference/ @Araxel19   # + responsable ML
+/ml/                 @Araxel19   # + responsable ML
+/apps/web/           @Araxel19   # + responsable frontend
+/firmware/           @Araxel19   # + responsable IoT

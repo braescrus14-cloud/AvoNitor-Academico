@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avonitor/contracts/telemetry.v1.json",
+  "title": "Telemetría de un nodo sensor",
+  "type": "object",
+  "required": ["schema", "node_id", "ts", "readings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "telemetry.v1" },
+    "node_id": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" },
+    "ts": { "type": "string", "format": "date-time", "description": "Momento de la medición, UTC" },
+    "seq": { "type": "integer", "minimum": 0, "description": "Contador para detectar mensajes perdidos" },
+    "readings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "soil_moisture_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "air_temperature_c": { "type": "number", "minimum": -20, "maximum": 60 },
+        "air_humidity_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "illuminance_lux": { "type": "number", "minimum": 0, "maximum": 120000 }
+      }
+    },
+    "sensors": {
+      "type": "object",
+      "description": "Lecturas por sensor cuando hay más de uno del mismo tipo (p. ej. dos sensores de humedad del suelo)",
+      "additionalProperties": { "type": "number" }
+    },
+    "battery_v": { "type": "number", "minimum": 0 },
+    "rssi_dbm": { "type": "integer" }
+  }
+}

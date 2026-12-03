@@ -1,0 +1,58 @@
+/* Paleta de las figuras de /anatomy de la presentación (station.svg y bench.svg). El kit
+   pinta todo con sus variables `--anatomy-*`; aquí se les da la paleta de LogoV1: grises
+   verdosos para el volumen, verde noche para el trazo y el verde de la marca como único
+   acento («lit»). El agua usa el turquesa de la variable de humedad. */
+
+.anatomy-figure {
+  --anatomy-paper: #f7fbf3;
+  --anatomy-face: #ffffff;
+  --anatomy-top: #ffffff;
+  --anatomy-shade-0: #d5e2cf;
+  --anatomy-shade-1: #dfe9d9;
+  --anatomy-shade-2: #e8f0e3;
+  --anatomy-shade-3: #f0f6ec;
+  --anatomy-lit-top: #e6f4e2;
+  --anatomy-lit-shade: #c9e6c6;
+  --anatomy-hi: #12301b;
+  --anatomy-mid: #6f8c74;
+  --anatomy-lo: #a8bfa9;
+  --anatomy-faint: #cfdcca;
+  --anatomy-lit: var(--color-brand-700);
+  --anatomy-halo: #5e7a60;
+  --anatomy-halo-opacity: 0.3;
+  --anatomy-dot: #2c4a33;
+  --anatomy-weight: 0.6px;
+  --figure-water: var(--color-teal-700);
+  --figure-led-off: #b9c9b8;
+
+  background: var(--anatomy-paper);
+}
+
+:root[data-theme='dark'] .anatomy-figure {
+  --anatomy-paper: #0d2614;
+  --anatomy-face: #173a20;
+  --anatomy-top: #1a4024;
+  --anatomy-shade-0: #0f2a16;
+  --anatomy-shade-1: #12301a;
+  --anatomy-shade-2: #15351d;
+  --anatomy-shade-3: #183a21;
+  --anatomy-lit-top: #1f5a2c;
+  --anatomy-lit-shade: #184a24;
+  --anatomy-hi: #dcebd6;
+  --anatomy-mid: #6f9273;
+  --anatomy-lo: #3f6346;
+  --anatomy-faint: #28472f;
+  --anatomy-lit: var(--color-leaf-300);
+  --anatomy-halo: #020904;
+  --anatomy-halo-opacity: 0.8;
+  --anatomy-dot: #dcebd6;
+  --figure-water: var(--color-teal-300);
+  --figure-led-off: #33553a;
+}
+
+/* Solo la figura: los íconos que la acompañan (avisos, etiquetas) guardan su tamaño. */
+.anatomy-figure > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

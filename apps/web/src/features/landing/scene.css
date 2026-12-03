@@ -1,0 +1,273 @@
+/* Ilustración de la finca de demostración (DemoFarmScene) y las tarjetas que flotan encima. */
+
+.farm-sketch {
+  position: relative;
+  aspect-ratio: 600 / 440;
+  height: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  /* Los bordes se funden con el fondo del escenario cuando sobra ancho. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--hero-bg) 6%,
+    var(--hero-bg) 94%,
+    transparent
+  );
+}
+
+.farm-sketch__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-sun {
+  fill: var(--color-sun-500);
+}
+
+.scene-sun__glow {
+  fill: var(--color-sun-500);
+  opacity: 0.16;
+}
+
+.scene-hill--far {
+  fill: var(--color-forest-800);
+  opacity: 0.6;
+}
+
+.scene-hill--mid {
+  fill: var(--color-forest-800);
+}
+
+.scene-hill--near {
+  fill: var(--color-forest-700);
+}
+
+/* Mancha de cada lote: se mezcla de seco a húmedo según la humedad del suelo del nodo. */
+.scene-soil {
+  fill: color-mix(in srgb, var(--scene-soil-wet) var(--soil-wet, 0%), var(--scene-soil-dry));
+  opacity: 0.55;
+  transition: fill 0.8s var(--ease-out);
+}
+
+.scene-soil.is-offline {
+  fill: var(--scene-node-offline);
+  opacity: 0.25;
+}
+
+.scene-tree {
+  fill: var(--scene-canopy);
+}
+
+.scene-tree--light {
+  fill: var(--scene-canopy-light);
+}
+
+.scene-tree__shadow {
+  fill: var(--color-forest-950);
+  opacity: 0.35;
+}
+
+.scene-pipe {
+  fill: none;
+  stroke: var(--scene-pipe);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* El agua solo corre y gotea mientras una válvula está abierta. */
+.scene-pipe--flow,
+.scene-drips {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.scene-pipe--flow {
+  stroke: var(--scene-water);
+  stroke-dasharray: 10 16;
+  animation: scene-flow 1.4s linear infinite;
+}
+
+.scene-drip {
+  fill: var(--scene-water);
+  animation: scene-drip 1.2s ease-in infinite;
+}
+
+.farm-sketch.is-irrigating .scene-pipe--flow,
+.farm-sketch.is-irrigating .scene-drips {
+  opacity: 1;
+}
+
+.scene-signal {
+  fill: none;
+  stroke: var(--hero-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 9;
+  opacity: 0.7;
+  animation: scene-flow 2.4s linear infinite reverse;
+}
+
+.scene-node__pole {
+  stroke: var(--scene-node);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.scene-node {
+  fill: var(--scene-node-online);
+  stroke: var(--scene-node);
+  stroke-width: 2;
+}
+
+.is-offline .scene-node {
+  fill: var(--scene-node-offline);
+}
+
+.scene-node__pulse,
+.scene-hub__ring {
+  fill: none;
+  stroke: var(--scene-node-online);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Una onda por lectura: la clave del círculo cambia y la animación vuelve a empezar. */
+.scene-node__pulse {
+  opacity: 0;
+  animation: scene-pulse 1.8s var(--ease-out);
+}
+
+.scene-hub {
+  fill: var(--scene-select);
+}
+
+.scene-hub__ring {
+  stroke: var(--scene-select);
+  animation: scene-pulse 2.4s var(--ease-out) infinite;
+}
+
+/* Etiquetas de los nodos */
+.farm-sketch__tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-tag {
+  position: absolute;
+  display: grid;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+.scene-tag > span {
+  color: var(--text-subtle);
+}
+
+.scene-tag.is-irrigating {
+  border-color: var(--accent);
+}
+
+.scene-tag.is-irrigating > span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.scene-tag.is-offline {
+  opacity: 0.8;
+}
+
+/* Tarjetas sobre el dibujo: solo caben cuando el escenario tiene ancho. */
+.stage-card {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  width: min(260px, 40%);
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+.stage-card--metric {
+  top: 16px;
+  left: 16px;
+  gap: 8px;
+}
+
+.stage-card--valve {
+  right: 16px;
+  bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+}
+
+.stage-card__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.stage-card__head > span:first-child {
+  display: grid;
+}
+
+.stage-card__head small {
+  color: var(--text-subtle);
+}
+
+@media (min-width: 720px) {
+  .stage-card--metric {
+    display: grid;
+  }
+
+  .stage-card--valve {
+    display: flex;
+  }
+}
+
+@keyframes scene-flow {
+  to {
+    stroke-dashoffset: -52;
+  }
+}
+
+@keyframes scene-drip {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes scene-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}

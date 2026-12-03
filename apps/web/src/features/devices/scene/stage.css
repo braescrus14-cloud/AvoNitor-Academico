@@ -1,0 +1,468 @@
+/*
+ * Mapa 3D de la consola: lienzo, botones y leyenda superpuestos, etiquetas de los nodos y la
+ * vista del nodo. Las etiquetas viven dentro del lienzo (drei <Html>) pero usan los tokens.
+ */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--scene-sky-day);
+  isolation: isolate;
+}
+
+.stage--loading {
+  background: var(--surface-sunken);
+}
+
+.stage--empty {
+  display: grid;
+  place-items: center;
+  padding: calc(var(--space-unit) * 2);
+  background: var(--surface-sunken);
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.stage__fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: calc(var(--space-unit) * 2);
+  background: var(--surface-soft);
+}
+
+.stage__fallback .field-map {
+  width: min(100%, 640px);
+}
+
+/* Etiquetas de nodos y lugares */
+.scene-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid rgb(16 41 29 / 18%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 92%);
+  color: var(--color-forest-950);
+  font: 600 0.75rem/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.scene-label:hover,
+.scene-label:focus-visible {
+  transform: translateY(-2px);
+}
+
+.scene-label:focus-visible {
+  outline: 3px solid var(--scene-select);
+  outline-offset: 2px;
+}
+
+.scene-label.is-selected {
+  background: var(--color-forest-950);
+  color: var(--color-mint-50);
+}
+
+.scene-label__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--scene-node-online);
+  box-shadow: 0 0 0 3px rgb(136 185 90 / 30%);
+}
+
+.scene-label.is-offline .scene-label__dot {
+  background: var(--scene-node-offline);
+  box-shadow: none;
+}
+
+.scene-label__flag,
+.scene-label__alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.scene-label__flag {
+  background: var(--color-teal-100);
+  color: var(--color-teal-700);
+}
+
+.scene-label__alert {
+  background: var(--color-red-100);
+  color: var(--color-red-700);
+}
+
+.scene-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgb(16 41 29 / 72%);
+  color: var(--color-mint-50);
+  font: 600 0.6875rem/1.2 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.scene-tag--lot {
+  background: rgb(255 255 255 / 70%);
+  color: var(--color-forest-900);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Botones sobre el mapa */
+.stage-button,
+.stage-toggle button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid rgb(16 41 29 / 16%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 90%);
+  color: var(--color-forest-900);
+  font: 700 0.75rem/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.stage-button:hover,
+.stage-toggle button:hover {
+  background: var(--color-white);
+}
+
+.stage-button:focus-visible,
+.stage-toggle button:focus-visible {
+  outline: 3px solid var(--scene-select);
+  outline-offset: 2px;
+}
+
+.stage-compass {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.stage-toolbar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.stage-toggle {
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.stage-toggle button {
+  border-radius: 0;
+}
+
+.stage-toggle button.is-active {
+  background: var(--color-clay-600);
+  color: var(--color-white);
+}
+
+/* Leyenda y estado */
+.stage-legend {
+  position: absolute;
+  top: 12px;
+  left: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: calc(100% - 80px);
+  pointer-events: none;
+}
+
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(16 41 29 / 78%);
+  color: var(--color-mint-50);
+  font: 600 0.75rem/1 var(--font-sans);
+}
+
+/* «Editar el terreno»: la leyenda deja pasar los toques al mapa, este enlace no. */
+.stage-badge--action {
+  min-height: 32px;
+  color: var(--color-white);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.stage-badge--action:hover {
+  background: rgb(16 41 29 / 92%);
+}
+
+.stage-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--nav-warning);
+}
+
+.stage-badge.is-live .stage-badge__dot {
+  background: var(--scene-node-online);
+  animation: pulse-dot 1.6s var(--ease-out) infinite;
+}
+
+.stage-badge--water {
+  background: var(--color-teal-700);
+}
+
+/* Lluvia de la hora que se ve: gris de aguacero, distinto del agua del riego. */
+.stage-badge--rain {
+  background: var(--color-ink-950);
+}
+
+.moisture-scale {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 88%);
+  color: var(--color-forest-900);
+  font: 600 0.6875rem/1.2 var(--font-sans);
+}
+
+.moisture-scale__bar {
+  display: flex;
+  width: 150px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.moisture-scale__bar span {
+  flex: 1;
+  background: color-mix(in srgb, var(--scene-soil-wet) var(--wet), var(--scene-soil-dry));
+}
+
+.moisture-scale__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-forest-800);
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .moisture-scale {
+    display: none;
+  }
+}
+
+/* Vista del nodo: visor de equipo de campo sobre la escena */
+.node-hud {
+  --hud: rgb(244 247 239 / 92%);
+
+  position: absolute;
+  inset: 16px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 18px 22px;
+  color: var(--hud);
+  font: 600 0.75rem/1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+
+.node-hud > * {
+  pointer-events: auto;
+}
+
+.node-hud__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 0 solid var(--hud);
+}
+
+.node-hud__corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.node-hud__corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.node-hud__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.node-hud__corner--br {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.node-hud__cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.node-hud__cross::before,
+.node-hud__cross::after {
+  content: '';
+  position: absolute;
+  background: var(--hud);
+}
+
+.node-hud__cross::before {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+}
+
+.node-hud__cross::after {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.node-hud__top,
+.node-hud__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.node-hud__top p {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-hud__rec {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--scene-node-offline);
+}
+
+.node-hud__rec.is-live {
+  background: var(--scene-alert);
+  animation: pulse-dot 1.2s steps(2) infinite;
+}
+
+.node-hud__readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: end;
+  gap: 12px 28px;
+  margin: 0 0 10px;
+}
+
+.node-hud__readings dt {
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.node-hud__readings dd {
+  margin: 0;
+  font: 700 1.5rem/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.node-hud__readings span {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.node-hud__feed {
+  position: absolute;
+  top: 48px;
+  right: 22px;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  font-weight: 500;
+  list-style: none;
+  text-align: right;
+}
+
+.node-hud__feed li:first-child {
+  font-weight: 700;
+}
+
+.node-hud__feed li:not(:first-child) {
+  opacity: 0.7;
+}
+
+.node-hud__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hud);
+  border-radius: 10px;
+  background: rgb(16 41 29 / 55%);
+  color: var(--hud);
+  font: inherit;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .node-hud {
+    inset: 8px;
+    padding: 12px;
+  }
+
+  .node-hud__feed {
+    display: none;
+  }
+
+  .node-hud__readings dd {
+    font-size: 1.125rem;
+  }
+}

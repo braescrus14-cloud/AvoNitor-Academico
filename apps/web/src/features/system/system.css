@@ -1,0 +1,969 @@
+.system-layout {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .system-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: calc(var(--space-unit) * 3);
+  }
+}
+
+/* Usuarios */
+.user-list {
+  display: grid;
+  gap: var(--space-unit);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+}
+
+.user-row__body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-row__body > .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* En el celular las acciones toman todo el ancho de la fila: bajo el nombre no caben dos. */
+.user-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.user-row__actions > div {
+  justify-content: flex-end;
+}
+
+.user-row__editor {
+  grid-column: 1 / -1;
+  /* Recorta durante la animación de altura; el relleno deja ver el foco de las casillas. */
+  overflow: hidden;
+  padding: 4px 2px 2px;
+}
+
+@media (min-width: 640px) {
+  .user-row {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+
+  .user-row__actions {
+    grid-column: auto;
+  }
+}
+
+.avatar--admin {
+  background: var(--color-teal-300);
+}
+
+.users {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.users-create {
+  margin-bottom: calc(var(--space-unit) * 2);
+}
+
+.users-create form {
+  max-width: 640px;
+}
+
+/* Cuatro cifras: dos por fila en celular, para que «Administradores» no se salga. */
+.users > .stat-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.users > .stat-grid dt {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .users > .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.users-toolbar {
+  display: grid;
+  gap: 10px;
+  margin-bottom: calc(var(--space-unit) * 1.5);
+}
+
+@media (min-width: 900px) {
+  .users-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.users-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.users-search > svg {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+}
+
+.users-search .input {
+  width: 100%;
+  padding-left: 34px;
+}
+
+/* Sensores */
+.link-quality {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-unit);
+}
+
+.link-quality > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+
+.link-quality__signal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.link-quality strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.device-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.device-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.device-list li > span:nth-child(2) {
+  display: grid;
+}
+
+.device-list li .badge {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (min-width: 480px) {
+  .device-list li {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .device-list li .badge {
+    grid-column: auto;
+  }
+}
+
+.device-list__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text-subtle);
+}
+
+.device-list__icon--ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.device-list__icon--warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.device-list__icon--info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+/* Servicio climático */
+.weather-status__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2.5);
+}
+
+.weather-status .gauge__center strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.weather-status .gauge__center .muted {
+  font-size: 0.6875rem;
+}
+
+.check-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.check-list li:first-child {
+  border-top: 0;
+}
+
+.check-list__dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.check-list__dot--ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.check-list__dot--error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.farm-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.farm-picker__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.farm-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.farm-picker__option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.farm-picker__option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+/* Fincas y nodos */
+.setup-form {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.setup-form--inline {
+  padding: calc(var(--space-unit) * 2);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.setup-form__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: start;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.setup-form__actions {
+  justify-content: flex-end;
+}
+
+.farms {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.farms-create {
+  margin-bottom: calc(var(--space-unit) * 2);
+}
+
+.farms-create form {
+  max-width: 640px;
+}
+
+.farm-setup-list {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .farm-setup-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.farm-setup {
+  display: grid;
+  gap: 12px;
+  padding: calc(var(--space-unit) * 2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.farm-setup__eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.farm-setup__head strong {
+  font-size: 1.125rem;
+}
+
+.node-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 4px 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  font-size: 0.8125rem;
+}
+
+.node-chip__dot {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+/* Lápiz para editar el nodo, dentro de su ficha; 28 px para el dedo sin agrandar la ficha. */
+/* Acciones de un lote o un nodo con ícono y texto («Editar», «Borrar», «Conectar»): en las
+   pruebas del 24/11 los íconos solos no se entendían. */
+.node-chip__edit {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.node-chip__edit:hover,
+.node-chip__edit[aria-pressed='true'] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* En línea: punto lleno; desconectado: solo el contorno, para que no dependa del color. */
+.node-chip.is-online .node-chip__dot {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.farm-setup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.farm-setup__head > div:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.farm-setup__actions {
+  flex-wrap: wrap;
+}
+
+.farm-setup__plots {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.farm-setup__plots > li {
+  display: grid;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* Nombre del lote a la izquierda y sus acciones (editar, borrar) a la derecha. */
+.plot-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plot-row__actions {
+  display: inline-flex;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.plot-row__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.plot-row__confirm > span {
+  flex: 1 1 100%;
+  font-size: 0.875rem;
+}
+
+.sensors-toolbar {
+  display: grid;
+  gap: 8px;
+  margin-bottom: calc(var(--space-unit) * 2);
+}
+
+.sensors-toolbar > p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.node-kit__summary {
+  margin: 0 0 calc(var(--space-unit) * 1.5);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.node-kit__sensors {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 calc(var(--space-unit) * 2);
+  padding: 0;
+  list-style: none;
+}
+
+.node-kit__sensors li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.node-kit__sensors li > span {
+  display: grid;
+  min-width: 0;
+}
+
+.node-kit__sensors .muted {
+  font-size: 0.8125rem;
+}
+
+.node-kit__sensors code {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.kit-editor {
+  display: grid;
+  gap: calc(var(--space-unit) * 1.5);
+}
+
+.kit-editor__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-editor__list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.kit-editor__list li.is-off {
+  opacity: 0.6;
+}
+
+.kit-editor__list li > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.kit-editor__list .muted {
+  font-size: 0.8125rem;
+}
+
+.kit-stepper {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.kit-stepper output {
+  min-width: 1.5em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.kit-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.weather-service {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.weather-delivery__note {
+  margin: calc(var(--space-unit) * 1.5) 0 0;
+  font-size: 0.8125rem;
+}
+
+.latency-chart {
+  margin: 0 0 calc(var(--space-unit) * 2);
+}
+
+.latency-chart__plot {
+  height: 140px;
+  border-bottom: 1px solid var(--border);
+}
+
+.latency-chart__bars {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.latency-chart__slot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 56px;
+}
+
+.latency-chart__value {
+  max-width: 100%;
+  font-size: 0.6875rem;
+  line-height: 1.15;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.latency-chart__bar {
+  width: 100%;
+  max-height: calc(100% - 30px);
+  border-radius: 4px 4px 0 0;
+  background: var(--var-humidity);
+}
+
+.latency-chart__bar--error {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--danger) 0 4px,
+    color-mix(in srgb, var(--danger) 55%, transparent) 4px 8px
+  );
+}
+
+.latency-chart__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 479px) {
+  .latency-chart__caption span:nth-child(2) {
+    display: none;
+  }
+}
+
+/* En la edición de una finca, el identificador fijo se muestra como texto, no como campo. */
+.setup-form__fixed {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Lluvia hacia arriba y ET0 hacia abajo de cada hora (WeatherBalanceChart). */
+.weather-balance__note {
+  margin: calc(var(--space-unit) * 1.5) 0 0;
+  font-size: 0.8125rem;
+}
+
+/* Si el riego usa o no el pronóstico, con la razón al lado (WeatherForecast). */
+.weather-forecast__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space-unit) * 1) calc(var(--space-unit) * 1.5);
+  margin: calc(var(--space-unit) * 2) 0 0;
+  font-size: 0.875rem;
+}
+
+.balance-chart {
+  margin: calc(var(--space-unit) * 2) 0 0;
+}
+
+.balance-chart__readout {
+  min-height: 1.4em;
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-chart__plot {
+  position: relative;
+  height: 220px;
+  /* A la izquierda, el margen de las escalas para que no tapen las primeras barras. */
+  padding: 0 0 22px 48px;
+}
+
+.balance-chart__bars {
+  display: flex;
+  gap: 1px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* La línea del cero entre la lluvia (60 % del alto) y la ET0 (40 %). */
+  background: linear-gradient(var(--border), var(--border)) 0 60% / 100% 1px no-repeat;
+}
+
+.balance-chart__slot {
+  display: grid;
+  flex: 1;
+  grid-template-rows: 60% 40%;
+  min-width: 0;
+  border-radius: 2px;
+  outline: none;
+}
+
+.balance-chart__slot.is-active,
+.balance-chart__slot:focus-visible {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.balance-chart__half {
+  display: flex;
+  min-height: 0;
+}
+
+.balance-chart__half--rain {
+  align-items: flex-end;
+}
+
+.balance-chart__half--et0 {
+  align-items: flex-start;
+}
+
+.balance-chart__bar {
+  width: 100%;
+  transition: height 0.4s ease;
+}
+
+.balance-chart__half--rain .balance-chart__bar {
+  border-radius: 2px 2px 0 0;
+  background: var(--var-humidity);
+}
+
+.balance-chart__half--et0 .balance-chart__bar {
+  border-radius: 0 0 2px 2px;
+  background: var(--var-temp);
+}
+
+.balance-chart__slot.is-missing {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--text-muted) 22%, transparent) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.balance-chart__scale {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.balance-chart__scale--rain {
+  top: 0;
+}
+
+.balance-chart__scale--et0 {
+  bottom: 22px;
+}
+
+.balance-chart__day {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 4px;
+  border-left: 1px dashed var(--border);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.balance-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.balance-chart__legend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.balance-chart__key {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.balance-chart__key--rain {
+  background: var(--var-humidity);
+}
+
+.balance-chart__key--et0 {
+  background: var(--var-temp);
+}
+
+.balance-chart__key--missing {
+  background: repeating-linear-gradient(-45deg, var(--text-muted) 0 2px, transparent 2px 4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balance-chart__bar {
+    transition: none;
+  }
+}
+
+/* Conectar nodo (ADR 0014): el lápiz y el acceso a «Conectar» van juntos en el chip. */
+.node-chip__edit + .node-chip__edit {
+  margin-left: 0;
+}
+
+.connect-steps {
+  display: grid;
+  gap: calc(var(--space-unit) * 4);
+  margin-top: calc(var(--space-unit) * 4);
+}
+
+.connect-block {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  margin-top: calc(var(--space-unit) * 4);
+  padding-top: calc(var(--space-unit) * 4);
+  border-top: 1px solid var(--border);
+}
+
+.connect-block h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.connect-secret {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+  align-items: center;
+  margin: 0;
+}
+
+.connect-secret dt {
+  color: var(--text-muted);
+}
+
+.connect-secret dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-unit) * 2);
+  align-items: center;
+  margin: 0;
+}
+
+.connect-secret code {
+  overflow-wrap: anywhere;
+}
+
+.connect-code {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  resize: none;
+}
+
+.connect-howto {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.connect-summary {
+  display: flex;
+  gap: calc(var(--space-unit) * 2);
+  align-items: center;
+  margin: 0;
+  font-weight: 600;
+}
+
+.connect-checks {
+  display: grid;
+  gap: calc(var(--space-unit) * 2);
+  margin: calc(var(--space-unit) * 3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connect-check {
+  display: flex;
+  gap: calc(var(--space-unit) * 3);
+  align-items: flex-start;
+  padding: calc(var(--space-unit) * 3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.connect-check p {
+  margin: calc(var(--space-unit) * 1) 0 0;
+  color: var(--text-muted);
+}
+
+.connect-check--ok > svg {
+  color: var(--ok);
+}
+
+.connect-check--waiting > svg {
+  color: var(--text-muted);
+}
+
+.connect-check--problem {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.connect-check--problem > svg {
+  color: var(--danger);
+}
