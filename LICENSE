@@ -1,0 +1,40 @@
+LICENCIA DE SOFTWARE PROPIETARIO — AvoNitor
+
+Copyright (c) 2026 Equipo de Desarrollo de AvoNitor. Todos los derechos reservados.
+
+1. Titularidad. Este software, su código fuente, firmware, modelos de aprendizaje
+   automático, conjuntos de datos, diseños de hardware, documentación y demás
+   materiales contenidos en este repositorio (en adelante, "el Software") son
+   propiedad del Equipo de Desarrollo de AvoNitor.
+
+2. Uso restringido. Solo las personas que integran o hayan sido autorizadas
+   expresamente por el Equipo de Desarrollo de AvoNitor pueden acceder, usar,
+   copiar o modificar el Software, y únicamente para el desarrollo del proyecto.
+
+3. Prohibiciones. Salvo autorización previa y por escrito del Equipo de Desarrollo
+   de AvoNitor, queda prohibido:
+   a) copiar, distribuir, publicar, sublicenciar, vender o ceder el Software, total
+      o parcialmente;
+   b) usar el Software o sus derivados con fines comerciales;
+   c) hacer ingeniería inversa, descompilar o desensamblar los componentes
+      distribuidos en forma binaria;
+   d) retirar o alterar este aviso de derechos.
+
+4. Aportes. Todo aporte (código, datos, documentación, diseños) que un integrante
+   incorpore al repositorio pasa a formar parte del Software y queda sujeto a esta
+   licencia. Los integrantes conservan el reconocimiento de su participación en el
+   historial del repositorio.
+
+5. Uso académico. La presentación del proyecto en espacios académicos o
+   institucionales requiere la autorización del Equipo de Desarrollo de AvoNitor
+   y debe reconocer al proyecto como obra del equipo.
+
+6. Terceros. Las bibliotecas y componentes de terceros usados por el Software se
+   rigen por sus propias licencias.
+
+7. Sin garantía. El Software se entrega "tal cual", sin garantías de ningún tipo.
+   El Equipo de Desarrollo de AvoNitor no se hace responsable por daños derivados
+   de su uso, incluidos los efectos del control automatizado del riego sobre
+   cultivos, equipos o recursos hídricos.
+
+Contacto: coordinación del Equipo de Desarrollo de AvoNitor.

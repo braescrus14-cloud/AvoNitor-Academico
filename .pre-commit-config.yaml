@@ -1,0 +1,28 @@
+# Instalación: uv run pre-commit install  (instala los hooks de pre-commit y commit-msg)
+default_install_hook_types: [pre-commit, commit-msg]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: check-merge-conflict
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: commit-sin-trailers
+        name: commit sin coautores ni firmas de herramientas (ver AGENTS.md)
+        language: pygrep
+        entry: '(?i)^(co-authored-by|signed-off-by|claude-session|generated-by)\s*:|generated with|🤖'
+        stages: [commit-msg]

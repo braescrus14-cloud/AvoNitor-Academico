@@ -1,0 +1,75 @@
+# ─── Secretos y configuración local ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+# Firmware: la configuración real del nodo vive en su memoria (NVS), nunca en archivos.
+firmware/**/.pio/
+firmware/**/.vscode/
+firmware/**/secrets.h
+firmware/**/config.h
+firmware/**/*.secrets.*
+
+# ─── Sistema operativo y editores ───────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs de infra/local/start.sh
+.dev-logs/
+
+# ─── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# ─── Node / frontend ────────────────────────────────────────────
+node_modules/
+apps/web/dist/
+.vite/
+*.log
+npm-debug.log*
+
+# ─── Machine learning: datos y artefactos pesados ──────────────
+# Los datos y modelos no van a git: se comparten por Drive / archivos del CIAI Hub.
+ml/data/**
+!ml/data/**/
+!ml/data/**/.gitkeep
+!ml/data/README.md
+ml/models/**
+!ml/models/.gitkeep
+!ml/models/README.md
+.ipynb_checkpoints/
+mlruns/
+*.joblib
+*.pkl
+*.onnx
+*.pt
+*.h5
+
+# ─── Infraestructura local ──────────────────────────────────────
+infra/**/data/
+infra/**/log/
+
+# ─── Documentos de trabajo ──────────────────────────────────────
+# La propuesta y documentos administrativos no van en el repositorio.
+*.docx
+*.xlsx
+~$*

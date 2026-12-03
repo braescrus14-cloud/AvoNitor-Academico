@@ -1,0 +1,19 @@
+# Contexto de build de los servicios Python (se construyen desde la raíz).
+# Lista blanca: todo queda fuera salvo lo que necesitan los Dockerfile de services/.
+*
+!pyproject.toml
+!uv.lock
+!packages/core/
+!services/api/
+!services/ingestor/
+!services/inference/
+
+# Dentro de lo permitido, nunca secretos, entornos ni cachés locales.
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/tests

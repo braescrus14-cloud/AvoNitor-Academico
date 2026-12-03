@@ -1,0 +1,34 @@
+# Espacio de trabajo Python (uv workspace): un solo `uv sync` en la raíz instala todo,
+# pero cada paquete se versiona y se despliega por separado.
+[project]
+name = "avonitor"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "services/*", "tools/*", "ml"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "ruff>=0.8", "pre-commit>=4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "services", "tools", "ml"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["**/notebooks", "**/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "avonitor_core", "avonitor_api", "avonitor_ingestor", "avonitor_inference", "avonitor_ml",
+  "avonitor_simulator",
+  "config", "drivers", "services",
+]

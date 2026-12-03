@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.ipynb linguist-documentation
+
+# El video de la presentación pesa más que el límite de 1 MB del repositorio: va en Git LFS.
+apps/web/src/assets/landing/*.mp4 filter=lfs diff=lfs merge=lfs -text
+apps/web/src/assets/landing/*.webm filter=lfs diff=lfs merge=lfs -text
